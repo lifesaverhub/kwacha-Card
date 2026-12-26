@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KWACHA CARD — Simple, No-Collateral Loans in Zambia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- PDF.js for client-side PDF rendering & NRC validation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              dark: '#064e3b',
+              DEFAULT: '#047857',
+              light: '#10b981',
+              soft: '#ecfdf5'
+            },
+            gold: {
+              DEFAULT: '#d97706',
+              light: '#fbbf24',
+              soft: '#fffbeb'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    input[type="range"] { accent-color: #047857; }
+    .modal-open { overflow: hidden; }
+
+    /* Unique KWACHA CARD Loader Animations */
+    @keyframes kwachaSpinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes kwachaSpinReverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes kwachaFloatPulse {
+      0%, 100% { transform: scale(1) translateY(0px); filter: drop-shadow(0 8px 18px rgba(16,185,129,0.35)); }
+      50% { transform: scale(1.08) translateY(-4px); filter: drop-shadow(0 14px 28px rgba(251,191,36,0.5)); }
+    }
+    @keyframes kwachaScanBeam {
+      0% { top: 8%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 88%; opacity: 0; }
+    }
+    @keyframes kwachaShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .kwacha-orbit-outer {
+      animation: kwachaSpinSlow 2.6s linear infinite;
+    }
+    .kwacha-orbit-inner {
+      animation: kwachaSpinReverse 1.8s linear infinite;
+    }
+    .kwacha-logo-float {
+      animation: kwachaFloatPulse 1.6s ease-in-out infinite;
+    }
+    .kwacha-scan-line {
+      animation: kwachaScanBeam 1.6s ease-in-out infinite;
+    }
+    .kwacha-progress-fill {
+      background: linear-gradient(90deg, #047857, #10b981, #fbbf24, #10b981, #047857);
+      background-size: 200% 100%;
+      animation: kwachaShimmer 1.8s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 shrink-0">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <rect x="12" y="10" width="76" height="80" rx="14" transform="skewX(-8)" fill="#047857"/>
+  <path d="M68 10H78C83.5 10 88 14.5 88 20V30L68 10Z" transform="skewX(-8)" fill="#fbbf24"/>
+  <path d="M35 28H45V48L63 28H75L54 50L76 72H63L45 53V72H35V28Z" transform="skewX(-8)" fill="#FFFFFF"/>
+</svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-slate-900 tracking-tight">KWACHA CARD</div>
+          <div class="text-[11px] font-medium text-brand">No-Collateral Loans</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#calculator" class="hover:text-brand transition">Loan Calculator</a>
+        <a href="#how-it-works" class="hover:text-brand transition">How It Works</a>
+        <a href="#apply" class="hover:text-brand transition">Apply Now</a>
+        <a href="#faq" class="hover:text-brand transition">Honest Answers</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#apply" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg bg-brand text-white text-sm font-semibold hover:bg-brand-dark transition shadow-sm">
+          Apply Now
+        </a>
+        <button id="openAdminBtnTop" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          Admin Portal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-brand-dark via-brand to-emerald-800 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold tracking-wide uppercase mb-5">
+            <span class="w-2 h-2 rounded-full bg-gold-light"></span>
+            Anyone Can Apply • Easy Weekly or Monthly Payments
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-5">
+            Need money? Get from <span class="text-gold-light">K1,000</span> to <span class="text-gold-light">K100,000</span> without stress.
+          </h1>
+          <p class="text-emerald-50 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+            Life happens. Whether it is school fees, business stock, medical bills, or an urgent need, we make borrowing simple and honest. Pay back easily <strong>every week</strong> for a 1-month loan, or <strong>every month</strong> for longer loans—no collateral needed.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#apply" class="px-6 py-3.5 rounded-xl bg-gold hover:bg-amber-600 text-white font-bold text-sm sm:text-base shadow-lg transition">
+              Apply for a Loan
+            </a>
+            <a href="#calculator" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-sm sm:text-base transition">
+              Check Your Payments
+            </a>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-6 text-sm text-emerald-100">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Zero collateral required
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Weekly option for 1-month loans
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Private &amp; kept safe
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK TRUST CARD -->
+        <div class="bg-white text-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 border border-slate-100">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand bg-brand-soft px-3 py-1 rounded-full">Quick Summary</span>
+            <span class="text-xs font-medium text-slate-500">Zambia • ZMW</span>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 mb-4">What you get with KWACHA CARD</h2>
+          <ul class="space-y-4 text-sm text-slate-600">
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-soft text-brand flex items-center justify-center font-bold shrink-0">1</span>
+              <span><strong class="text-slate-900">Loans from K1,000 to K100,000.</strong> Borrow only the exact amount you need right now.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-soft text-brand flex items-center justify-center font-bold shrink-0">2</span>
+              <span><strong class="text-slate-900">Easy repayment schedule.</strong> Choose 1 month and pay in <strong>4 easy weekly steps</strong>, or pick 2–24 months and pay monthly.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-soft text-brand flex items-center justify-center font-bold shrink-0">3</span>
+              <span><strong class="text-slate-900">Your details stay private.</strong> Only the KWACHA CARD Admin can see and review your application.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-soft text-brand flex items-center justify-center font-bold shrink-0">4</span>
+              <span><strong class="text-slate-900">Easy payout options.</strong> Airtel Money, MTN MoMo, Zamtel Kwacha, or Bank Transfer.</span>
+            </li>
+          </ul>
+          <a href="#apply" class="mt-6 block text-center w-full py-3 rounded-xl bg-brand hover:bg-brand-dark text-white font-bold transition">
+            Start Your Application →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOAN CALCULATOR -->
+    <section id="calculator" class="py-16 bg-white border-b border-slate-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">See what your repayment looks like</h2>
+          <p class="mt-2 text-slate-600">If you choose <strong>1 month</strong>, your payment splits into <strong>4 easy weekly payments</strong>. For <strong>2 to 24 months</strong>, you pay <strong>every month</strong>.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 grid md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-7">
+            <div>
+              <div class="flex justify-between items-baseline mb-2">
+                <label for="calcAmount" class="text-sm font-semibold text-slate-700">How much do you need?</label>
+                <span id="calcAmountLabel" class="text-2xl font-extrabold text-brand">K10,000</span>
+              </div>
+              <input id="calcAmount" type="range" min="1000" max="100000" step="500" value="10000" class="w-full h-2 rounded-lg cursor-pointer" />
+              <div class="flex justify-between text-xs text-slate-500 mt-1">
+                <span>K1,000</span>
+                <span>K100,000</span>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-3" id="quickAmountPills">
+                <button type="button" data-quick-amount="2000" class="px-3 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand hover:text-brand transition">K2,000</button>
+                <button type="button" data-quick-amount="5000" class="px-3 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand hover:text-brand transition">K5,000</button>
+                <button type="button" data-quick-amount="10000" class="px-3 py-1 rounded-full text-xs font-semibold border border-brand bg-brand-soft text-brand transition">K10,000</button>
+                <button type="button" data-quick-amount="25000" class="px-3 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand hover:text-brand transition">K25,000</button>
+                <button type="button" data-quick-amount="50000" class="px-3 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand hover:text-brand transition">K50,000</button>
+                <button type="button" data-quick-amount="100000" class="px-3 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand hover:text-brand transition">K100,000</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-baseline mb-2">
+                <label for="calcMonths" class="text-sm font-semibold text-slate-700">How long to pay back?</label>
+                <span id="calcMonthsLabel" class="text-2xl font-extrabold text-brand">1 month (Weekly)</span>
+              </div>
+              <input id="calcMonths" type="range" min="1" max="24" step="1" value="1" class="w-full h-2 rounded-lg cursor-pointer" />
+              <div class="flex justify-between text-xs text-slate-500 mt-1">
+                <span>1 month (4 weeks)</span>
+                <span>24 months (Monthly)</span>
+              </div>
+            </div>
+
+            <div id="calcScheduleBadge" class="p-3.5 rounded-xl bg-brand-soft border border-emerald-200 text-xs sm:text-sm text-emerald-900 font-medium">
+              Easy Weekly Plan: Pay once every week for 4 weeks so it feels lighter on your pocket.
+            </div>
+
+            <p class="text-xs text-slate-500 leading-relaxed">
+              * This estimate uses a sample monthly interest rate of <strong>5% per month</strong> so you can plan clearly. Your exact final terms will be shared with you by the Admin before you accept any money.
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <div id="calcPaymentTitle" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Estimated Weekly Payment (× 4 weeks)</div>
+            <div id="calcPeriodicPayment" class="text-4xl font-extrabold text-slate-900 mb-5">K2,625</div>
+
+            <div class="space-y-3 border-t border-slate-100 pt-4 text-sm">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Payment schedule</span>
+                <span id="calcFrequency" class="font-bold text-brand">Every week (4 payments)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Money you borrow</span>
+                <span id="calcPrincipal" class="font-semibold text-slate-900">K10,000</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Estimated interest</span>
+                <span id="calcInterest" class="font-semibold text-slate-900">K500</span>
+              </div>
+              <div class="flex justify-between border-t border-slate-100 pt-3">
+                <span class="font-bold text-slate-800">Estimated total to repay</span>
+                <span id="calcTotal" class="font-bold text-brand">K10,500</span>
+              </div>
+            </div>
+
+            <a id="calcApplyBtn" href="#apply" class="mt-6 block w-full text-center py-3 rounded-xl bg-brand hover:bg-brand-dark text-white font-bold transition shadow-sm">
+              Apply for This Plan
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="py-16 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">How It Works (3 Simple Steps)</h2>
+          <p class="mt-2 text-slate-600">No long lines, no confusing paperwork, and no collateral required.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-brand text-white font-extrabold text-lg flex items-center justify-center mb-4">1</div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Fill in your details &amp; NRC</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Write your basic information, upload a clear photo or PDF of your NRC (front &amp; back, or both on one page), and choose your repayment plan.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-brand text-white font-extrabold text-lg flex items-center justify-center mb-4">2</div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Admin reviews privately</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Your details and NRC copy are saved securely. Only the KWACHA CARD Admin can read your application and check your request.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-gold text-white font-extrabold text-lg flex items-center justify-center mb-4">3</div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Get your answer &amp; cash</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Once approved, we contact you to confirm the terms and send the money directly to your mobile money or bank account.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLICATION FORM -->
+    <section id="apply" class="py-16 bg-white border-y border-slate-200">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-bold uppercase tracking-wider mb-3">Free to Apply</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Apply for Your Loan</h2>
+          <p class="mt-2 text-slate-600">Fill in your real details below. Everything you share is kept strictly private.</p>
+        </div>
+
+        <form id="loanApplicationForm" class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
+          <!-- Personal Details -->
+          <div>
+            <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2 mb-4">1. About You</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="fullName" class="block text-sm font-medium text-slate-700 mb-1">Full Name *</label>
+                <input id="fullName" type="text" required placeholder="e.g. Chanda Mwale" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand" />
+              </div>
+              <div>
+                <label for="nrcNumber" class="block text-sm font-medium text-slate-700 mb-1">NRC Number *</label>
+                <input id="nrcNumber" type="text" required placeholder="e.g. 123456/78/1" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand" />
+              </div>
+              <div>
+                <label for="phone" class="block text-sm font-medium text-slate-700 mb-1">Phone / WhatsApp Number *</label>
+                <input id="phone" type="tel" required placeholder="e.g. 0971234567" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand" />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email Address *</label>
+                <input id="email" type="email" required placeholder="e.g. you@example.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand" />
+              </div>
+            </div>
+            <div class="mt-4">
+              <label for="address" class="block text-sm font-medium text-slate-700 mb-1">Where do you live? (Town / Area) *</label>
+              <input id="address" type="text" required placeholder="e.g. Kabwata, Lusaka" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand" />
+            </div>
+          </div>
+
+          <!-- NRC Upload Section with Visual Examples & Automatic Detection -->
+          <div>
+            <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2 mb-3">2. Upload Your NRC</h3>
+
+
+            <div class="grid sm:grid-cols-2 gap-3 mb-4">
+              <label id="nrcModeSeparateLabel" class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-brand bg-brand-soft/40 cursor-pointer hover:border-brand transition">
+                <input id="nrcModeSeparateRadio" type="radio" name="nrcUploadMode" value="separate" checked class="text-brand focus:ring-brand" />
+                <span class="text-sm font-semibold text-slate-800">Front &amp; Back Separately</span>
+              </label>
+              <label id="nrcModeCombinedLabel" class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-300 bg-white cursor-pointer hover:border-brand transition">
+                <input id="nrcModeCombinedRadio" type="radio" name="nrcUploadMode" value="combined" class="text-brand focus:ring-brand" />
+                <span class="text-sm font-semibold text-slate-800">Both Sides on One Page</span>
+              </label>
+            </div>
+
+            <!-- Separate Front & Back -->
+            <div id="nrcSeparateBox" class="grid sm:grid-cols-2 gap-4">
+              <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex flex-col">
+                <div class="mb-2.5 text-center">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Example: NRC Front</div>
+                  <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[200px] mx-auto rounded-lg shadow-sm border border-emerald-700/30">
+  <rect width="220" height="140" rx="8" fill="#86c5a3"/>
+  <rect x="6" y="6" width="208" height="128" rx="5" fill="none" stroke="#1b5e3a" stroke-width="1.5"/>
+  <rect x="14" y="12" width="192" height="16" rx="2" fill="#1b5e3a" opacity="0.12"/>
+  <text x="110" y="23" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f3d24" font-family="Inter, sans-serif">REPUBLIC OF ZAMBIA • NRC (FRONT)</text>
+  <rect x="14" y="36" width="52" height="66" rx="3" fill="#d9efe2" stroke="#1b5e3a" stroke-width="1"/>
+  <circle cx="40" cy="59" r="11" fill="#4b7f62"/>
+  <path d="M23 95 C23 78, 57 78, 57 95 Z" fill="#4b7f62"/>
+  <text x="40" y="114" text-anchor="middle" font-size="6.5" font-weight="700" fill="#0f3d24" font-family="Inter, sans-serif">PHOTO</text>
+  <rect x="76" y="36" width="128" height="12" rx="2" fill="#1b5e3a" opacity="0.15"/>
+  <text x="80" y="45" font-size="7" font-weight="700" fill="#0f3d24" font-family="Inter, sans-serif">NRC No: 123456/78/1</text>
+  <rect x="76" y="54" width="110" height="6" rx="2" fill="#1b5e3a" opacity="0.35"/>
+  <rect x="76" y="66" width="90" height="6" rx="2" fill="#1b5e3a" opacity="0.35"/>
+  <rect x="76" y="78" width="102" height="6" rx="2" fill="#1b5e3a" opacity="0.35"/>
+  <rect x="76" y="92" width="128" height="18" rx="2" fill="#d9efe2" stroke="#1b5e3a" stroke-width="0.8"/>
+  <text x="140" y="103" text-anchor="middle" font-size="6.5" font-weight="600" fill="#0f3d24" font-family="Inter, sans-serif">HOLDER SIGNATURE</text>
+  <text x="110" y="127" text-anchor="middle" font-size="6" font-weight="600" fill="#1b5e3a" font-family="Inter, sans-serif">Green (Citizen) or Pink (Non-Citizen) • Keep Clear</text>
+</svg>
+                  <p class="text-[10px] text-slate-500 mt-1.5">Must show <strong>photo, NRC number, full name &amp; signature</strong></p>
+                </div>
+                <label for="nrcFrontFile" class="mt-auto group flex flex-col items-center justify-center p-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-brand hover:bg-brand-soft/40 cursor-pointer transition text-center">
+                  <span class="text-sm font-bold text-slate-800">Upload NRC Front *</span>
+                  <span id="nrcFrontLabel" class="text-xs text-slate-500 mt-0.5">JPG, PNG, or PDF</span>
+                  <input id="nrcFrontFile" type="file" accept="image/*,.pdf,application/pdf" class="sr-only" />
+                  <div id="nrcFrontPreview" class="mt-2.5 w-full hidden"></div>
+                </label>
+                <p id="nrcFrontError" class="text-xs text-red-600 font-semibold mt-2 hidden"></p>
+              </div>
+
+              <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex flex-col">
+                <div class="mb-2.5 text-center">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Example: NRC Back</div>
+                  <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[200px] mx-auto rounded-lg shadow-sm border border-emerald-700/30">
+  <rect width="220" height="140" rx="8" fill="#86c5a3"/>
+  <rect x="6" y="6" width="208" height="128" rx="5" fill="none" stroke="#1b5e3a" stroke-width="1.5"/>
+  <rect x="14" y="12" width="192" height="16" rx="2" fill="#1b5e3a" opacity="0.12"/>
+  <text x="110" y="23" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f3d24" font-family="Inter, sans-serif">NATIONAL REGISTRATION CARD (BACK)</text>
+  <text x="16" y="42" font-size="6.5" font-weight="700" fill="#0f3d24" font-family="Inter, sans-serif">DATE &amp; PLACE OF BIRTH / VILLAGE / DISTRICT</text>
+  <rect x="16" y="47" width="125" height="5" rx="2" fill="#1b5e3a" opacity="0.35"/>
+  <rect x="16" y="57" width="110" height="5" rx="2" fill="#1b5e3a" opacity="0.35"/>
+  <rect x="16" y="67" width="95" height="5" rx="2" fill="#1b5e3a" opacity="0.35"/>
+  <rect x="16" y="79" width="120" height="5" rx="2" fill="#1b5e3a" opacity="0.25"/>
+  <rect x="155" y="38" width="48" height="60" rx="4" fill="#d9efe2" stroke="#1b5e3a" stroke-width="1"/>
+  <path d="M167 78 C167 52, 191 52, 191 78 M172 78 C172 58, 186 58, 186 78 M177 78 C177 64, 181 64, 181 78" fill="none" stroke="#1b5e3a" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="179" y="92" text-anchor="middle" font-size="5.5" font-weight="700" fill="#0f3d24" font-family="Inter, sans-serif">THUMBPRINT</text>
+  <rect x="16" y="106" width="188" height="18" rx="2" fill="#1b5e3a" opacity="0.1"/>
+  <text x="110" y="117" text-anchor="middle" font-size="6" font-weight="600" fill="#0f3d24" font-family="Inter, sans-serif">CHIEF • SPECIAL MARKS • OFFICER SIGNATURE</text>
+</svg>
+                  <p class="text-[10px] text-slate-500 mt-1.5">Must show <strong>birth details, village, chief &amp; thumbprint</strong></p>
+                </div>
+                <label for="nrcBackFile" class="mt-auto group flex flex-col items-center justify-center p-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-brand hover:bg-brand-soft/40 cursor-pointer transition text-center">
+                  <span class="text-sm font-bold text-slate-800">Upload NRC Back *</span>
+                  <span id="nrcBackLabel" class="text-xs text-slate-500 mt-0.5">JPG, PNG, or PDF</span>
+                  <input id="nrcBackFile" type="file" accept="image/*,.pdf,application/pdf" class="sr-only" />
+                  <div id="nrcBackPreview" class="mt-2.5 w-full hidden"></div>
+                </label>
+                <p id="nrcBackError" class="text-xs text-red-600 font-semibold mt-2 hidden"></p>
+              </div>
+            </div>
+
+            <!-- Combined One Page -->
+            <div id="nrcCombinedBox" class="hidden">
+              <div class="bg-white rounded-xl border border-slate-200 p-4">
+                <div class="mb-3 text-center">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Example: Both Sides on One Page</div>
+                  <svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[320px] mx-auto rounded-lg shadow-sm border border-emerald-700/30 bg-white p-1.5">
+  <rect x="4" y="4" width="352" height="112" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <!-- Front Card -->
+  <rect x="16" y="16" width="154" height="88" rx="6" fill="#86c5a3" stroke="#1b5e3a" stroke-width="1.2"/>
+  <text x="93" y="29" text-anchor="middle" font-size="7" font-weight="800" fill="#0f3d24" font-family="Inter, sans-serif">NRC FRONT</text>
+  <rect x="24" y="36" width="34" height="44" rx="2" fill="#d9efe2" stroke="#1b5e3a" stroke-width="0.8"/>
+  <circle cx="41" cy="51" r="7" fill="#4b7f62"/>
+  <path d="M30 76 C30 63, 52 63, 52 76 Z" fill="#4b7f62"/>
+  <rect x="65" y="38" width="94" height="6" rx="2" fill="#1b5e3a" opacity="0.35"/>
+  <rect x="65" y="50" width="80" height="5" rx="2" fill="#1b5e3a" opacity="0.35"/>
+  <rect x="65" y="61" width="88" height="5" rx="2" fill="#1b5e3a" opacity="0.35"/>
+  <text x="93" y="95" text-anchor="middle" font-size="5.5" font-weight="700" fill="#0f3d24" font-family="Inter, sans-serif">123456/78/1</text>
+  <!-- Back Card -->
+  <rect x="190" y="16" width="154" height="88" rx="6" fill="#86c5a3" stroke="#1b5e3a" stroke-width="1.2"/>
+  <text x="267" y="29" text-anchor="middle" font-size="7" font-weight="800" fill="#0f3d24" font-family="Inter, sans-serif">NRC BACK</text>
+  <rect x="200" y="39" width="88" height="5" rx="2" fill="#1b5e3a" opacity="0.35"/>
+  <rect x="200" y="50" width="76" height="5" rx="2" fill="#1b5e3a" opacity="0.35"/>
+  <rect x="200" y="61" width="82" height="5" rx="2" fill="#1b5e3a" opacity="0.35"/>
+  <rect x="298" y="38" width="36" height="44" rx="3" fill="#d9efe2" stroke="#1b5e3a" stroke-width="0.8"/>
+  <text x="316" y="63" text-anchor="middle" font-size="5" font-weight="700" fill="#0f3d24" font-family="Inter, sans-serif">PRINT</text>
+  <text x="267" y="95" text-anchor="middle" font-size="5.5" font-weight="600" fill="#0f3d24" font-family="Inter, sans-serif">BIRTH • VILLAGE • CHIEF</text>
+</svg>
+                  <p class="text-[11px] text-slate-500 mt-1.5">Place both the <strong>Front and Back</strong> clearly side-by-side or stacked on one page (scan/PDF or photo).</p>
+                </div>
+                <label for="nrcCombinedFile" class="group flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-brand hover:bg-brand-soft/40 cursor-pointer transition text-center">
+                  <span class="text-sm font-bold text-slate-800">Upload NRC Front &amp; Back on One Page *</span>
+                  <span id="nrcCombinedLabel" class="text-xs text-slate-500 mt-1">JPG, PNG, or PDF</span>
+                  <input id="nrcCombinedFile" type="file" accept="image/*,.pdf,application/pdf" class="sr-only" />
+                  <div id="nrcCombinedPreview" class="mt-3 w-full hidden"></div>
+                </label>
+                <p id="nrcCombinedError" class="text-xs text-red-600 font-semibold mt-2 hidden"></p>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">Tip: Take photos flat in bright light with no glare so the card fills most of the frame and all text is readable.</p>
+          </div>
+
+          <!-- Work & Income -->
+          <div>
+            <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2 mb-4">3. Work &amp; Income</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="employmentStatus" class="block text-sm font-medium text-slate-700 mb-1">What do you do for a living? *</label>
+                <select id="employmentStatus" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand">
+                  <option value="">Select one...</option>
+                  <option value="Employed (Salary)">Employed (Salary)</option>
+                  <option value="Business Owner">Business Owner / Self-Employed</option>
+                  <option value="Freelance / Part-Time">Freelance / Part-Time</option>
+                  <option value="Student">Student</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="monthlyIncome" class="block text-sm font-medium text-slate-700 mb-1">Estimated Monthly Income (ZMW) *</label>
+                <input id="monthlyIncome" type="number" min="0" required placeholder="e.g. 5000" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Loan Details -->
+          <div>
+            <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2 mb-4">4. Loan Details</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="loanAmount" class="block text-sm font-medium text-slate-700 mb-1">Amount Needed (K1,000 – K100,000) *</label>
+                <input id="loanAmount" type="number" min="1000" max="100000" step="100" required value="10000" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand font-semibold" />
+              </div>
+              <div>
+                <label for="repaymentPeriod" class="block text-sm font-medium text-slate-700 mb-1">Repayment Plan *</label>
+                <select id="repaymentPeriod" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand">
+                  <option value="1" selected>1 month — Pay every week (4 payments)</option>
+                  <option value="2">2 months — Pay every month</option>
+                  <option value="3">3 months — Pay every month</option>
+                  <option value="6">6 months — Pay every month</option>
+                  <option value="9">9 months — Pay every month</option>
+                  <option value="12">12 months — Pay every month</option>
+                  <option value="18">18 months — Pay every month</option>
+                  <option value="24">24 months — Pay every month</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Live mini payment summary inside the form -->
+            <div id="formPaymentSummary" class="mt-4 p-3.5 rounded-xl bg-white border border-emerald-200 flex items-center justify-between text-sm">
+              <span class="text-slate-600">Your estimated payment:</span>
+              <span id="formPaymentText" class="font-extrabold text-brand">K2,625 / week (4 weeks)</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 mt-4">
+              <div>
+                <label for="payoutMethod" class="block text-sm font-medium text-slate-700 mb-1">How should we send the money? *</label>
+                <select id="payoutMethod" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand">
+                  <option value="">Choose payout method...</option>
+                  <option value="Airtel Money">Airtel Money</option>
+                  <option value="MTN MoMo">MTN MoMo</option>
+                  <option value="Zamtel Kwacha">Zamtel Kwacha</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+              </div>
+              <div>
+                <label for="payoutAccount" class="block text-sm font-medium text-slate-700 mb-1">Mobile Money / Bank Account No. *</label>
+                <input id="payoutAccount" type="text" required placeholder="e.g. 0971234567" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand" />
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label for="loanPurpose" class="block text-sm font-medium text-slate-700 mb-1">What will you use the money for? *</label>
+              <textarea id="loanPurpose" rows="3" required placeholder="Tell us briefly (for example: school fees, restocking my shop, medical bill)..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand"></textarea>
+            </div>
+          </div>
+
+          <!-- Privacy Guarantee -->
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-brand-soft border border-emerald-200 text-sm text-emerald-900">
+            <svg class="w-5 h-5 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <p><strong>Our Privacy Promise:</strong> Your information and NRC copy are never shown to other users or sold to anyone. Only the KWACHA CARD Admin can view your application to review it.</p>
+          </div>
+
+          <label class="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
+            <input id="agreeTerms" type="checkbox" required class="mt-1 w-4 h-4 rounded border-slate-300 text-brand focus:ring-brand" />
+            <span>I confirm that the details and NRC I uploaded are true and accurate. I understand this is a loan request with no collateral required.</span>
+          </label>
+
+          <button id="submitLoanBtn" type="submit" class="w-full py-4 rounded-xl bg-brand hover:bg-brand-dark text-white font-bold text-base shadow-md transition disabled:opacity-60">
+            Submit My Loan Application
+          </button>
+          <p id="formError" class="text-sm text-red-600 font-medium text-center hidden"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 bg-slate-50">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Honest Answers to Common Questions</h2>
+          <p class="mt-2 text-slate-600">No complicated legal talk—just straight answers.</p>
+        </div>
+
+        <div class="space-y-3" id="faqList">
+          <details class="group bg-white rounded-xl border border-slate-200 p-5" open>
+            <summary class="flex justify-between items-center font-bold text-slate-900 cursor-pointer list-none">
+              How does the weekly payment plan work?
+              <span class="text-brand text-xl group-open:rotate-45 transition">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">If you choose a <strong>1-month loan</strong>, instead of paying everything at once, we split it into <strong>4 easy weekly payments</strong>. If you choose <strong>2 to 24 months</strong>, your payment stays on a simple <strong>monthly</strong> schedule.</p>
+          </details>
+
+          <details class="group bg-white rounded-xl border border-slate-200 p-5">
+            <summary class="flex justify-between items-center font-bold text-slate-900 cursor-pointer list-none">
+              Do I really need no collateral?
+              <span class="text-brand text-xl group-open:rotate-45 transition">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Yes, really. You do not need to give us your car, house, land, or electronics to apply for a loan with KWACHA CARD.</p>
+          </details>
+
+          <details class="group bg-white rounded-xl border border-slate-200 p-5">
+            <summary class="flex justify-between items-center font-bold text-slate-900 cursor-pointer list-none">
+              Who can see the details and NRC I send?
+              <span class="text-brand text-xl group-open:rotate-45 transition">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Only the KWACHA CARD Admin can see your details and NRC copy. Other customers and visitors cannot see your name, phone number, NRC, or how much you asked for.</p>
+          </details>
+
+          <details class="group bg-white rounded-xl border border-slate-200 p-5">
+            <summary class="flex justify-between items-center font-bold text-slate-900 cursor-pointer list-none">
+              Will you ever ask for my Mobile Money PIN?
+              <span class="text-brand text-xl group-open:rotate-45 transition">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Never. Please protect your PIN. KWACHA CARD will never ask for your Airtel Money, MTN MoMo, Zamtel, or bank PIN.</p>
+          </details>
+        </div>
+
+        <!-- NEED HELP CONTACT BOX -->
+        <div class="mt-10 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Need help? Contact us</h3>
+            <p class="text-sm text-slate-600 mt-1">Have a question before you apply? Send us a message anytime.</p>
+          </div>
+          <a href="mailto:support.kwachacard@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-bold shrink-0 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Email Us
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 shrink-0">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <rect x="12" y="10" width="76" height="80" rx="14" transform="skewX(-8)" fill="#047857"/>
+  <path d="M68 10H78C83.5 10 88 14.5 88 20V30L68 10Z" transform="skewX(-8)" fill="#fbbf24"/>
+  <path d="M35 28H45V48L63 28H75L54 50L76 72H63L45 53V72H35V28Z" transform="skewX(-8)" fill="#FFFFFF"/>
+</svg>
+        </div>
+        <div>
+          <div class="font-extrabold text-white text-lg">KWACHA CARD</div>
+          <p class="text-sm text-slate-400">Simple, honest, no-collateral loans from K1,000 to K100,000.</p>
+          <p class="text-sm mt-1">
+            Email: <a href="mailto:support.kwachacard@gmail.com" class="text-gold-light hover:underline">support.kwachacard@gmail.com</a>
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <a href="#apply" class="hover:text-white transition">Apply Now</a>
+        <a href="#calculator" class="hover:text-white transition">Calculator</a>
+        <button id="openAdminBtnFooter" type="button" class="text-slate-400 hover:text-white underline transition">Admin Portal</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- UNIQUE 4.25-SECOND BRANDED LOADING OVERLAY -->
+  <div id="kwachaLoader" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-6">
+    <div class="max-w-sm w-full text-center flex flex-col items-center">
+      <!-- Orbiting Rings + Floating Logo + Scan Beam -->
+      <div class="relative w-36 h-36 flex items-center justify-center mb-7">
+        <div class="absolute inset-0 rounded-full border-2 border-emerald-400/20 border-t-emerald-400 border-r-gold-light kwacha-orbit-outer"></div>
+        <div class="absolute inset-3 rounded-full border-2 border-gold-light/20 border-b-gold-light border-l-emerald-300 kwacha-orbit-inner"></div>
+        <div class="relative w-20 h-20 rounded-2xl bg-white/10 backdrop-blur-sm p-2.5 flex items-center justify-center overflow-hidden border border-white/20 shadow-2xl kwacha-logo-float">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <rect x="12" y="10" width="76" height="80" rx="14" transform="skewX(-8)" fill="#047857"/>
+  <path d="M68 10H78C83.5 10 88 14.5 88 20V30L68 10Z" transform="skewX(-8)" fill="#fbbf24"/>
+  <path d="M35 28H45V48L63 28H75L54 50L76 72H63L45 53V72H35V28Z" transform="skewX(-8)" fill="#FFFFFF"/>
+</svg>
+          <div class="absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold-light to-transparent shadow-[0_0_12px_#fbbf24] kwacha-scan-line"></div>
+        </div>
+      </div>
+
+      <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-light mb-2">KWACHA CARD • Secure Vault</div>
+      <h3 id="loaderTitle" class="text-xl sm:text-2xl font-extrabold text-white mb-2">Verifying your NRC…</h3>
+      <p id="loaderSubtitle" class="text-sm text-emerald-100/90 min-h-[2.5rem] leading-relaxed">Checking clarity and locking your document safely.</p>
+
+      <!-- Animated Progress Bar -->
+      <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden mt-6">
+        <div id="loaderProgressBar" class="h-full w-0 rounded-full kwacha-progress-fill transition-all duration-100"></div>
+      </div>
+      <div id="loaderPercent" class="text-xs font-mono font-bold text-emerald-300 mt-2">0%</div>
+    </div>
+  </div>
+
+  <!-- SUCCESS RECEIPT MODAL -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center">
+      <div class="w-14 h-14 mx-auto rounded-full bg-brand-soft text-brand flex items-center justify-center mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h3 class="text-2xl font-extrabold text-slate-900">We got your request!</h3>
+      <p id="receiptGreeting" class="text-slate-600 text-sm mt-2">Thank you for applying. Only our Admin can see your details and NRC copy and will review your application soon.</p>
+
+      <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-sm space-y-2">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Reference Number</span>
+          <span id="receiptRef" class="font-bold text-slate-900">KWC-2026-0000</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Amount Requested</span>
+          <span id="receiptAmount" class="font-bold text-brand">K10,000</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Payment Schedule</span>
+          <span id="receiptSchedule" class="font-semibold text-slate-900">Every week (4 payments)</span>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 mt-4">
+        Questions? Email <a href="mailto:support.kwachacard@gmail.com" class="text-brand font-semibold hover:underline">support.kwachacard@gmail.com</a> with your reference number.
+      </p>
+
+      <button id="closeReceiptBtn" type="button" class="mt-6 w-full py-3 rounded-xl bg-brand hover:bg-brand-dark text-white font-bold transition">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- ADMIN PORTAL MODAL -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl w-full max-w-[96vw] xl:max-w-7xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden my-auto">
+      <!-- Header -->
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 shrink-0">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <rect x="12" y="10" width="76" height="80" rx="14" transform="skewX(-8)" fill="#047857"/>
+  <path d="M68 10H78C83.5 10 88 14.5 88 20V30L68 10Z" transform="skewX(-8)" fill="#fbbf24"/>
+  <path d="M35 28H45V48L63 28H75L54 50L76 72H63L45 53V72H35V28Z" transform="skewX(-8)" fill="#FFFFFF"/>
+</svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg leading-tight">KWACHA CARD — Admin Review Panel</h3>
+            <p class="text-xs text-slate-400">Protected private area. Full applicant &amp; NRC review dashboard.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="adminLogoutBtn" type="button" class="hidden px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition">Log Out</button>
+          <button id="closeAdminBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-800 flex items-center justify-center text-xl">&times;</button>
+        </div>
+      </div>
+
+      <!-- Login View -->
+      <div id="adminLoginView" class="p-6 sm:p-10 max-w-md mx-auto w-full">
+        <div class="w-12 h-12 rounded-2xl bg-brand-soft text-brand flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h4 class="text-2xl font-extrabold text-slate-900 mb-1">Admin Sign In</h4>
+        <p class="text-sm text-slate-500 mb-6">Enter your authorized Admin email address and password to open the review dashboard.</p>
+
+        <form id="adminLoginForm" class="space-y-4">
+          <div>
+            <label for="adminEmail" class="block text-sm font-medium text-slate-700 mb-1">Admin Email</label>
+            <input id="adminEmail" type="email" required autocomplete="username" placeholder="Enter admin email" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand" />
+          </div>
+          <div>
+            <label for="adminPassword" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+            <div class="relative">
+              <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Enter password" class="w-full px-3.5 py-2.5 pr-16 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand" />
+              <button id="toggleAdminPassword" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-brand hover:underline">Show</button>
+            </div>
+          </div>
+          <p id="adminAuthError" class="text-sm text-red-600 font-medium hidden"></p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-brand hover:bg-brand-dark text-white font-bold shadow-sm transition">
+            Sign In to Admin Portal
+          </button>
+        </form>
+      </div>
+
+      <!-- Dashboard View -->
+      <div id="adminDashboardView" class="hidden flex-1 overflow-y-auto p-6 space-y-6 bg-slate-50">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium">Total Requests</div>
+            <div id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 shadow-sm">
+            <div class="text-xs text-amber-700 font-medium">Waiting Review</div>
+            <div id="statPending" class="text-2xl font-extrabold text-amber-800 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 shadow-sm">
+            <div class="text-xs text-emerald-700 font-medium">Approved</div>
+            <div id="statApproved" class="text-2xl font-extrabold text-emerald-800 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-red-50 border border-red-200 shadow-sm">
+            <div class="text-xs text-red-700 font-medium">Declined</div>
+            <div id="statRejected" class="text-2xl font-extrabold text-red-800 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-soft border border-emerald-200 shadow-sm col-span-2 lg:col-span-1">
+            <div class="text-xs text-brand font-medium">Total Asked For</div>
+            <div id="statAmount" class="text-xl font-extrabold text-brand-dark mt-1">K0</div>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row gap-3 justify-between shadow-sm">
+          <div class="flex flex-col sm:flex-row gap-2 flex-1">
+            <input id="adminSearch" type="text" placeholder="Search name, email, phone, NRC, location, purpose, or ref..." class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm flex-1 focus:outline-none focus:ring-2 focus:ring-brand" />
+            <select id="adminStatusFilter" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+              <option value="All">All Statuses</option>
+              <option value="Pending Review">Waiting Review</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Declined</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <button id="refreshAdminBtn" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-semibold">
+              Refresh
+            </button>
+            <button id="exportCsvBtn" type="button" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Full-Detail Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-sm bg-white">
+          <table class="w-full text-xs text-left whitespace-nowrap">
+            <thead class="bg-slate-100 text-slate-600 uppercase">
+              <tr>
+                <th class="px-3 py-3">Ref &amp; Date</th>
+                <th class="px-3 py-3">Applicant &amp; NRC</th>
+                <th class="px-3 py-3">Phone &amp; Email</th>
+                <th class="px-3 py-3">Location</th>
+                <th class="px-3 py-3">Work &amp; Income</th>
+                <th class="px-3 py-3">Loan &amp; Schedule</th>
+                <th class="px-3 py-3">Payout Account</th>
+                <th class="px-3 py-3">NRC Docs</th>
+                <th class="px-3 py-3">Purpose</th>
+                <th class="px-3 py-3">Status</th>
+                <th class="px-3 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td colspan="11" class="px-4 py-8 text-center text-slate-500">No applications yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div id="detailModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/70 p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h4 id="detailTitle" class="font-bold text-lg text-slate-900">Full Applicant Review</h4>
+        <button id="closeDetailBtn" type="button" class="text-2xl text-slate-400 hover:text-slate-700">&times;</button>
+      </div>
+      <div id="detailContent" class="space-y-3 text-sm"></div>
+
+      <div class="mt-5 pt-4 border-t border-slate-200 space-y-3">
+        <div>
+          <label for="detailStatus" class="block text-xs font-bold uppercase text-slate-500 mb-1">Update Status</label>
+          <select id="detailStatus" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+            <option value="Pending Review">Pending Review</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div>
+          <label for="detailNotes" class="block text-xs font-bold uppercase text-slate-500 mb-1">Private Admin Notes</label>
+          <textarea id="detailNotes" rows="3" placeholder="Only you can see these notes..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+        </div>
+        <div class="flex gap-2">
+          <button id="saveDetailBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white font-bold transition">
+            Save Changes
+          </button>
+          <button id="deleteDetailBtn" type="button" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-sm transition">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NRC LIGHTBOX MODAL (for Admin Portal zoom) -->
+  <div id="nrcLightbox" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4">
+    <div class="relative max-w-4xl w-full flex flex-col items-center">
+      <div class="w-full flex items-center justify-between text-white mb-3 px-1">
+        <span id="nrcLightboxTitle" class="text-sm font-bold tracking-wide">NRC Preview</span>
+        <button id="closeNrcLightboxBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">Close &times;</button>
+      </div>
+      <img id="nrcLightboxImg" src="" alt="Full NRC View" class="max-h-[82vh] w-auto rounded-xl shadow-2xl border border-white/20 bg-white object-contain" />
+    </div>
+  </div>
+
+  <!-- LINK TO PART 2 (JAVASCRIPT) -->
+  <script src="./app.js" defer></script>
+</body>
+</html>
