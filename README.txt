@@ -10,9 +10,4 @@ Carefully recreated from start to finish using the verified v10/v11 structure:
   safe storage with in-memory fallback, Admin login/dashboard/CSV export,
   click-to-zoom lightbox, Escape-to-close, and runtime error guard.
 
-Deployment:
-1. Extract kwacha-card-website-v11.zip.
-2. Copy index.html and app.js from kwacha-card-v11 into your hosting root.
-3. Hard-refresh your browser after deployment.
-
 Support: support.kwachacard@gmail.com
