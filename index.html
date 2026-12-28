@@ -9,7 +9,233 @@
   .hidden{display:none!important;}
   .splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#070B10;}
 </style>
-  <link rel="stylesheet" href="./assets/styles.css" />
+  <style>
+:root {
+  --bg: #070B10;
+  --surface: #0D141D;
+  --surface-2: #131D29;
+  --emerald: #00C875;
+  --copper: #E08A3C;
+  --text: #F2F6FA;
+  --muted: #9FB0C3;
+  --border: rgba(255,255,255,0.12);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at 20% 0%, rgba(0,200,117,0.12), transparent 45%), var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+.container { width: min(1140px, 92vw); margin: 0 auto; }
+.section { padding: 64px 0; }
+.hidden { display: none !important; }
+.accent { color: var(--emerald); }
+.copper { color: var(--copper); }
+.muted { color: var(--muted); }
+
+/* 3D Link Animations */
+a {
+  position: relative;
+  color: var(--text);
+  text-decoration: none;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+a:hover, a:focus-visible {
+  color: var(--emerald);
+  transform: perspective(600px) translateZ(6px) rotateX(6deg) rotateY(-4deg);
+}
+a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--emerald), var(--copper));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+a:hover::after, a:focus-visible::after { transform: scaleX(1); }
+
+/* Splash Loader (5s opaque full-screen overlay) */
+.splash {
+  position: fixed; inset: 0; z-index: 9999;
+  display: grid; place-items: center;
+  background: var(--bg);
+  transition: opacity 0.45s ease;
+}
+.splash.fade-out { opacity: 0; pointer-events: none; }
+.splash-card {
+  width: min(420px, 90vw);
+  padding: 36px 28px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.brand-title { font-size: 1.7rem; font-weight: 800; letter-spacing: 0.08em; margin-top: 12px; }
+.brand-title span { color: var(--copper); }
+.splash-sub { color: var(--muted); margin: 6px 0 0; font-size: 0.94rem; }
+.progress-track { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 18px 0 10px; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--copper), var(--emerald)); transition: width 0.1s linear; }
+.splash-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); }
+.splash-skip { margin-top: 16px; font-size: 0.85rem; }
+
+/* Navbar */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  backdrop-filter: blur(12px);
+  background: rgba(7, 11, 16, 0.9);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+.nav-brand { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; }
+.dot-badge { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); }
+.nav-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.92rem; }
+.nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid transparent; border-radius: 10px;
+  padding: 10px 16px; font-weight: 600; cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-lg { padding: 13px 22px; }
+.btn-primary { background: var(--emerald); color: #05110B; }
+.btn-secondary { background: var(--copper); color: #140B03; }
+.btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+.btn-danger { background: #b91c1c; color: #fff; }
+.full-width { width: 100%; }
+
+/* Hero */
+.hero-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 36px; align-items: center; }
+.pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(0,200,117,0.14); color: var(--emerald); font-weight: 600; font-size: 0.88rem; }
+h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.12; margin: 16px 0; }
+.lead { color: var(--muted); font-size: 1.06rem; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0; }
+.trust-row { display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); font-size: 0.92rem; }
+
+.card-3d-wrap { perspective: 1000px; }
+.virtual-card {
+  background: linear-gradient(135deg, #11222B 0%, #0B121A 55%, #2A1B10 100%);
+  border: 1px solid rgba(224,138,60,0.45);
+  border-radius: 20px; padding: 24px; min-height: 210px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  transition: transform 0.2s ease;
+}
+.vc-top, .vc-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.vc-chip { width: 42px; height: 30px; border-radius: 6px; background: linear-gradient(135deg, #E08A3C, #F6C28B); }
+.vc-number { font-size: 1.25rem; letter-spacing: 0.14em; color: #E2E8F0; }
+.vc-bottom small { display: block; font-size: 0.7rem; color: var(--muted); }
+
+/* Section Headers + Directional Arrows */
+.section-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
+.section-arrow {
+  display: inline-grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 10px;
+  background: rgba(224,138,60,0.16); color: var(--copper);
+  font-weight: 800; flex-shrink: 0; margin-top: 4px;
+}
+.section-head h2 { margin: 0; font-size: 1.65rem; }
+.section-head p { margin: 4px 0 0; color: var(--muted); }
+
+/* Calculator */
+.calc-panel { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+.field-group { margin-bottom: 20px; }
+.field-label-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+input[type="range"] { width: 100%; accent-color: var(--emerald); }
+.dots-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dot-btn {
+  width: 12px; height: 12px; padding: 0; border-radius: 50%;
+  border: none; background: rgba(255,255,255,0.22); cursor: pointer;
+}
+.dot-btn.active { background: var(--emerald); transform: scale(1.2); }
+
+.calc-summary { background: var(--surface-2); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.metric { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.metric strong { font-size: 1.2rem; }
+.note { font-size: 0.9rem; color: var(--muted); margin: 0; }
+
+/* Steps & Reviews */
+.steps-grid, .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.step-card, .review-card, .review-form-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+.reviews-grid { margin-bottom: 24px; }
+.step-num { display: inline-block; font-size: 0.82rem; font-weight: 700; color: var(--copper); margin-bottom: 8px; }
+.review-card { display: flex; flex-direction: column; gap: 12px; }
+.review-top { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--emerald); }
+
+/* FAQ */
+.faq-list { display: grid; gap: 12px; }
+.faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.faq-q { width: 100%; text-align: left; background: none; border: none; color: var(--text); padding: 16px 20px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; }
+.faq-a { padding: 0 20px 16px; color: var(--muted); }
+
+/* Forms & Modals */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.full-span { grid-column: 1 / -1; }
+input, select, textarea {
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 1rem;
+}
+.modal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,0.78); display: grid; place-items: center; padding: 16px; }
+.modal-card { width: min(560px, 95vw); max-height: 90vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+.modal-lg { width: min(760px, 95vw); }
+.modal-xl { width: min(980px, 96vw); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.icon-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 16px; }
+.stepper { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.step-pill { padding: 6px 12px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 0.85rem; }
+.step-pill.active { background: var(--emerald); color: #05110B; font-weight: 700; }
+.summary-box, .success-box, .detail-box { margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+.checkbox-row { display: flex; gap: 10px; align-items: center; margin-top: 12px; font-size: 0.9rem; }
+
+/* Admin */
+.admin-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+.tab-btn.active { background: var(--copper); color: #140B03; font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.admin-reviews-list { display: grid; gap: 12px; }
+.admin-rev-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--surface-2); padding: 14px; border-radius: 12px; }
+.status-msg { margin-left: 10px; font-size: 0.9rem; color: var(--emerald); }
+.error-msg { margin-left: 10px; font-size: 0.9rem; color: #f87171; }
+
+.footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 0.92rem; }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-links { display: flex; gap: 16px; }
+
+@media (max-width: 820px) {
+  .hero-grid, .calc-panel { grid-template-columns: 1fr; }
+  .section { padding: 48px 0; }
+}
+
+/* v3 Polish & Mobile Fixes */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+}
+img { max-width: 100%; height: auto; }
+@media (max-width: 560px) {
+  .nav-inner { flex-direction: column; align-items: flex-start; }
+  .nav-links { gap: 10px 14px; }
+  .hero-cta .btn { width: 100%; }
+  .modal-card { padding: 18px; }
+}
+
+  </style>
 </head>
 <body>
   <!-- 5-Second Splash Loader -->
@@ -500,6 +726,576 @@
     </div>
   </div>
 
-  <script src="./assets/app.js"></script>
+  <script>
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function validateStep(stepNum) {
+  const stepEl = document.querySelector(`.form-step[data-step="${stepNum}"]`);
+  if (!stepEl) return true;
+  const inputs = stepEl.querySelectorAll("input, select, textarea");
+  for (const el of inputs) {
+    if (!el.checkValidity()) {
+      el.reportValidity();
+      return false;
+    }
+  }
+  return true;
+}
+
+const STORAGE_APPS = "kwacha_card_apps_v1";
+const STORAGE_REVS = "kwacha_card_reviews_v1";
+const ADMIN_EMAIL = "googomoney1@gmail.com";
+const ADMIN_PASS = "@12Litimo££";
+
+const SEED_REVIEWS = [
+  {
+    id: "rev-1",
+    name: "Mutale Phiri",
+    city: "Lusaka",
+    rating: 5,
+    comment: "No collateral was needed at all. My loan went straight to my Bank Transfer account in Zanaco smoothly.",
+    photo: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=300&q=80",
+    approved: true
+  },
+  {
+    id: "rev-2",
+    name: "Kelvin Tembo",
+    city: "Kitwe",
+    rating: 5,
+    comment: "Very simple English and clear dots on the calculator. Kwacha Card helped restock my shop fast.",
+    photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80",
+    approved: true
+  },
+  {
+    id: "rev-3",
+    name: "Charity Zulu",
+    city: "Ndola",
+    rating: 5,
+    comment: "I picked 1 month and paid weekly with zero stress. Great support from Kwacha Card.",
+    photo: "https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=300&q=80",
+    approved: true
+  },
+  {
+    id: "rev-4",
+    name: "Mwape Sichone",
+    city: "Livingstone",
+    rating: 5,
+    comment: "Stanbic Bank Transfer arrived as promised and NRC upload took two minutes.",
+    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+    approved: true
+  }
+];
+
+const FAQS = [
+  { q: "Is collateral needed for a Kwacha Card loan?", a: "No collateral is needed. You only complete your details, NRC upload, and payout method." },
+  { q: "How does the 1-month repayment work?", a: "A 1-month loan is paid weekly (4 weekly payments). Terms from 2 to 24 months are paid monthly." },
+  { q: "Can I receive money by Bank Transfer?", a: "Yes. Bank Transfer (for example Zanaco, Stanbic, or FNB Zambia) is supported alongside MTN MoMo, Airtel Money, and Zamtel Kwacha." }
+];
+
+const TOUR_STEPS = [
+  { target: "hero", title: "Welcome to Kwacha Card", body: "Borrow K1,000 to K100,000 with no collateral needed. Funds can be sent via Bank Transfer or Mobile Money." },
+  { target: "calculator", title: "Dot-Marked Loan Calculator", body: "Slide or click the dots for K1,000–K100,000 and 1–24 months. 1 month calculates weekly payments." },
+  { target: "procedure", title: "Full Application Procedure", body: "Start with your full name, upload your NRC & selfie, then choose Bank Transfer or Mobile Money." },
+  { target: "reviews", title: "Borrower Reviews & Selfie Upload", body: "Read encouraging Zambian reviews or submit your own with a selfie." },
+  { target: "faq", title: "Simple Answers & Admin Portal", body: "Check FAQs anytime, or open Admin Portal to manage applications and reviews." }
+];
+
+const BLOCKED_WORDS = ["scam", "fraud", "trash", "terrible", "worst", "hate", "idiot", "stupid", "fake", "rubbish", "useless", "bad"];
+
+function loadApps() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_APPS) || "[]"); } catch { return []; }
+}
+function saveApps(apps) {
+  localStorage.setItem(STORAGE_APPS, JSON.stringify(apps));
+}
+function loadReviews() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_REVS) || "null");
+    if (!Array.isArray(raw) || raw.length === 0) {
+      localStorage.setItem(STORAGE_REVS, JSON.stringify(SEED_REVIEWS));
+      return [...SEED_REVIEWS];
+    }
+    return raw;
+  } catch {
+    return [...SEED_REVIEWS];
+  }
+}
+function saveReviews(revs) {
+  localStorage.setItem(STORAGE_REVS, JSON.stringify(revs));
+}
+
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function fmtZmw(n) {
+  return "K" + Math.round(n).toLocaleString("en-US");
+}
+
+function calcLoan(amount, months) {
+  const interest = amount * 0.15;
+  const total = amount + interest;
+  if (months === 1) {
+    return { interest, total, installment: total / 4, label: "Weekly Payment (4x)", isWeekly: true };
+  }
+  return { interest, total, installment: total / months, label: "Monthly Payment", isWeekly: false };
+}
+
+/* 5-Second Splash */
+(function initSplash() {
+  const splash = document.getElementById("splash");
+  const bar = document.getElementById("splashBar");
+  const pct = document.getElementById("splashPct");
+  const step = document.getElementById("splashStep");
+  const start = Date.now();
+  const duration = 5000;
+
+  const skipBtn = document.getElementById("skipSplashBtn");
+  const finishSplash = () => {
+    clearInterval(timer);
+    if (!splash.parentNode) return;
+    splash.classList.add("fade-out");
+    setTimeout(() => { splash.remove(); openTour(0); }, 350);
+  };
+  if (skipBtn) skipBtn.addEventListener("click", finishSplash);
+  const timer = setInterval(() => {
+    const elapsed = Date.now() - start;
+    const progress = Math.min(100, (elapsed / duration) * 100);
+    bar.style.width = progress + "%";
+    pct.textContent = Math.round(progress) + "%";
+    if (progress < 35) step.textContent = "Loading Kwacha Card shield...";
+    else if (progress < 75) step.textContent = "Preparing Bank Transfer & NRC tools...";
+    else step.textContent = "Almost ready...";
+
+    if (elapsed >= duration) { finishSplash(); }
+  }, 50);
+})();
+
+/* Calculator & Dots */
+const amountRange = document.getElementById("amountRange");
+const monthsRange = document.getElementById("monthsRange");
+const payoutExample = document.getElementById("payoutExample");
+
+function buildDots() {
+  const amountDots = document.getElementById("amountDots");
+  const monthsDots = document.getElementById("monthsDots");
+  const sampleAmounts = [1000, 5000, 10000, 15000, 25000, 40000, 60000, 80000, 100000];
+  amountDots.innerHTML = sampleAmounts.map(a => `<button type="button" class="dot-btn" data-amt="${a}" title="K${a.toLocaleString()}"></button>`).join("");
+  amountDots.querySelectorAll(".dot-btn").forEach(btn => {
+    btn.addEventListener("click", () => { amountRange.value = btn.dataset.amt; updateCalc(); });
+  });
+
+  monthsDots.innerHTML = Array.from({ length: 24 }, (_, i) => i + 1)
+    .map(m => `<button type="button" class="dot-btn" data-m="${m}" title="${m} month(s)"></button>`).join("");
+  monthsDots.querySelectorAll(".dot-btn").forEach(btn => {
+    btn.addEventListener("click", () => { monthsRange.value = btn.dataset.m; updateCalc(); });
+  });
+}
+
+function updateCalc() {
+  const amount = Number(amountRange.value);
+  const months = Number(monthsRange.value);
+  const res = calcLoan(amount, months);
+
+  document.getElementById("amountDisplay").textContent = fmtZmw(amount);
+  document.getElementById("monthsDisplay").textContent = months === 1 ? "1 Month (Weekly)" : `${months} Months`;
+  document.getElementById("installmentLabel").textContent = res.label;
+  document.getElementById("installmentDisplay").textContent = fmtZmw(res.installment);
+  document.getElementById("interestDisplay").textContent = fmtZmw(res.interest);
+  document.getElementById("totalDisplay").textContent = fmtZmw(res.total);
+  document.getElementById("cardPayoutPreview").textContent = payoutExample.value.split(" ")[0].toUpperCase();
+
+  document.getElementById("repaymentNote").textContent = res.isWeekly
+    ? `No collateral needed. 1-month loan is paid weekly (${fmtZmw(res.installment)} x 4) via ${payoutExample.value}.`
+    : `No collateral needed. Paid monthly via ${payoutExample.value}.`;
+
+  document.querySelectorAll("#monthsDots .dot-btn").forEach(d => {
+    d.classList.toggle("active", Number(d.dataset.m) === months);
+  });
+  document.querySelectorAll("#amountDots .dot-btn").forEach(d => {
+    d.classList.toggle("active", Number(d.dataset.amt) <= amount);
+  });
+}
+
+amountRange.addEventListener("input", updateCalc);
+monthsRange.addEventListener("input", updateCalc);
+payoutExample.addEventListener("change", updateCalc);
+buildDots();
+updateCalc();
+
+/* 3D Virtual Card Tilt */
+const vCard = document.getElementById("virtualCard");
+vCard.addEventListener("mousemove", (e) => {
+  const r = vCard.getBoundingClientRect();
+  const rx = ((e.clientY - r.top) / r.height - 0.5) * -18;
+  const ry = ((e.clientX - r.left) / r.width - 0.5) * 18;
+  vCard.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+});
+vCard.addEventListener("mouseleave", () => { vCard.style.transform = "rotateX(0) rotateY(0)"; });
+
+/* Reviews & Silent Moderation */
+function isPositiveReview(text) {
+  const low = text.toLowerCase();
+  if (BLOCKED_WORDS.some(w => low.includes(w))) return false;
+  return true;
+}
+
+function renderReviews() {
+  const revs = loadReviews().filter(r => r.approved);
+  const grid = document.getElementById("reviewsGrid");
+  grid.innerHTML = revs.map(r => `
+    <article class="review-card">
+      <div class="review-top">
+        <img class="avatar" src="${r.photo}" alt="${r.name}" onerror="this.src='https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=300&q=80'" />
+        <div>
+          <strong>${r.name}</strong>
+          <div class="muted" style="font-size:0.85rem;">${r.city} · ${"★".repeat(r.rating)}</div>
+        </div>
+      </div>
+      <p style="margin:0;">"${r.comment}"</p>
+    </article>
+  `).join("");
+}
+
+document.getElementById("reviewForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("reviewMsg");
+  const comment = document.getElementById("revComment").value.trim();
+  const file = document.getElementById("revSelfie").files[0];
+
+  if (!isPositiveReview(comment)) {
+    msg.className = "error-msg";
+    msg.textContent = "Review could not be published. Please keep feedback respectful and encouraging.";
+    return;
+  }
+
+  const photo = file ? await fileToDataUrl(file) : SEED_REVIEWS[0].photo;
+  const revs = loadReviews();
+  revs.unshift({
+    id: "rev-" + Date.now(),
+    name: document.getElementById("revName").value.trim(),
+    city: document.getElementById("revCity").value.trim(),
+    rating: Number(document.getElementById("revRating").value),
+    comment,
+    photo,
+    approved: false
+  });
+  saveReviews(revs);
+  e.target.reset();
+  msg.className = "status-msg";
+  msg.textContent = "Thank you! Your review has been sent for Admin approval.";
+});
+
+/* FAQ */
+document.getElementById("faqList").innerHTML = FAQS.map((f, i) => `
+  <div class="faq-item">
+    <button type="button" class="faq-q" aria-expanded="false" data-faq="${i}">
+      <span>${f.q}</span><span>+</span>
+    </button>
+    <div class="faq-a hidden">${f.a}</div>
+  </div>
+`).join("");
+document.querySelectorAll(".faq-q").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const ans = btn.nextElementSibling;
+    const open = !ans.classList.contains("hidden");
+    ans.classList.toggle("hidden", open);
+    btn.lastElementChild.textContent = open ? "+" : "−";
+  });
+});
+
+/* Orientation Tour (Pausable) */
+let tourIndex = 0;
+let tourPaused = false;
+let tourTimer = null;
+
+function openTour(idx = 0) {
+  tourIndex = idx;
+  tourPaused = false;
+  document.getElementById("orientationModal").classList.remove("hidden");
+  renderTourStep();
+  startTourTimer();
+}
+function startTourTimer() {
+  clearInterval(tourTimer);
+  if (tourPaused) return;
+  tourTimer = setInterval(() => {
+    tourIndex = (tourIndex + 1) % TOUR_STEPS.length;
+    renderTourStep();
+  }, 5000);
+}
+function renderTourStep() {
+  const s = TOUR_STEPS[tourIndex];
+  document.getElementById("tourCounter").textContent = `${tourIndex + 1} / ${TOUR_STEPS.length}`;
+  document.getElementById("tourTitle").textContent = s.title;
+  document.getElementById("tourBody").textContent = s.body;
+  document.getElementById("tourPauseBtn").textContent = tourPaused ? "Resume" : "Pause";
+  const el = document.querySelector(`[data-tour="${s.target}"]`);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function closeTour() {
+  clearInterval(tourTimer);
+  document.getElementById("orientationModal").classList.add("hidden");
+}
+document.getElementById("orientationLink").addEventListener("click", (e) => { e.preventDefault(); openTour(0); });
+document.getElementById("footerOrientationLink").addEventListener("click", (e) => { e.preventDefault(); openTour(0); });
+document.getElementById("tourCloseBtn").addEventListener("click", closeTour);
+document.getElementById("tourPrevBtn").addEventListener("click", () => { tourIndex = (tourIndex - 1 + TOUR_STEPS.length) % TOUR_STEPS.length; renderTourStep(); startTourTimer(); });
+document.getElementById("tourNextBtn").addEventListener("click", () => { tourIndex = (tourIndex + 1) % TOUR_STEPS.length; renderTourStep(); startTourTimer(); });
+document.getElementById("tourPauseBtn").addEventListener("click", () => { tourPaused = !tourPaused; renderTourStep(); startTourTimer(); });
+
+/* Application Modal */
+const applyModal = document.getElementById("applyModal");
+let currentStep = 1;
+
+function setStep(step) {
+  currentStep = step;
+  document.querySelectorAll(".form-step").forEach(el => el.classList.toggle("hidden", Number(el.dataset.step) !== step));
+  document.querySelectorAll(".stepper .step-pill").forEach(el => el.classList.toggle("active", Number(el.dataset.step) === step));
+  if (step === 3) {
+    const amt = Number(amountRange.value);
+    const mos = Number(monthsRange.value);
+    const res = calcLoan(amt, mos);
+    document.getElementById("appSummaryBox").innerHTML = `
+      <strong>Plan Summary:</strong> ${fmtZmw(amt)} for ${mos === 1 ? "1 Month (Weekly)" : mos + " Months"} ·
+      ${res.label}: <strong>${fmtZmw(res.installment)}</strong> · Total: <strong>${fmtZmw(res.total)}</strong> · No Collateral Needed.
+    `;
+  }
+}
+
+function openApply() {
+  document.getElementById("applyForm").classList.remove("hidden");
+  document.getElementById("applySuccess").classList.add("hidden");
+  setStep(1);
+  applyModal.classList.remove("hidden");
+}
+document.getElementById("openApplyBtn").addEventListener("click", openApply);
+document.getElementById("heroApplyBtn").addEventListener("click", openApply);
+document.getElementById("calcApplyBtn").addEventListener("click", openApply);
+document.getElementById("applyCloseBtn").addEventListener("click", () => applyModal.classList.add("hidden"));
+
+document.getElementById("appName").addEventListener("input", (e) => {
+  document.getElementById("cardHolderPreview").textContent = (e.target.value || "YOUR FULL NAME").toUpperCase();
+});
+
+document.getElementById("toStep2Btn").addEventListener("click", () => { if (validateStep(1)) setStep(2); });
+document.getElementById("backToStep1Btn").addEventListener("click", () => setStep(1));
+document.getElementById("toStep3Btn").addEventListener("click", () => { if (validateStep(2)) setStep(3); });
+document.getElementById("backToStep2Btn").addEventListener("click", () => setStep(2));
+
+const payoutSelect = document.getElementById("payoutMethod");
+function syncPayoutFields() {
+  const isBank = payoutSelect.value === "Bank Transfer";
+  document.getElementById("bankNameWrap").style.display = isBank ? "flex" : "none";
+  document.getElementById("bankAccountWrap").style.display = isBank ? "flex" : "none";
+  document.getElementById("bankName").required = isBank;
+  document.getElementById("bankAccount").required = isBank;
+}
+payoutSelect.addEventListener("change", syncPayoutFields);
+syncPayoutFields();
+
+document.getElementById("applyForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const frontFile = document.getElementById("nrcFront").files[0];
+  const backFile = document.getElementById("nrcBack").files[0];
+  const selfieFile = document.getElementById("appSelfie").files[0];
+
+  const app = {
+    ref: "KC-" + Math.floor(100000 + Math.random() * 900000),
+    name: document.getElementById("appName").value.trim(),
+    phone: document.getElementById("appPhone").value.trim(),
+    email: document.getElementById("appEmail").value.trim(),
+    city: document.getElementById("appCity").value.trim(),
+    province: document.getElementById("appProvince").value,
+    income: document.getElementById("appIncome").value,
+    kin: document.getElementById("appKin").value.trim(),
+    purpose: document.getElementById("appPurpose").value.trim(),
+    nrc: document.getElementById("appNrc").value.trim(),
+    payoutMethod: payoutSelect.value,
+    bankName: document.getElementById("bankName").value.trim(),
+    bankAccount: document.getElementById("bankAccount").value.trim(),
+    payoutNumber: document.getElementById("payoutNumber").value.trim(),
+    amount: Number(amountRange.value),
+    months: Number(monthsRange.value),
+    status: "Pending",
+    nrcFrontUrl: frontFile ? await fileToDataUrl(frontFile) : "",
+    nrcBackUrl: backFile ? await fileToDataUrl(backFile) : "",
+    selfieUrl: selfieFile ? await fileToDataUrl(selfieFile) : "",
+    createdAt: new Date().toLocaleString()
+  };
+
+  const apps = loadApps();
+  apps.unshift(app);
+  saveApps(apps);
+
+  document.getElementById("applyForm").classList.add("hidden");
+  const box = document.getElementById("applySuccess");
+  box.classList.remove("hidden");
+  box.innerHTML = `<h4>Application Submitted!</h4><p>Reference: <strong>${app.ref}</strong> · Applicant: <strong>${app.name}</strong> · Payout: <strong>${app.payoutMethod}</strong>. Saved to Admin Portal.</p>`;
+});
+
+/* Admin Portal */
+const adminModal = document.getElementById("adminModal");
+document.getElementById("openAdminBtn").addEventListener("click", () => adminModal.classList.remove("hidden"));
+document.getElementById("adminCloseBtn").addEventListener("click", () => adminModal.classList.add("hidden"));
+
+document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = document.getElementById("adminEmail").value.trim();
+  const pass = document.getElementById("adminPass").value;
+  const err = document.getElementById("adminLoginError");
+  if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+    err.textContent = "";
+    document.getElementById("adminLoginView").classList.add("hidden");
+    document.getElementById("adminDashboardView").classList.remove("hidden");
+    renderAdmin();
+  } else {
+    err.textContent = "Invalid administrator credentials.";
+  }
+});
+
+document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+  document.getElementById("adminDashboardView").classList.add("hidden");
+  document.getElementById("adminLoginView").classList.remove("hidden");
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const isApps = btn.dataset.tab === "applicants";
+    document.getElementById("adminApplicantsTab").classList.toggle("hidden", !isApps);
+    document.getElementById("adminReviewsTab").classList.toggle("hidden", isApps);
+  });
+});
+
+function renderAdmin() {
+  const apps = loadApps();
+  const revs = loadReviews();
+  document.getElementById("appCount").textContent = apps.length;
+  document.getElementById("revCount").textContent = revs.length;
+
+  const tbody = document.getElementById("applicantsTbody");
+  tbody.innerHTML = apps.length ? apps.map((a, idx) => `
+    <tr>
+      <td>${a.ref}</td>
+      <td>${a.name}</td>
+      <td>${a.nrc}</td>
+      <td>${fmtZmw(a.amount)}</td>
+      <td>${a.months}m</td>
+      <td>${a.payoutMethod}${a.bankName ? " (" + a.bankName + ")" : ""}</td>
+      <td>${a.status}</td>
+      <td>
+        <button type="button" class="btn btn-ghost" onclick="viewApp(${idx})">View</button>
+        <button type="button" class="btn btn-primary" onclick="setAppStatus(${idx},'Approved')">Approve</button>
+        <button type="button" class="btn btn-danger" onclick="deleteApp(${idx})">Delete</button>
+      </td>
+    </tr>
+  `).join("") : `<tr><td colspan="8" class="muted">No applications yet.</td></tr>`;
+
+  const revList = document.getElementById("adminReviewsList");
+  revList.innerHTML = revs.map(r => `
+    <div class="admin-rev-row">
+      <div>
+        <strong>${r.name}</strong> (${r.city}) · ${r.rating}★ · <em>${r.approved ? "Approved" : "Pending"}</em>
+        <div>${r.comment}</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn btn-primary" onclick="approveRev('${r.id}')">Approve</button>
+        <button type="button" class="btn btn-secondary" onclick="openEditRev('${r.id}')">Edit</button>
+        <button type="button" class="btn btn-danger" onclick="deleteRev('${r.id}')">Delete</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+window.viewApp = (idx) => {
+  const a = loadApps()[idx];
+  const box = document.getElementById("applicantDetailBox");
+  box.classList.remove("hidden");
+  box.innerHTML = `
+    <h4>${a.name} (${a.ref})</h4>
+    <p>Phone: ${a.phone} | Email: ${a.email} | Location: ${a.city}, ${a.province} | Income: K${a.income} | Kin: ${a.kin}</p>
+    <p>Payout: ${a.payoutMethod} | Bank: ${a.bankName || "-"} | Account: ${a.bankAccount || "-"} | Mobile: ${a.payoutNumber}</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;">
+      ${a.nrcFrontUrl ? `<img src="${a.nrcFrontUrl}" alt="NRC Front" style="width:150px;border-radius:8px;" />` : ""}
+      ${a.nrcBackUrl ? `<img src="${a.nrcBackUrl}" alt="NRC Back" style="width:150px;border-radius:8px;" />` : ""}
+      ${a.selfieUrl ? `<img src="${a.selfieUrl}" alt="Selfie" style="width:150px;border-radius:8px;" />` : ""}
+    </div>
+  `;
+};
+window.setAppStatus = (idx, status) => { const apps = loadApps(); apps[idx].status = status; saveApps(apps); renderAdmin(); };
+window.deleteApp = (idx) => { const apps = loadApps(); apps.splice(idx, 1); saveApps(apps); renderAdmin(); };
+
+window.approveRev = (id) => {
+  const revs = loadReviews().map(r => r.id === id ? { ...r, approved: true } : r);
+  saveReviews(revs); renderReviews(); renderAdmin();
+};
+window.deleteRev = (id) => {
+  const revs = loadReviews().filter(r => r.id !== id);
+  saveReviews(revs); renderReviews(); renderAdmin();
+};
+window.openEditRev = (id) => {
+  const r = loadReviews().find(x => x.id === id);
+  if (!r) return;
+  document.getElementById("editRevId").value = r.id;
+  document.getElementById("editRevName").value = r.name;
+  document.getElementById("editRevCity").value = r.city;
+  document.getElementById("editRevRating").value = r.rating;
+  document.getElementById("editRevComment").value = r.comment;
+  document.getElementById("editReviewModal").classList.remove("hidden");
+};
+document.getElementById("editRevCloseBtn").addEventListener("click", () => document.getElementById("editReviewModal").classList.add("hidden"));
+document.getElementById("editReviewForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const id = document.getElementById("editRevId").value;
+  const revs = loadReviews().map(r => r.id === id ? {
+    ...r,
+    name: document.getElementById("editRevName").value.trim(),
+    city: document.getElementById("editRevCity").value.trim(),
+    rating: Number(document.getElementById("editRevRating").value),
+    comment: document.getElementById("editRevComment").value.trim()
+  } : r);
+  saveReviews(revs);
+  document.getElementById("editReviewModal").classList.add("hidden");
+  renderReviews(); renderAdmin();
+});
+
+document.getElementById("exportCsvBtn").addEventListener("click", () => {
+  const apps = loadApps();
+  const headers = ["Ref", "Name", "Phone", "Email", "City", "Province", "NRC", "Amount", "Months", "Payout", "Bank", "Account", "Status"];
+  const rows = apps.map(a => [a.ref, a.name, a.phone, a.email, a.city, a.province, a.nrc, a.amount, a.months, a.payoutMethod, a.bankName, a.bankAccount, a.status]);
+  const csv = [headers, ...rows].map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url; link.download = "kwacha_card_applicants.csv"; link.click();
+  URL.revokeObjectURL(url);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeTour();
+    applyModal.classList.add("hidden");
+    adminModal.classList.add("hidden");
+    document.getElementById("editReviewModal").classList.add("hidden");
+  }
+});
+
+renderReviews();
+
+  </script>
 </body>
 </html>
