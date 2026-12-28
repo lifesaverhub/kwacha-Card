@@ -1,8 +1,3 @@
-# KWACHA CARD Website Package
+# KWACHA CARD Website (v3 Audited & Fixed)
 
-Open `index.html` in any web browser (or serve the folder with a local static server).
-
-## Included Files
-- `index.html` — Complete Kwacha Card layout, 5-second splash loader, pausable orientation modal, full application modal, and Admin Portal.
-- `assets/styles.css` — Deep obsidian/emerald/copper design system, 3D link animations, and responsive layouts.
-- `assets/app.js` — Dot-marked loan calculator (K1,000–K100,000, 1–24 months, weekly 1-month repayment), Bank Transfer & MoMo payout support, moderated reviews with selfie upload, and Admin Portal (`googomoney1@gmail.com` / `@12Litimo££`).
+Extract the entire `kwacha-card/` folder and open it over a local HTTP server (for example `npx serve .` or `python3 -m http.server 8080`) or deploy directly to a static host.

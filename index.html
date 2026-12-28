@@ -4,15 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KWACHA CARD — Simple Zambian Loans (No Collateral Needed)</title>
-  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+  html,body{margin:0;background:#070B10;color:#F2F6FA;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
+  .hidden{display:none!important;}
+  .splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#070B10;}
+</style>
+  <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
   <!-- 5-Second Splash Loader -->
-  <div id="splash" class="splash" aria-label="Loading Kwacha Card">
+  <div id="splash" class="splash" role="status" aria-live="polite" aria-label="Loading Kwacha Card">
     <div class="splash-card">
       <div class="logo-mark" aria-hidden="true">
         <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
-          <path d="M32 4L54 13V30C54 44.8 44.6 56.2 32 60C19.4 56.2 10 44.8 10 30V13L32 4Z" stroke="#00C875" stroke-width="2.5" fill="rgba(0,200,117,0.12)"/>
+          <path d="M32 4L54 13V30C54 44.8 44.6 56.2 32 60C19.4 56.2 10 44.8 10 30V13L32 4Z" stroke="#00C875" stroke-width="2.5" fill="rgba(0,200,117,0.14)"/>
           <rect x="17" y="22" width="30" height="20" rx="4" stroke="#E08A3C" stroke-width="2.2" fill="#0B121A"/>
           <circle cx="25" cy="32" r="3" fill="#00C875"/>
           <line x1="32" y1="36" x2="42" y2="36" stroke="#E08A3C" stroke-width="2.2" stroke-linecap="round"/>
@@ -22,6 +27,7 @@
       <p class="splash-sub">No Collateral Needed · Simple Zambian Loans</p>
       <div class="progress-track"><div id="splashBar" class="progress-fill"></div></div>
       <div class="splash-meta"><span id="splashStep">Starting secure session...</span><span id="splashPct">0%</span></div>
+      <button id="skipSplashBtn" class="btn btn-ghost splash-skip" type="button">Skip Loading</button>
     </div>
   </div>
 
@@ -295,7 +301,6 @@
       </div>
 
       <form id="applyForm">
-        <!-- Step 1 -->
         <div class="form-step" data-step="1">
           <div class="form-grid">
             <div class="field">
@@ -340,7 +345,6 @@
           </div>
         </div>
 
-        <!-- Step 2 -->
         <div class="form-step hidden" data-step="2">
           <div class="form-grid">
             <div class="field full-span">
@@ -366,7 +370,6 @@
           </div>
         </div>
 
-        <!-- Step 3 -->
         <div class="form-step hidden" data-step="3">
           <div class="form-grid">
             <div class="field">
@@ -497,6 +500,6 @@
     </div>
   </div>
 
-  <script src="assets/app.js"></script>
+  <script src="./assets/app.js"></script>
 </body>
 </html>

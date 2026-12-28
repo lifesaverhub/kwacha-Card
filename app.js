@@ -1,3 +1,25 @@
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function validateStep(stepNum) {
+  const stepEl = document.querySelector(`.form-step[data-step="${stepNum}"]`);
+  if (!stepEl) return true;
+  const inputs = stepEl.querySelectorAll("input, select, textarea");
+  for (const el of inputs) {
+    if (!el.checkValidity()) {
+      el.reportValidity();
+      return false;
+    }
+  }
+  return true;
+}
+
 const STORAGE_APPS = "kwacha_card_apps_v1";
 const STORAGE_REVS = "kwacha_card_reviews_v1";
 const ADMIN_EMAIL = "googomoney1@gmail.com";
@@ -111,6 +133,14 @@ function calcLoan(amount, months) {
   const start = Date.now();
   const duration = 5000;
 
+  const skipBtn = document.getElementById("skipSplashBtn");
+  const finishSplash = () => {
+    clearInterval(timer);
+    if (!splash.parentNode) return;
+    splash.classList.add("fade-out");
+    setTimeout(() => { splash.remove(); openTour(0); }, 350);
+  };
+  if (skipBtn) skipBtn.addEventListener("click", finishSplash);
   const timer = setInterval(() => {
     const elapsed = Date.now() - start;
     const progress = Math.min(100, (elapsed / duration) * 100);
@@ -120,14 +150,7 @@ function calcLoan(amount, months) {
     else if (progress < 75) step.textContent = "Preparing Bank Transfer & NRC tools...";
     else step.textContent = "Almost ready...";
 
-    if (elapsed >= duration) {
-      clearInterval(timer);
-      splash.classList.add("fade-out");
-      setTimeout(() => {
-        splash.remove();
-        openTour(0);
-      }, 450);
-    }
+    if (elapsed >= duration) { finishSplash(); }
   }, 50);
 })();
 
@@ -338,17 +361,21 @@ document.getElementById("appName").addEventListener("input", (e) => {
   document.getElementById("cardHolderPreview").textContent = (e.target.value || "YOUR FULL NAME").toUpperCase();
 });
 
-document.getElementById("toStep2Btn").addEventListener("click", () => setStep(2));
+document.getElementById("toStep2Btn").addEventListener("click", () => { if (validateStep(1)) setStep(2); });
 document.getElementById("backToStep1Btn").addEventListener("click", () => setStep(1));
-document.getElementById("toStep3Btn").addEventListener("click", () => setStep(3));
+document.getElementById("toStep3Btn").addEventListener("click", () => { if (validateStep(2)) setStep(3); });
 document.getElementById("backToStep2Btn").addEventListener("click", () => setStep(2));
 
 const payoutSelect = document.getElementById("payoutMethod");
-payoutSelect.addEventListener("change", () => {
+function syncPayoutFields() {
   const isBank = payoutSelect.value === "Bank Transfer";
   document.getElementById("bankNameWrap").style.display = isBank ? "flex" : "none";
   document.getElementById("bankAccountWrap").style.display = isBank ? "flex" : "none";
-});
+  document.getElementById("bankName").required = isBank;
+  document.getElementById("bankAccount").required = isBank;
+}
+payoutSelect.addEventListener("change", syncPayoutFields);
+syncPayoutFields();
 
 document.getElementById("applyForm").addEventListener("submit", async (e) => {
   e.preventDefault();
