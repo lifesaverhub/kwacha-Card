@@ -207,3 +207,11 @@ th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left
 @media (max-width: 820px) {
   .hero-grid, .calc-panel { grid-template-columns: 1fr; }
 }
+
+
+/* Added safety notices and responsive touch targets */
+.site-demo-banner { position: relative; z-index: 90; padding: 10px 16px; text-align: center; background: #7c2d12; color: #fff7ed; font-weight: 700; font-size: 0.9rem; }
+.notice { padding: 12px 14px; margin: 12px 0 18px; border: 1px solid #d97706; border-radius: 10px; background: rgba(217,119,6,.12); color: #ffdfad; line-height: 1.5; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+button, input, select, textarea { max-width: 100%; }
+@media (max-width: 600px) { .nav-links { width: 100%; } .nav-actions { width: 100%; } .nav-actions .btn { flex: 1; } .modal-card { padding: 16px; } .site-demo-banner { font-size: .8rem; } }

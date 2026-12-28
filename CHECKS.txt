@@ -1,0 +1,8 @@
+Static package checks
+=====================
+HTML IDs referenced by JavaScript but not present: None
+JavaScript contains browser-side admin credentials: No
+JavaScript stores applicant data in localStorage: No
+JavaScript reads uploaded identity files: No
+HTML asset paths: assets/app.js and assets/styles.css
+Note: Static checks are not a substitute for full browser/backend testing.
