@@ -1,20 +1,16 @@
-# KWACHA CARD — Zambia Simple Loan Website
+# KWACHA CARD — GitHub Pages Ready Website
 
-A complete, responsive, single-page loan website ready for **GitHub Pages** hosting.
+This zip contains the complete, self-contained **KWACHA CARD** Zambian loan website, ready to host on **GitHub Pages** with zero build steps.
 
-## Features Included
-- **5-Second Splash Loader** with custom SVG shield/card emblem
-- **Pausable 5-Step Website Orientation** (with single Orientation link)
-- **3D Link Animations** & directional section arrows
-- **Dot-Marked Loan Calculator** (`K1,000`–`K100,000` & `1`–`24` months, with 1-month weekly repayment)
-- **No Collateral Needed** messaging throughout
-- **Full 3-Step Loan Application** with NRC Front/Back/Selfie uploads (image-compressed for `localStorage`) and **Bank Transfer** (Zanaco, Stanbic, FNB Zambia) alongside MTN MoMo, Airtel Money, and Zamtel Kwacha
-- **4 Zambian Borrower Reviews** + Write a Review form with selfie upload
-- **Protected Admin Portal** with Applicants management (KPIs, search, status filter, zoomable NRC lightbox, CSV export) and Reviews Management (**Approve / Edit / Delete**)
+## Files Included
+- `index.html` — The complete Kwacha Card website (entry point required by GitHub Pages).
+- `README.md` — Simple GitHub deployment instructions.
+- `.nojekyll` — Tells GitHub Pages to serve files directly without Jekyll processing.
 
-## How to Host on GitHub Pages
-1. Create a new repository on GitHub (e.g. `kwacha-card`).
-2. Extract this zip and upload `index.html`, `README.md`, and `.nojekyll` to the root of your repository.
-3. Go to **Settings → Pages**.
-4. Under **Source**, choose **Deploy from a branch**, select `main` and `/ (root)`, and click **Save**.
-5. Your site will be live at `https://<your-username>.github.io/kwacha-card/`.
+## How to Deploy on GitHub Pages (100% Working)
+1. Unzip this folder on your computer or phone.
+2. Create a new repository on [GitHub](https://github.com/new) (e.g., `kwacha-card`).
+3. Click **uploading an existing file**, drag and drop `index.html`, `README.md`, and `.nojekyll`, and click **Commit changes**.
+4. Go to **Settings → Pages**.
+5. Under **Branch**, select `main` and `/ (root)`, then click **Save**.
+6. Wait 1–2 minutes and your live website URL will appear at `https://<your-username>.github.io/<repo-name>/`.

@@ -1,1409 +1,1604 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KWACHA CARD — Simple Loans in Zambia (No Collateral Needed)</title>
-  <meta name="description" content="Get fast, simple loans from K1,000 to K100,000 in Zambia with No Collateral Needed. Receive money via MTN MoMo, Airtel Money, Zamtel Kwacha, or Bank Transfer (Zanaco, Stanbic, FNB Zambia)." />
+  <title>KWACHA CARD — Simple Fast Loans in Zambia (No Collateral Needed)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070B10',
+            surface: '#0E1520',
+            emerald: {
+              brand: '#00C875',
+              dark: '#009E5C',
+              glow: 'rgba(0, 200, 117, 0.25)'
+            },
+            copper: {
+              brand: '#E08A3C',
+              light: '#F2A963'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
   <style>
     :root {
-      --bg: #070B10;
-      --surface: #0D141C;
-      --surface-2: #121C27;
+      --bg-obsidian: #070B10;
+      --bg-surface: #0E1520;
       --emerald: #00C875;
       --copper: #E08A3C;
-      --text: #F2F6FA;
-      --muted: #93A4B8;
-      --border: rgba(255, 255, 255, 0.09);
     }
-    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(0, 200, 117, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(224, 138, 60, 0.13), transparent 34%),
-        var(--bg);
-      color: var(--text);
+      background-color: var(--bg-obsidian);
+      color: #F3F6FA;
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
 
-    /* 3D Link Animations */
-    a {
-      display: inline-block;
-      position: relative;
-      transform-style: preserve-3d;
-      perspective: 700px;
-      transition: transform 0.28s cubic-bezier(.22,1,.36,1), color 0.25s ease, text-shadow 0.25s ease;
+    /* Ambient Glow Background */
+    .ambient-bg {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(0, 200, 117, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(224, 138, 60, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 82%, rgba(0, 200, 117, 0.08), transparent 42%),
+        #070B10;
     }
-    a::after {
-      content: "";
+
+    /* Glass Card */
+    .glass {
+      background: rgba(14, 21, 32, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* 3D Link Animations */
+    a.link-3d, nav a, footer a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transform-style: preserve-3d;
+      perspective: 600px;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, text-shadow 0.25s ease;
+    }
+    a.link-3d::after, nav a::after, footer a::after {
+      content: '';
       position: absolute;
       left: 0;
-      bottom: -3px;
+      bottom: -4px;
       width: 100%;
       height: 2px;
-      background: linear-gradient(90deg, var(--emerald), var(--copper));
-      transform: scaleX(0);
+      background: linear-gradient(90deg, #00C875, #E08A3C);
+      transform: scaleX(0) translateZ(10px);
       transform-origin: left;
-      transition: transform 0.28s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       border-radius: 999px;
     }
-    a:hover, a:focus-visible {
-      transform: perspective(700px) translateZ(10px) rotateX(10deg) rotateY(-6deg) scale(1.04);
-      color: #6df0b5;
-      text-shadow: 0 6px 18px rgba(0, 200, 117, 0.45);
+    a.link-3d:hover, nav a:hover, footer a:hover,
+    a.link-3d:focus-visible, nav a:focus-visible, footer a:focus-visible {
+      transform: perspective(600px) rotateX(10deg) rotateY(-6deg) translateY(-2px) translateZ(14px);
+      color: #00C875;
+      text-shadow: 0 8px 24px rgba(0, 200, 117, 0.45);
       outline: none;
     }
-    a:hover::after, a:focus-visible::after {
-      transform: scaleX(1);
-    }
-    a.no-underline-fx::after { display: none; }
-
-    /* Glass & Card Styling */
-    .glass {
-      background: rgba(13, 20, 28, 0.78);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-    }
-    .glass-card {
-      background: linear-gradient(145deg, rgba(18, 28, 39, 0.92), rgba(10, 16, 23, 0.95));
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
-    }
-    .btn-emerald {
-      background: linear-gradient(135deg, #00C875, #00a35f);
-      color: #04140d;
-      font-weight: 800;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-    .btn-emerald:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 200, 117, 0.35);
-      filter: brightness(1.06);
-    }
-    .btn-copper {
-      background: linear-gradient(135deg, #E08A3C, #c96f24);
-      color: #160c03;
-      font-weight: 800;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .btn-copper:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(224, 138, 60, 0.35);
+    a.link-3d:hover::after, nav a:hover::after, footer a:hover::after,
+    a.link-3d:focus-visible::after, nav a:focus-visible::after, footer a:focus-visible::after {
+      transform: scaleX(1) translateZ(10px);
     }
 
     /* Splash Loader */
-    #splash {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: radial-gradient(circle at center, #0e1923 0%, #06090e 70%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
-    }
-    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .shimmer-bar {
-      background: linear-gradient(90deg, var(--copper), var(--emerald), #6df0b5, var(--copper));
-      background-size: 250% 100%;
-      animation: shimmer 1.8s linear infinite;
-    }
-    @keyframes shimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 250% 50%; }
+    @keyframes shimmerBar {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
     @keyframes pulseGlow {
-      0%, 100% { filter: drop-shadow(0 0 14px rgba(0,200,117,0.45)); transform: scale(1); }
-      50% { filter: drop-shadow(0 0 28px rgba(224,138,60,0.65)); transform: scale(1.04); }
+      0%, 100% { filter: drop-shadow(0 0 18px rgba(0,200,117,0.45)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 34px rgba(224,138,60,0.65)); transform: scale(1.04); }
     }
-    .emblem-pulse { animation: pulseGlow 2.2s ease-in-out infinite; }
+    .splash-logo-anim { animation: pulseGlow 2.2s ease-in-out infinite; }
+    .splash-bar-fill {
+      background: linear-gradient(90deg, #E08A3C, #00C875, #E08A3C);
+      background-size: 200% 100%;
+      animation: shimmerBar 1.8s linear infinite;
+    }
 
     /* 3D Virtual Card */
-    .card-scene { perspective: 1200px; }
-    .kwacha-card-3d {
+    .card-3d-wrap { perspective: 1200px; }
+    .card-3d {
+      transition: transform 0.15s ease-out;
       transform-style: preserve-3d;
-      transition: transform 0.25s ease;
-      background:
-        radial-gradient(circle at 80% 20%, rgba(224, 138, 60, 0.35), transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(0, 200, 117, 0.38), transparent 50%),
-        linear-gradient(135deg, #0b181f 0%, #102420 50%, #1d150c 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.2);
+      background: linear-gradient(135deg, #0f1b24 0%, #091118 45%, #16241f 100%);
+      border: 1px solid rgba(0, 200, 117, 0.35);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 200, 117, 0.12);
     }
 
-    /* Section Arrow Badge */
+    /* Directional Section Arrow */
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
     .section-arrow {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--emerald);
       background: rgba(0, 200, 117, 0.12);
-      border: 1px solid rgba(0, 200, 117, 0.3);
-    }
-    .arrow-bounce {
-      display: inline-block;
-      animation: arrowNudge 1.4s ease-in-out infinite;
-    }
-    @keyframes arrowNudge {
-      0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(5px); }
+      border: 1px solid rgba(0, 200, 117, 0.4);
+      color: #00C875;
+      animation: arrowBounce 1.8s ease-in-out infinite;
     }
 
-    /* Orientation Highlight */
-    .tour-highlight {
-      position: relative;
-      z-index: 40;
-      outline: 3px solid var(--emerald);
-      outline-offset: 6px;
-      border-radius: 18px;
-      box-shadow: 0 0 0 9999px rgba(4, 7, 11, 0.62);
-      transition: outline-color 0.3s ease;
-    }
-
-    /* Dot Sliders */
-    input[type="range"].kw-range {
+    /* Custom Range Sliders */
+    input[type="range"].kc-slider {
       -webkit-appearance: none;
+      appearance: none;
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--emerald), var(--copper));
+      background: linear-gradient(90deg, rgba(0,200,117,0.35), rgba(224,138,60,0.45));
       outline: none;
     }
-    input[type="range"].kw-range::-webkit-slider-thumb {
+    input[type="range"].kc-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
+      appearance: none;
       width: 24px;
       height: 24px;
-      border-radius: 50%;
-      background: #fff;
-      border: 4px solid var(--emerald);
-      box-shadow: 0 0 18px rgba(0, 200, 117, 0.65);
+      border-radius: 999px;
+      background: #00C875;
+      border: 3px solid #070B10;
+      box-shadow: 0 0 0 3px rgba(0,200,117,0.35);
       cursor: pointer;
     }
+    input[type="range"].kc-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #00C875;
+      border: 3px solid #070B10;
+      box-shadow: 0 0 0 3px rgba(0,200,117,0.35);
+      cursor: pointer;
+    }
+
+    /* Dot markers */
     .dot-btn {
       width: 10px;
       height: 10px;
       border-radius: 999px;
       background: rgba(255,255,255,0.22);
-      border: 1px solid rgba(255,255,255,0.3);
       transition: all 0.2s ease;
+      border: none;
       cursor: pointer;
-      flex-shrink: 0;
     }
     .dot-btn:hover, .dot-btn.active {
-      background: var(--emerald);
-      border-color: #fff;
-      transform: scale(1.4);
+      background: #00C875;
+      transform: scale(1.45);
       box-shadow: 0 0 10px rgba(0,200,117,0.8);
     }
 
-    /* Inputs */
-    .kw-input {
-      width: 100%;
-      background: #091017;
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 12px;
-      padding: 11px 14px;
-      color: var(--text);
-      font-size: 14px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .kw-input:focus {
-      outline: none;
-      border-color: var(--emerald);
-      box-shadow: 0 0 0 3px rgba(0,200,117,0.18);
+    /* Orientation highlight */
+    .tour-highlight {
+      position: relative;
+      z-index: 45 !important;
+      box-shadow: 0 0 0 4px #00C875, 0 0 40px rgba(0,200,117,0.45) !important;
+      border-radius: 20px;
     }
 
-    /* Toast */
-    #toast-container {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 10000;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070B10; }
+    ::-webkit-scrollbar-thumb { background: #1E2C3A; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00C875; }
   </style>
 </head>
-<body class="antialiased">
+<body class="ambient-bg min-h-screen antialiased selection:bg-emerald-brand/30 selection:text-white">
 
-  <!-- 5-SECOND SPLASH LOADER -->
-  <div id="splash" aria-label="Loading Kwacha Card">
-    <div class="emblem-pulse mb-6">
-      <svg width="96" height="96" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 5-SECOND SPLASH SCREEN -->
+  <div id="splashScreen" class="fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center px-6 transition-opacity duration-700">
+    <div class="splash-logo-anim mb-6">
+      <svg width="88" height="88" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Kwacha Card Emblem">
         <defs>
-          <linearGradient id="kwGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+          <linearGradient id="shieldGrad" x1="12" y1="8" x2="84" y2="88" gradientUnits="userSpaceOnUse">
             <stop stop-color="#00C875"/>
             <stop offset="1" stop-color="#E08A3C"/>
           </linearGradient>
         </defs>
-        <path d="M50 6L88 22V50C88 72 71 88 50 95C29 88 12 72 12 50V22L50 6Z" fill="#0B161E" stroke="url(#kwGrad)" stroke-width="4.5"/>
-        <rect x="27" y="34" width="46" height="32" rx="6" fill="url(#kwGrad)" opacity="0.22" stroke="url(#kwGrad)" stroke-width="2.5"/>
-        <path d="M40 42V58M40 50L52 42M45 47L54 58" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="64" cy="50" r="4" fill="#00C875"/>
+        <path d="M48 8L82 22V47C82 67.5 67.4 82.8 48 89C28.6 82.8 14 67.5 14 47V22L48 8Z" fill="#0E1520" stroke="url(#shieldGrad)" stroke-width="4"/>
+        <rect x="28" y="34" width="40" height="28" rx="6" fill="#070B10" stroke="#00C875" stroke-width="2.5"/>
+        <path d="M28 43H68" stroke="#E08A3C" stroke-width="3"/>
+        <text x="48" y="56" text-anchor="middle" fill="#00C875" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14">K</text>
       </svg>
     </div>
-    <h1 class="text-3xl font-black tracking-tight text-white">KWACHA <span class="text-[#00C875]">CARD</span></h1>
-    <p class="mt-2 text-sm text-[#93A4B8]">Simple Loans in Zambia • No Collateral Needed</p>
-    <div class="mt-7 w-72 max-w-[82vw]">
-      <div class="h-2.5 w-full overflow-hidden rounded-full bg-white/10">
-        <div id="splash-bar" class="shimmer-bar h-full w-0 rounded-full transition-[width] duration-100"></div>
+    <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-wider text-white mb-1">KWACHA <span class="text-emerald-brand">CARD</span></h1>
+    <p class="text-slate-400 text-sm mb-8">Simple, Fast Loans Across Zambia • No Collateral Needed</p>
+
+    <div class="w-full max-w-sm">
+      <div class="h-2.5 w-full rounded-full bg-white/10 overflow-hidden mb-3">
+        <div id="splashBar" class="splash-bar-fill h-full w-0 rounded-full transition-all duration-100"></div>
       </div>
-      <div class="mt-2.5 flex items-center justify-between text-xs font-semibold">
-        <span id="splash-status" class="text-[#E08A3C]">Starting Kwacha Card...</span>
-        <span id="splash-pct" class="text-[#00C875]">0%</span>
+      <div class="flex items-center justify-between text-xs text-slate-300">
+        <span id="splashStatus">Starting Kwacha Card...</span>
+        <span id="splashPercent" class="font-semibold text-emerald-brand">0%</span>
       </div>
     </div>
   </div>
 
   <!-- NAVBAR -->
-  <header class="sticky top-0 z-50 glass border-b border-white/10">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
-      <a href="#top" class="no-underline-fx flex items-center gap-3">
-        <svg width="38" height="38" viewBox="0 0 100 100" fill="none">
-          <defs>
-            <linearGradient id="navGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#00C875"/><stop offset="1" stop-color="#E08A3C"/>
-            </linearGradient>
-          </defs>
-          <path d="M50 6L88 22V50C88 72 71 88 50 95C29 88 12 72 12 50V22L50 6Z" fill="#0B161E" stroke="url(#navGrad)" stroke-width="5"/>
-          <path d="M40 38V62M40 50L56 38M47 45L58 62" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <header class="sticky top-0 z-40 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <svg width="34" height="34" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M48 8L82 22V47C82 67.5 67.4 82.8 48 89C28.6 82.8 14 67.5 14 47V22L48 8Z" fill="#0E1520" stroke="#00C875" stroke-width="5"/>
+          <rect x="28" y="34" width="40" height="28" rx="6" fill="#070B10" stroke="#E08A3C" stroke-width="3"/>
+          <text x="48" y="56" text-anchor="middle" fill="#00C875" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18">K</text>
         </svg>
-        <div class="leading-tight">
-          <div class="text-lg font-black tracking-tight text-white">KWACHA <span class="text-[#00C875]">CARD</span></div>
-          <div class="text-[10px] font-semibold uppercase tracking-widest text-[#E08A3C]">No Collateral Needed</div>
-        </div>
+        <span class="font-display font-bold text-lg tracking-wide text-white">KWACHA <span class="text-emerald-brand">CARD</span></span>
       </a>
 
-      <nav class="hidden items-center gap-6 text-sm font-semibold text-[#C8D5E3] md:flex">
-        <a href="#calculator">Calculator</a>
-        <a href="#steps">How It Works</a>
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-200">
+        <a href="#calculator">Loan Calculator</a>
+        <a href="#how-it-works">How It Works</a>
         <a href="#reviews">Reviews</a>
         <a href="#faq">FAQ</a>
-        <a href="#top" id="orientation-nav-link" onclick="event.preventDefault(); startOrientation(true);">Orientation</a>
+        <a href="#orientation" id="orientationNavLink" onclick="event.preventDefault(); startOrientation(true);">Orientation</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <button onclick="openAdminLogin()" class="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/10 transition">Admin Portal</button>
-        <button onclick="openApplyModal()" class="btn-emerald rounded-xl px-4 py-2 text-xs sm:text-sm">Apply Now</button>
+        <button type="button" onclick="openAdminModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 border border-white/15 hover:border-copper-brand hover:text-copper-light transition">
+          Admin Portal
+        </button>
+        <button type="button" onclick="openApplyModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-brand text-obsidian hover:bg-emerald-400 transition shadow-lg shadow-emerald-brand/25">
+          Apply Now
+        </button>
       </div>
     </div>
   </header>
 
+  <!-- MAIN CONTENT -->
   <main id="top">
     <!-- HERO -->
-    <section id="sec-hero" class="mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 lg:pt-20">
-      <div class="grid items-center gap-10 lg:grid-cols-2">
-        <div>
-          <div class="inline-flex items-center gap-2 rounded-full border border-[#00C875]/35 bg-[#00C875]/10 px-3.5 py-1.5 text-xs font-bold text-[#6df0b5]">
-            <span class="h-2 w-2 rounded-full bg-[#00C875] animate-pulse"></span>
-            Zambia's Simple Online Loan • No Collateral Needed
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-brand/10 border border-emerald-brand/35 text-emerald-brand text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-brand animate-pulse"></span>
+            No Collateral Needed • Fast ZMW Loans
           </div>
-          <h1 class="mt-5 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            Borrow <span class="text-[#00C875]">K1,000</span> to <span class="text-[#E08A3C]">K100,000</span> Easily.
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+            Borrow <span class="text-emerald-brand">K1,000</span> to <span class="text-copper-light">K100,000</span> With Simple Steps.
           </h1>
-          <p class="mt-4 max-w-xl text-base leading-relaxed text-[#9DB0C4] sm:text-lg">
-            Simple English. Clear repayment. <strong class="text-white">No collateral needed.</strong> Receive your money straight into
-            <strong class="text-white">MTN MoMo, Airtel Money, Zamtel Kwacha, or Bank Transfer</strong> (Zanaco, Stanbic, FNB Zambia).
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Get money fast using your Zambian NRC. <strong>No collateral needed</strong>—no land title, no car book, no stress. Receive your loan straight to <strong>MTN MoMo, Airtel Money, Zamtel Kwacha, or your Bank Account</strong> (for example: Zanaco, Stanbic, or FNB Zambia).
           </p>
 
-          <div class="mt-7 flex flex-wrap items-center gap-3.5">
-            <button onclick="openApplyModal()" class="btn-emerald rounded-2xl px-7 py-3.5 text-base shadow-lg">Apply for a Loan →</button>
-            <a href="#calculator" class="no-underline-fx rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/10">Check Repayment</a>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="openApplyModal()" class="px-6 py-3.5 rounded-2xl bg-emerald-brand text-obsidian font-bold text-sm sm:text-base hover:bg-emerald-400 transition shadow-xl shadow-emerald-brand/25">
+              Start Loan Application →
+            </button>
+            <a href="#calculator" class="link-3d px-6 py-3.5 rounded-2xl glass text-white font-semibold text-sm sm:text-base border border-white/15">
+              Check Payments
+            </a>
           </div>
 
-          <div class="mt-7 grid grid-cols-3 gap-3 max-w-lg">
-            <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
-              <div class="text-lg font-black text-[#00C875]">K1k–K100k</div>
-              <div class="text-[11px] text-[#93A4B8]">Loan Range</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="glass rounded-2xl p-3.5 text-center">
+              <p class="text-lg font-display font-bold text-emerald-brand">K1k – K100k</p>
+              <p class="text-[11px] text-slate-400">Loan Amount</p>
             </div>
-            <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
-              <div class="text-lg font-black text-[#E08A3C]">1–24 Mo</div>
-              <div class="text-[11px] text-[#93A4B8]">Repay Time</div>
+            <div class="glass rounded-2xl p-3.5 text-center">
+              <p class="text-lg font-display font-bold text-white">1 – 24 Mo</p>
+              <p class="text-[11px] text-slate-400">Pay Back Time</p>
             </div>
-            <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
-              <div class="text-lg font-black text-white">0%</div>
-              <div class="text-[11px] text-[#93A4B8]">No Collateral</div>
+            <div class="glass rounded-2xl p-3.5 text-center">
+              <p class="text-lg font-display font-bold text-copper-light">Zero</p>
+              <p class="text-[11px] text-slate-400">Collateral Needed</p>
+            </div>
+            <div class="glass rounded-2xl p-3.5 text-center">
+              <p class="text-lg font-display font-bold text-white">4 Ways</p>
+              <p class="text-[11px] text-slate-400">MoMo, Airtel, Zamtel &amp; Bank</p>
             </div>
           </div>
         </div>
 
-        <!-- 3D Virtual Card Preview -->
-        <div class="flex flex-col items-center">
-          <div class="card-scene w-full max-w-md">
-            <div id="virtual-card" class="kwacha-card-3d rounded-3xl p-6 sm:p-8 text-white">
-              <div class="flex items-center justify-between">
+        <!-- 3D VIRTUAL CARD -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="card-3d-wrap w-full max-w-md">
+            <div id="virtualCard" class="card-3d rounded-3xl p-6 sm:p-7 aspect-[1.586/1] flex flex-col justify-between relative overflow-hidden cursor-pointer">
+              <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-emerald-brand/20 blur-2xl pointer-events-none"></div>
+              <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-copper-brand/20 blur-2xl pointer-events-none"></div>
+
+              <div class="flex items-start justify-between relative z-10">
                 <div>
-                  <div class="text-[10px] font-bold uppercase tracking-widest text-[#E08A3C]">Digital Loan Card</div>
-                  <div class="text-xl font-black tracking-tight">KWACHA <span class="text-[#00C875]">CARD</span></div>
+                  <p class="text-[11px] uppercase tracking-widest text-emerald-brand font-semibold">Kwacha Card Zambia</p>
+                  <p class="font-display text-lg font-bold text-white">Smart Loan Pass</p>
                 </div>
-                <div class="rounded-lg bg-[#00C875]/20 px-2.5 py-1 text-[11px] font-bold text-[#6df0b5]">NO COLLATERAL</div>
+                <span class="px-2.5 py-1 rounded-full bg-copper-brand/20 border border-copper-brand/40 text-copper-light text-[10px] font-bold">NO COLLATERAL</span>
               </div>
-              <div class="mt-8 flex items-center gap-3">
-                <div class="h-9 w-12 rounded-md bg-gradient-to-br from-[#f6d38f] to-[#b57a2c] opacity-90"></div>
-                <div class="text-xs text-white/75">Instant ZMW Approval</div>
+
+              <div class="relative z-10">
+                <p class="font-mono text-lg sm:text-xl tracking-widest text-white/90">•••• •••• •••• 2026</p>
               </div>
-              <div class="mt-6 font-mono text-lg tracking-[0.22em] text-white/90">5248 •••• •••• 2026</div>
-              <div class="mt-6 flex items-end justify-between">
+
+              <div class="flex items-end justify-between relative z-10">
                 <div>
-                  <div class="text-[10px] uppercase tracking-wider text-white/60">Card Holder</div>
-                  <div id="preview-card-name" class="text-sm font-bold tracking-wide uppercase">YOUR FULL NAME</div>
+                  <p class="text-[10px] uppercase tracking-wider text-slate-400">Card Holder</p>
+                  <p id="cardHolderPreview" class="font-display font-semibold text-white text-sm sm:text-base">YOUR FULL NAME</p>
                 </div>
                 <div class="text-right">
-                  <div class="text-[10px] uppercase tracking-wider text-white/60">Approved Limit</div>
-                  <div id="preview-card-limit" class="text-base font-black text-[#00C875]">K10,000</div>
+                  <p class="text-[10px] uppercase tracking-wider text-slate-400">Limit Up To</p>
+                  <p class="font-display font-bold text-emerald-brand text-base sm:text-lg">K100,000</p>
                 </div>
               </div>
             </div>
           </div>
-          <div class="mt-4 w-full max-w-md">
-            <input type="text" id="card-name-input" placeholder="Type your name to preview on your Kwacha Card..." class="kw-input text-center" />
-          </div>
+          <p class="text-xs text-slate-400 mt-4 text-center">Move your finger or mouse over the card for the 3D effect.</p>
         </div>
-      </div>
-
-      <!-- Trust Strip -->
-      <div class="mt-12 grid gap-3 rounded-2xl border border-white/10 bg-[#0B1219]/80 p-4 text-center text-xs font-semibold text-[#C8D5E3] sm:grid-cols-4">
-        <div>✓ MTN MoMo • Airtel • Zamtel</div>
-        <div>✓ Bank Transfer (Zanaco, Stanbic, FNB)</div>
-        <div>✓ No Collateral Needed</div>
-        <div>✓ Simple NRC Verification</div>
       </div>
     </section>
 
-    <!-- CALCULATOR -->
-    <section id="calculator" class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span class="section-arrow"><span class="arrow-bounce">→</span> Loan Calculator</span>
-          <h2 class="mt-3 text-3xl font-black sm:text-4xl">Pick Your Loan & Repayment</h2>
-          <p class="mt-2 text-sm text-[#93A4B8]">Slide or tap any dot below. If you pick <strong class="text-white">1 month</strong>, you pay <strong class="text-[#E08A3C]">every week (4 payments)</strong>.</p>
+    <!-- TRUST STRIP -->
+    <section class="border-y border-white/10 bg-surface/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-slate-300">
+        <span class="font-semibold text-emerald-brand">Receive money anywhere in Zambia:</span>
+        <div class="flex flex-wrap gap-3">
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">MTN MoMo</span>
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Airtel Money</span>
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Zamtel Kwacha</span>
+          <span class="px-3 py-1 rounded-full bg-copper-brand/15 border border-copper-brand/40 text-copper-light">Bank Transfer (Zanaco, Stanbic, FNB Zambia)</span>
         </div>
       </div>
+    </section>
 
-      <div class="glass-card rounded-3xl p-6 sm:p-8 grid gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-7 space-y-8">
-          <!-- Amount Slider + Dots -->
+    <!-- LOAN CALCULATOR -->
+    <section id="calculator" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 scroll-mt-20">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="section-arrow" aria-hidden="true">→</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-brand">Loan Calculator</span>
+      </div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Choose Your Loan Amount &amp; Time</h2>
+          <p class="text-slate-300 mt-2">Slide or tap any dot below. <strong>If you pick 1 Month, you pay every week (4 weekly payments).</strong></p>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-copper-brand/15 border border-copper-brand/35 text-copper-light text-xs font-semibold">No Collateral Needed</span>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 glass rounded-3xl p-6 sm:p-8 space-y-8">
+          <!-- AMOUNT SLIDER + DOTS -->
           <div>
             <div class="flex items-center justify-between mb-3">
-              <label for="amount-range" class="text-sm font-bold text-white">How much do you want?</label>
-              <span id="calc-amount-display" class="text-2xl font-black text-[#00C875]">K10,000</span>
+              <label for="loanAmountSlider" class="font-semibold text-white">How much do you want to borrow?</label>
+              <span id="loanAmountDisplay" class="font-display text-2xl sm:text-3xl font-bold text-emerald-brand">K5,000</span>
             </div>
-            <input id="amount-range" type="range" min="1000" max="100000" step="1000" value="10000" class="kw-range" />
-            <div id="amount-dots" class="mt-3 flex flex-wrap items-center justify-between gap-1.5" aria-label="Quick loan amount dots"></div>
-            <div class="mt-1 flex justify-between text-[11px] text-[#93A4B8]"><span>K1,000</span><span>K50,000</span><span>K100,000</span></div>
+            <input id="loanAmountSlider" type="range" min="1000" max="100000" step="1000" value="5000" class="kc-slider" />
+            <div id="amountDots" class="flex items-center justify-between mt-3 px-0.5 flex-wrap gap-1.5"></div>
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1.5">
+              <span>K1,000</span>
+              <span>K25,000</span>
+              <span>K50,000</span>
+              <span>K75,000</span>
+              <span>K100,000</span>
+            </div>
           </div>
 
-          <!-- Months Slider + Dots -->
+          <!-- TERM SLIDER + DOTS -->
           <div>
             <div class="flex items-center justify-between mb-3">
-              <label for="months-range" class="text-sm font-bold text-white">How long to pay back?</label>
-              <span id="calc-months-display" class="text-2xl font-black text-[#E08A3C]">6 Months</span>
+              <label for="loanMonthsSlider" class="font-semibold text-white">How long to pay back?</label>
+              <span id="loanMonthsDisplay" class="font-display text-2xl sm:text-3xl font-bold text-copper-light">3 Months</span>
             </div>
-            <input id="months-range" type="range" min="1" max="24" step="1" value="6" class="kw-range" />
-            <div id="months-dots" class="mt-3 flex flex-wrap items-center justify-between gap-1.5" aria-label="Quick repayment month dots"></div>
-            <div class="mt-1 flex justify-between text-[11px] text-[#93A4B8]"><span>1 Month (Weekly)</span><span>12 Months</span><span>24 Months</span></div>
+            <input id="loanMonthsSlider" type="range" min="1" max="24" step="1" value="3" class="kc-slider" />
+            <div id="monthDots" class="flex items-center justify-between mt-3 px-0.5 flex-wrap gap-1.5"></div>
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1.5">
+              <span>1 Month (Weekly)</span>
+              <span>6 Months</span>
+              <span>12 Months</span>
+              <span>18 Months</span>
+              <span>24 Months</span>
+            </div>
           </div>
 
-          <div id="weekly-note" class="hidden rounded-2xl border border-[#E08A3C]/40 bg-[#E08A3C]/10 p-4 text-sm text-[#f7c593]">
-            <strong>1-Month Rule:</strong> Because you chose 1 month, you pay back <strong>every week (4 equal weekly payments)</strong>.
+          <div id="weeklyNotice" class="hidden rounded-2xl bg-copper-brand/15 border border-copper-brand/40 p-4 text-sm text-copper-light">
+            <strong>1-Month Rule:</strong> Because you picked 1 month, you will pay back in <strong>4 weekly payments</strong> (once every week).
           </div>
         </div>
 
-        <!-- Summary Box -->
-        <div class="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-white/10 bg-[#080E14] p-6">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-widest text-[#93A4B8]">Your Simple Summary</div>
-            <div class="mt-4 space-y-3 text-sm">
-              <div class="flex justify-between"><span class="text-[#93A4B8]">Loan Amount</span><span id="sum-principal" class="font-bold">K10,000</span></div>
-              <div class="flex justify-between"><span class="text-[#93A4B8]">Estimated Interest (12%/yr)</span><span id="sum-interest" class="font-bold text-[#E08A3C]">K600</span></div>
-              <div class="flex justify-between"><span class="text-[#93A4B8]">Collateral Required</span><span class="font-bold text-[#00C875]">None (K0)</span></div>
-              <div class="border-t border-white/10 pt-3 flex justify-between text-base">
-                <span class="font-semibold">Total to Pay Back</span>
-                <span id="sum-total" class="font-black text-white">K10,600</span>
-              </div>
-              <div class="rounded-xl bg-[#00C875]/10 border border-[#00C875]/30 p-3.5 mt-3">
-                <div id="sum-period-label" class="text-xs font-semibold text-[#6df0b5]">Monthly Payment (6 months)</div>
-                <div id="sum-installment" class="text-2xl font-black text-[#00C875]">K1,767</div>
-              </div>
+        <!-- SUMMARY -->
+        <div class="lg:col-span-5 glass rounded-3xl p-6 sm:p-8 border border-emerald-brand/30 space-y-5">
+          <h3 class="font-display text-xl font-bold text-white">Your Payment Plan</h3>
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between py-2 border-b border-white/10">
+              <span class="text-slate-400">Loan Amount</span>
+              <span id="sumPrincipal" class="font-semibold text-white">K5,000</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-white/10">
+              <span class="text-slate-400">Estimated Interest (5% / month)</span>
+              <span id="sumInterest" class="font-semibold text-copper-light">K750</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-white/10">
+              <span class="text-slate-400">Total to Pay Back</span>
+              <span id="sumTotal" class="font-bold text-white">K5,750</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-white/10">
+              <span class="text-slate-400">Payout Options</span>
+              <span class="font-medium text-emerald-brand text-right">MoMo / Airtel / Zamtel / Bank</span>
             </div>
           </div>
-          <button onclick="openApplyModal()" class="btn-emerald mt-6 w-full rounded-xl py-3.5 text-sm">Apply for This Loan →</button>
+
+          <div class="rounded-2xl bg-emerald-brand/12 border border-emerald-brand/35 p-4 text-center">
+            <p id="sumScheduleLabel" class="text-xs uppercase tracking-wider text-emerald-brand font-semibold">Monthly Payment</p>
+            <p id="sumInstallment" class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">K1,917</p>
+          </div>
+
+          <button type="button" onclick="openApplyModal()" class="w-full py-3.5 rounded-2xl bg-emerald-brand text-obsidian font-bold text-base hover:bg-emerald-400 transition shadow-lg shadow-emerald-brand/25">
+            Apply For This Loan →
+          </button>
         </div>
       </div>
     </section>
 
     <!-- HOW IT WORKS -->
-    <section id="steps" class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-      <span class="section-arrow"><span class="arrow-bounce">→</span> How It Works</span>
-      <h2 class="mt-3 text-3xl font-black sm:text-4xl">3 Simple Steps to Get Money</h2>
-      <div class="mt-8 grid gap-6 md:grid-cols-3">
-        <div class="glass-card rounded-2xl p-6">
-          <div class="text-xs font-black text-[#00C875]">STEP 01</div>
-          <h3 class="mt-2 text-lg font-bold">Fill in Your Name & Details</h3>
-          <p class="mt-2 text-sm text-[#93A4B8]">Enter your full name, phone, NRC number, city, income, and next of kin. No collateral needed.</p>
+    <section id="how-it-works" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-20">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="section-arrow" aria-hidden="true">→</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-brand">Simple Steps</span>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-10">How Kwacha Card Works</h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass rounded-3xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-brand/15 border border-emerald-brand/40 text-emerald-brand font-display font-bold flex items-center justify-center">1</div>
+          <h3 class="font-display text-xl font-bold text-white">Fill In Your Details</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Write your full name, phone number, city, job, and NRC number. Takes just 2 minutes on any phone or computer.</p>
         </div>
-        <div class="glass-card rounded-2xl p-6">
-          <div class="text-xs font-black text-[#E08A3C]">STEP 02</div>
-          <h3 class="mt-2 text-lg font-bold">Upload NRC & Choose Payout</h3>
-          <p class="mt-2 text-sm text-[#93A4B8]">Upload clear photos of your NRC Front, NRC Back, and a Selfie. Choose MTN MoMo, Airtel Money, Zamtel Kwacha, or Bank Transfer (Zanaco, Stanbic, FNB Zambia).</p>
+        <div class="glass rounded-3xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-2xl bg-copper-brand/15 border border-copper-brand/40 text-copper-light font-display font-bold flex items-center justify-center">2</div>
+          <h3 class="font-display text-xl font-bold text-white">Upload NRC &amp; Selfie</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Take clear photos of your NRC front, NRC back, and a selfie. <strong>No collateral needed</strong>—just your real ID.</p>
         </div>
-        <div class="glass-card rounded-2xl p-6">
-          <div class="text-xs font-black text-[#00C875]">STEP 03</div>
-          <h3 class="mt-2 text-lg font-bold">Get Approved & Paid</h3>
-          <p class="mt-2 text-sm text-[#93A4B8]">Our team checks your application in the Admin Portal and sends your money directly to your chosen wallet or bank account.</p>
+        <div class="glass rounded-3xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-brand/15 border border-emerald-brand/40 text-emerald-brand font-display font-bold flex items-center justify-center">3</div>
+          <h3 class="font-display text-xl font-bold text-white">Receive Your Money</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Get paid fast via MTN MoMo, Airtel Money, Zamtel Kwacha, or <strong>Bank Transfer</strong> (e.g., Zanaco, Stanbic, FNB Zambia).</p>
         </div>
       </div>
     </section>
 
     <!-- REVIEWS -->
-    <section id="reviews" class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-      <span class="section-arrow"><span class="arrow-bounce">→</span> Borrower Reviews</span>
-      <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 class="text-3xl font-black sm:text-4xl">Real Stories From Zambia</h2>
-          <p class="mt-2 text-sm text-[#93A4B8]">Encouraging feedback from borrowers using Kwacha Card across Zambia.</p>
-        </div>
+    <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 scroll-mt-20">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="section-arrow" aria-hidden="true">→</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-brand">Zambian Borrowers</span>
       </div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">Real Stories From Across Zambia</h2>
+      <p class="text-slate-300 mb-10">See why people in Lusaka, Kitwe, Ndola, and Livingstone trust Kwacha Card.</p>
 
-      <div id="reviews-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+      <div id="reviewsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12"></div>
 
-      <!-- Write a Review -->
-      <div class="glass-card mt-10 rounded-3xl p-6 sm:p-8">
-        <h3 class="text-xl font-black">Write a Review</h3>
-        <p class="mt-1 text-sm text-[#93A4B8]">Share your experience with Kwacha Card.</p>
-        <form id="review-form" class="mt-5 grid gap-4 sm:grid-cols-2">
-          <div>
-            <label class="mb-1 block text-xs font-semibold text-[#C8D5E3]">Your Full Name</label>
-            <input id="rev-name" type="text" required placeholder="e.g. Chanda Banda" class="kw-input" />
+      <!-- WRITE A REVIEW FORM -->
+      <div class="glass rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto border border-white/10">
+        <h3 class="font-display text-2xl font-bold text-white mb-1">Write Your Review</h3>
+        <p class="text-sm text-slate-400 mb-6">Share your experience with Kwacha Card.</p>
+
+        <form id="reviewForm" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Your Full Name</label>
+              <input id="revName" type="text" required placeholder="e.g. Chanda Banda" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Your Town / City</label>
+              <input id="revCity" type="text" required placeholder="e.g. Lusaka" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none" />
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Star Rating</label>
+              <select id="revRating" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none">
+                <option value="5">★★★★★ (5 Stars - Excellent)</option>
+                <option value="4">★★★★☆ (4 Stars - Very Good)</option>
+                <option value="3">★★★☆☆ (3 Stars - Good)</option>
+                <option value="2">★★☆☆☆ (2 Stars - Fair)</option>
+                <option value="1">★☆☆☆☆ (1 Star - Poor)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Upload Your Selfie (Optional)</label>
+              <input id="revPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-brand/20 file:text-emerald-brand file:font-semibold" />
+            </div>
           </div>
           <div>
-            <label class="mb-1 block text-xs font-semibold text-[#C8D5E3]">Your City / Town</label>
-            <input id="rev-city" type="text" required placeholder="e.g. Lusaka" class="kw-input" />
+            <label class="block text-xs text-slate-300 mb-1">Your Review</label>
+            <textarea id="revComment" rows="3" required placeholder="Tell others how Kwacha Card helped you..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none"></textarea>
           </div>
-          <div>
-            <label class="mb-1 block text-xs font-semibold text-[#C8D5E3]">Rating</label>
-            <select id="rev-rating" class="kw-input">
-              <option value="5">★★★★★ (5 Stars - Excellent)</option>
-              <option value="4">★★★★☆ (4 Stars - Very Good)</option>
-              <option value="3">★★★☆☆ (3 Stars - Good)</option>
-              <option value="2">★★☆☆☆ (2 Stars - Fair)</option>
-              <option value="1">★☆☆☆☆ (1 Star - Poor)</option>
-            </select>
-          </div>
-          <div>
-            <label class="mb-1 block text-xs font-semibold text-[#C8D5E3]">Upload Selfie (Optional)</label>
-            <input id="rev-photo" type="file" accept="image/*" class="kw-input text-xs" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="mb-1 block text-xs font-semibold text-[#C8D5E3]">Your Message</label>
-            <textarea id="rev-comment" rows="3" required placeholder="Tell others how Kwacha Card helped you..." class="kw-input"></textarea>
-          </div>
-          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
-            <p id="rev-feedback" class="text-xs font-semibold"></p>
-            <button type="submit" class="btn-emerald rounded-xl px-6 py-3 text-sm">Post Review</button>
-          </div>
+          <p id="revFeedback" class="text-sm hidden"></p>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-brand text-obsidian font-bold text-sm hover:bg-emerald-400 transition">
+            Submit Review
+          </button>
         </form>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-      <div class="text-center">
-        <span class="section-arrow"><span class="arrow-bounce">→</span> Simple FAQ</span>
-        <h2 class="mt-3 text-3xl font-black sm:text-4xl">Common Questions</h2>
+    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-20">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="section-arrow" aria-hidden="true">→</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-brand">Questions</span>
       </div>
-      <div id="faq-list" class="mt-8 space-y-3"></div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-8">Common Questions</h2>
+
+      <div id="faqList" class="space-y-3">
+        <div class="glass rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-white">
+            <span>Do I need collateral to get a loan?</span>
+            <span class="faq-icon text-emerald-brand text-xl">+</span>
+          </button>
+          <div class="faq-panel hidden px-6 pb-4 text-sm text-slate-300">
+            No. <strong>No collateral is needed.</strong> You only need your valid Zambian NRC and your clear selfie photo.
+          </div>
+        </div>
+        <div class="glass rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-white">
+            <span>How can I receive my money?</span>
+            <span class="faq-icon text-emerald-brand text-xl">+</span>
+          </button>
+          <div class="faq-panel hidden px-6 pb-4 text-sm text-slate-300">
+            You can choose MTN MoMo, Airtel Money, Zamtel Kwacha, or <strong>Bank Transfer</strong> (for example: Zanaco, Stanbic Bank, FNB Zambia, or Absa).
+          </div>
+        </div>
+        <div class="glass rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-white">
+            <span>How do I pay back a 1-month loan?</span>
+            <span class="faq-icon text-emerald-brand text-xl">+</span>
+          </button>
+          <div class="faq-panel hidden px-6 pb-4 text-sm text-slate-300">
+            A 1-month loan is paid <strong>every week</strong> in 4 small weekly payments so it is easy to manage.
+          </div>
+        </div>
+        <div class="glass rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-white">
+            <span>How much can I borrow?</span>
+            <span class="faq-icon text-emerald-brand text-xl">+</span>
+          </button>
+          <div class="faq-panel hidden px-6 pb-4 text-sm text-slate-300">
+            You can borrow from <strong>K1,000 up to K100,000</strong> and choose between <strong>1 and 24 months</strong> to pay back.
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-white/10 bg-[#05080c] py-10">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-[#93A4B8] sm:flex-row sm:px-6">
-      <div><strong class="text-white">KWACHA CARD</strong> — Simple Loans in Zambia • No Collateral Needed</div>
-      <div class="flex flex-wrap items-center gap-5">
+  <footer class="border-t border-white/10 bg-surface/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div>
+        <p class="font-display font-bold text-white">KWACHA <span class="text-emerald-brand">CARD</span></p>
+        <p class="text-xs mt-1">Simple Zambian Loans • K1,000 – K100,000 • No Collateral Needed</p>
+      </div>
+      <div class="flex flex-wrap gap-5 text-xs">
         <a href="#calculator">Calculator</a>
-        <a href="#steps">How It Works</a>
+        <a href="#how-it-works">How It Works</a>
         <a href="#reviews">Reviews</a>
-        <a href="#top" onclick="event.preventDefault(); startOrientation(true);">Orientation</a>
-        <a href="#top" onclick="event.preventDefault(); openAdminLogin();">Admin Portal</a>
+        <a href="#orientation" onclick="event.preventDefault(); startOrientation(true);">Orientation</a>
+        <a href="#admin" onclick="event.preventDefault(); openAdminModal();">Admin Portal</a>
       </div>
     </div>
   </footer>
 
-  <!-- ORIENTATION TOUR BAR -->
-  <div id="tour-box" class="fixed bottom-5 left-1/2 z-[60] hidden w-[92vw] max-w-xl -translate-x-1/2 rounded-2xl border border-[#00C875]/45 bg-[#0a141c]/95 p-5 shadow-2xl backdrop-blur-xl">
-    <div class="flex items-start justify-between gap-3">
-      <div>
-        <div id="tour-step-badge" class="text-[11px] font-bold uppercase tracking-widest text-[#00C875]">Step 1 of 5</div>
-        <h4 id="tour-title" class="mt-1 text-base font-black text-white">Welcome to Kwacha Card</h4>
-        <p id="tour-desc" class="mt-1 text-xs leading-relaxed text-[#B6C5D5]"></p>
-      </div>
-      <button onclick="endOrientation()" class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-white hover:bg-white/20">Skip ✕</button>
+  <!-- WEBSITE ORIENTATION TOUR -->
+  <div id="orientationBox" class="hidden fixed bottom-5 right-5 z-50 w-[calc(100%-2.5rem)] max-w-sm glass rounded-3xl p-5 border border-emerald-brand/50 shadow-2xl">
+    <div class="flex items-center justify-between mb-2">
+      <span id="tourStepBadge" class="text-[11px] font-bold uppercase tracking-wider text-emerald-brand">Step 1 of 5</span>
+      <button type="button" onclick="stopOrientation()" class="text-slate-400 hover:text-white text-xs font-semibold">Close ✕</button>
     </div>
-    <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <button onclick="prevTourStep()" class="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-bold hover:bg-white/10">← Prev</button>
-        <button id="tour-pause-btn" onclick="togglePauseTour()" class="rounded-lg border border-[#E08A3C]/40 bg-[#E08A3C]/15 px-3 py-1.5 text-xs font-bold text-[#f7c593]">Pause</button>
-        <button onclick="nextTourStep()" class="btn-emerald rounded-lg px-3.5 py-1.5 text-xs">Next →</button>
+    <h4 id="tourTitle" class="font-display font-bold text-white text-lg mb-1">Welcome to Kwacha Card</h4>
+    <p id="tourDesc" class="text-xs text-slate-300 leading-relaxed mb-4">Quick guide to borrowing K1,000 to K100,000 with no collateral needed.</p>
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" id="tourPauseBtn" onclick="togglePauseOrientation()" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-white hover:bg-white/20">Pause</button>
+      <div class="flex gap-2">
+        <button type="button" onclick="prevTourStep()" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-white hover:bg-white/20">Prev</button>
+        <button type="button" onclick="nextTourStep()" class="px-3 py-1.5 rounded-lg bg-emerald-brand text-obsidian text-xs font-bold hover:bg-emerald-400">Next</button>
       </div>
-      <div id="tour-dots" class="flex gap-1.5"></div>
     </div>
   </div>
 
-  <!-- APPLICATION MODAL -->
-  <div id="apply-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6">
-    <div class="glass-card relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-5 sm:p-8">
-      <button onclick="closeApplyModal()" class="absolute right-4 top-4 rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold hover:bg-white/20">Close ✕</button>
-      <div class="text-xs font-bold uppercase tracking-widest text-[#00C875]">Full Loan Application • No Collateral Needed</div>
-      <h2 class="mt-1 text-2xl font-black">Apply for Your Kwacha Card Loan</h2>
-
-      <!-- Live Loan Summary Pill -->
-      <div class="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-[#00C875]/30 bg-[#00C875]/10 p-3 text-center text-xs">
-        <div><div class="text-[#93A4B8]">Amount</div><div id="app-sum-amount" class="font-black text-white">K10,000</div></div>
-        <div><div class="text-[#93A4B8]">Period</div><div id="app-sum-months" class="font-black text-[#E08A3C]">6 Months</div></div>
-        <div><div class="text-[#93A4B8]">Payment</div><div id="app-sum-pay" class="font-black text-[#00C875]">K1,767/mo</div></div>
+  <!-- FULL APPLICATION MODAL -->
+  <div id="applyModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="glass w-full max-w-3xl rounded-3xl border border-white/15 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-surface">
+        <div>
+          <h3 class="font-display text-xl font-bold text-white">Kwacha Card Loan Application</h3>
+          <p class="text-xs text-emerald-brand">No Collateral Needed • Easy Steps</p>
+        </div>
+        <button type="button" onclick="closeApplyModal()" class="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-white/20">✕</button>
       </div>
 
-      <!-- Step Indicator -->
-      <div class="mt-5 grid grid-cols-3 gap-2 text-center text-xs font-bold">
-        <div id="step-ind-1" class="rounded-xl bg-[#00C875] py-2 text-[#04140d]">1. Your Details</div>
-        <div id="step-ind-2" class="rounded-xl bg-white/10 py-2 text-[#93A4B8]">2. NRC & Payout</div>
-        <div id="step-ind-3" class="rounded-xl bg-white/10 py-2 text-[#93A4B8]">3. Finish</div>
+      <!-- STEP PROGRESS -->
+      <div class="px-6 py-3 bg-obsidian/60 border-b border-white/10 flex items-center justify-between text-xs">
+        <span id="stepPill1" class="font-bold text-emerald-brand">1. Your Details</span>
+        <span id="stepPill2" class="text-slate-400">2. Payout &amp; Loan</span>
+        <span id="stepPill3" class="text-slate-400">3. NRC &amp; Selfie</span>
       </div>
 
-      <form id="apply-form" class="mt-6 space-y-5">
+      <form id="loanAppForm" class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- LIVE SUMMARY -->
+        <div class="rounded-2xl bg-emerald-brand/10 border border-emerald-brand/30 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span>Selected Loan: <strong id="appSummaryAmt" class="text-emerald-brand">K5,000</strong></span>
+          <span>Time: <strong id="appSummaryMonths" class="text-white">3 Months</strong></span>
+          <span>Payment: <strong id="appSummaryPay" class="text-copper-light">K1,917 / month</strong></span>
+        </div>
+
         <!-- STEP 1 -->
-        <div id="apply-step-1" class="grid gap-4 sm:grid-cols-2">
-          <div class="sm:col-span-2">
-            <label class="mb-1 block text-xs font-semibold">Applicant Full Name *</label>
-            <input id="app-name" type="text" required placeholder="First Name Middle Name Last Name" class="kw-input" />
-          </div>
-          <div>
-            <label class="mb-1 block text-xs font-semibold">Phone Number *</label>
-            <input id="app-phone" type="tel" required placeholder="097XXXXXXX" class="kw-input" />
-          </div>
-          <div>
-            <label class="mb-1 block text-xs font-semibold">Email Address</label>
-            <input id="app-email" type="email" placeholder="you@example.com" class="kw-input" />
-          </div>
-          <div>
-            <label class="mb-1 block text-xs font-semibold">City / Town *</label>
-            <input id="app-city" type="text" required placeholder="e.g. Lusaka" class="kw-input" />
-          </div>
-          <div>
-            <label class="mb-1 block text-xs font-semibold">Province *</label>
-            <select id="app-province" class="kw-input">
-              <option>Lusaka</option><option>Copperbelt</option><option>Southern</option>
-              <option>Central</option><option>Eastern</option><option>Northern</option>
-              <option>Luapula</option><option>North-Western</option><option>Western</option><option>Muchinga</option>
-            </select>
-          </div>
-          <div>
-            <label class="mb-1 block text-xs font-semibold">Employment Status *</label>
-            <select id="app-employment" class="kw-input">
-              <option>Employed (Salaried)</option><option>Self-Employed / Business</option>
-              <option>Farmer / Agribusiness</option><option>Student</option><option>Other</option>
-            </select>
-          </div>
-          <div>
-            <label class="mb-1 block text-xs font-semibold">Monthly Income (ZMW) *</label>
-            <input id="app-income" type="number" min="0" required placeholder="e.g. 6500" class="kw-input" />
-          </div>
-          <div>
-            <label class="mb-1 block text-xs font-semibold">Next of Kin / Reference *</label>
-            <input id="app-kin" type="text" required placeholder="Name & Phone Number" class="kw-input" />
-          </div>
-          <div>
-            <label class="mb-1 block text-xs font-semibold">Loan Purpose *</label>
-            <input id="app-purpose" type="text" required placeholder="e.g. Business, School Fees, Emergency" class="kw-input" />
-          </div>
-          <div class="sm:col-span-2 flex justify-end">
-            <button type="button" onclick="goApplyStep(2)" class="btn-emerald rounded-xl px-6 py-3 text-sm">Next: NRC & Payout →</button>
+        <div id="appStep1" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-slate-300 mb-1">Applicant Full Name *</label>
+              <input id="appFullName" type="text" required placeholder="e.g. Mutale Mwamba Phiri" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Phone Number *</label>
+              <input id="appPhone" type="tel" required placeholder="e.g. 0977 123 456" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Email Address (Optional)</label>
+              <input id="appEmail" type="email" placeholder="e.g. name@example.com" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">City / Town *</label>
+              <input id="appCity" type="text" required placeholder="e.g. Lusaka" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Province *</label>
+              <select id="appProvince" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none">
+                <option>Lusaka</option>
+                <option>Copperbelt</option>
+                <option>Southern</option>
+                <option>Central</option>
+                <option>Eastern</option>
+                <option>Northern</option>
+                <option>Luapula</option>
+                <option>Muchinga</option>
+                <option>North-Western</option>
+                <option>Western</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Work / Job Status *</label>
+              <select id="appEmployment" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none">
+                <option>Employed (Salaried)</option>
+                <option>Self-Employed / Business</option>
+                <option>Civil Servant</option>
+                <option>Student / Part-Time</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Monthly Income (ZMW) *</label>
+              <input id="appIncome" type="number" min="100" required placeholder="e.g. 6500" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-slate-300 mb-1">Next of Kin / Reference (Name &amp; Phone) *</label>
+              <input id="appKin" type="text" required placeholder="e.g. Mary Phiri - 0966 000 111" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none" />
+            </div>
           </div>
         </div>
 
         <!-- STEP 2 -->
-        <div id="apply-step-2" class="hidden grid gap-4 sm:grid-cols-2">
-          <div>
-            <label class="mb-1 block text-xs font-semibold">NRC Number (XXXXXX/XX/1) *</label>
-            <input id="app-nrc" type="text" required placeholder="123456/10/1" maxlength="11" class="kw-input font-mono" />
-          </div>
-          <div>
-            <label class="mb-1 block text-xs font-semibold">How should we send your money? *</label>
-            <select id="app-method" onchange="toggleBankFields()" class="kw-input">
-              <option value="MTN MoMo">MTN MoMo</option>
-              <option value="Airtel Money">Airtel Money</option>
-              <option value="Zamtel Kwacha">Zamtel Kwacha</option>
-              <option value="Bank Transfer">Bank Transfer (Zanaco, Stanbic, FNB Zambia)</option>
-            </select>
-          </div>
-          <div class="sm:col-span-2">
-            <label id="payout-number-label" class="mb-1 block text-xs font-semibold">Mobile Money Number *</label>
-            <input id="app-payout-num" type="text" required placeholder="e.g. 096XXXXXXX" class="kw-input" />
-          </div>
-          <div id="bank-fields" class="hidden sm:col-span-2 grid gap-4 rounded-2xl border border-[#E08A3C]/35 bg-[#E08A3C]/10 p-4 sm:grid-cols-3">
+        <div id="appStep2" class="hidden space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="mb-1 block text-xs font-semibold">Bank Name *</label>
-              <input id="app-bank-name" type="text" placeholder="e.g. Zanaco / FNB / Stanbic" class="kw-input" />
+              <label class="block text-xs text-slate-300 mb-1">Loan Purpose *</label>
+              <select id="appPurpose" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none">
+                <option>Business Capital</option>
+                <option>School Fees</option>
+                <option>Medical / Emergency</option>
+                <option>Home Rent / Building</option>
+                <option>Personal Use</option>
+              </select>
             </div>
             <div>
-              <label class="mb-1 block text-xs font-semibold">Account Name *</label>
-              <input id="app-bank-accname" type="text" placeholder="Name on bank account" class="kw-input" />
+              <label class="block text-xs text-slate-300 mb-1">How to Receive Your Money *</label>
+              <select id="appPayoutType" onchange="toggleBankFields()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none">
+                <option value="MTN MoMo">MTN MoMo</option>
+                <option value="Airtel Money">Airtel Money</option>
+                <option value="Zamtel Kwacha">Zamtel Kwacha</option>
+                <option value="Bank Transfer">Bank Transfer (Zanaco, Stanbic, FNB Zambia, etc.)</option>
+              </select>
             </div>
-            <div>
-              <label class="mb-1 block text-xs font-semibold">Branch *</label>
-              <input id="app-bank-branch" type="text" placeholder="e.g. Cairo Road" class="kw-input" />
+            <div class="sm:col-span-2">
+              <label id="payoutNumberLabel" class="block text-xs text-slate-300 mb-1">Mobile Money Number *</label>
+              <input id="appPayoutNumber" type="text" required placeholder="e.g. 0977 123 456" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-emerald-brand focus:outline-none" />
             </div>
           </div>
 
-          <div>
-            <label class="mb-1 block text-xs font-semibold">Upload NRC Front *</label>
-            <input id="app-nrc-front" type="file" accept="image/*" class="kw-input text-xs" />
-            <img id="prev-front" class="mt-2 hidden h-20 w-full rounded-xl object-cover border border-white/15" alt="NRC Front preview" />
-          </div>
-          <div>
-            <label class="mb-1 block text-xs font-semibold">Upload NRC Back *</label>
-            <input id="app-nrc-back" type="file" accept="image/*" class="kw-input text-xs" />
-            <img id="prev-back" class="mt-2 hidden h-20 w-full rounded-xl object-cover border border-white/15" alt="NRC Back preview" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="mb-1 block text-xs font-semibold">Upload Selfie Photo *</label>
-            <input id="app-selfie" type="file" accept="image/*" class="kw-input text-xs" />
-            <img id="prev-selfie" class="mt-2 hidden h-24 w-24 rounded-full object-cover border-2 border-[#00C875]" alt="Selfie preview" />
-          </div>
-          <div class="sm:col-span-2 flex justify-between">
-            <button type="button" onclick="goApplyStep(1)" class="rounded-xl border border-white/15 px-5 py-3 text-sm font-bold hover:bg-white/10">← Back</button>
-            <button type="button" onclick="goApplyStep(3)" class="btn-emerald rounded-xl px-6 py-3 text-sm">Next: Confirm →</button>
+          <div id="bankFields" class="hidden grid sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-copper-brand/10 border border-copper-brand/35">
+            <div>
+              <label class="block text-xs text-copper-light mb-1">Bank Name *</label>
+              <input id="appBankName" type="text" placeholder="e.g. Zanaco / Stanbic / FNB" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-copper-light mb-1">Account Holder Name *</label>
+              <input id="appBankHolder" type="text" placeholder="Name on bank account" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-copper-light mb-1">Branch Name / Code</label>
+              <input id="appBankBranch" type="text" placeholder="e.g. Cairo Road" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-white text-sm" />
+            </div>
           </div>
         </div>
 
         <!-- STEP 3 -->
-        <div id="apply-step-3" class="hidden space-y-4">
-          <div class="rounded-2xl border border-white/10 bg-[#080E14] p-4 text-sm text-[#C8D5E3] space-y-2">
-            <div>Please confirm that all information you entered is true and belongs to you.</div>
-            <div class="text-[#00C875] font-semibold">Reminder: No collateral is needed for Kwacha Card loans.</div>
+        <div id="appStep3" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">NRC Number (XXXXXX/XX/1) *</label>
+            <input id="appNrcNumber" type="text" maxlength="11" required placeholder="e.g. 123456/10/1" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm font-mono focus:border-emerald-brand focus:outline-none" />
           </div>
-          <label class="flex items-start gap-3 text-sm text-[#C8D5E3] cursor-pointer">
-            <input id="app-consent" type="checkbox" class="mt-1 h-4 w-4 accent-[#00C875]" />
-            <span>I agree that my details and NRC photos are accurate and may be reviewed by the Kwacha Card team.</span>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="p-3 rounded-2xl bg-obsidian border border-dashed border-white/25 text-center space-y-2">
+              <p class="text-xs font-semibold text-white">NRC Front *</p>
+              <input id="appNrcFront" type="file" accept="image/*" class="w-full text-[11px] text-slate-400" />
+              <img id="prevNrcFront" class="hidden w-full h-24 object-cover rounded-lg border border-white/10" alt="NRC Front Preview" />
+            </div>
+            <div class="p-3 rounded-2xl bg-obsidian border border-dashed border-white/25 text-center space-y-2">
+              <p class="text-xs font-semibold text-white">NRC Back *</p>
+              <input id="appNrcBack" type="file" accept="image/*" class="w-full text-[11px] text-slate-400" />
+              <img id="prevNrcBack" class="hidden w-full h-24 object-cover rounded-lg border border-white/10" alt="NRC Back Preview" />
+            </div>
+            <div class="p-3 rounded-2xl bg-obsidian border border-dashed border-white/25 text-center space-y-2">
+              <p class="text-xs font-semibold text-white">Your Selfie *</p>
+              <input id="appSelfie" type="file" accept="image/*" class="w-full text-[11px] text-slate-400" />
+              <img id="prevSelfie" class="hidden w-full h-24 object-cover rounded-lg border border-white/10" alt="Selfie Preview" />
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2.5 text-xs text-slate-300">
+            <input id="appConsent" type="checkbox" class="mt-0.5 accent-emerald-brand" />
+            <span>I confirm all information and photos are mine and correct. No collateral is required.</span>
           </label>
-          <p id="app-error" class="text-xs font-bold text-red-400"></p>
-          <div class="flex justify-between">
-            <button type="button" onclick="goApplyStep(2)" class="rounded-xl border border-white/15 px-5 py-3 text-sm font-bold hover:bg-white/10">← Back</button>
-            <button type="submit" class="btn-emerald rounded-xl px-7 py-3 text-sm">Submit Application ✓</button>
-          </div>
         </div>
-      </form>
 
-      <!-- Success Screen -->
-      <div id="apply-success" class="hidden py-8 text-center">
-        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#00C875]/20 text-3xl text-[#00C875]">✓</div>
-        <h3 class="mt-4 text-2xl font-black">Application Received!</h3>
-        <p class="mt-2 text-sm text-[#93A4B8]">Your Reference ID is <strong id="success-ref" class="text-[#E08A3C]"></strong>. Our team will contact you soon.</p>
-        <button onclick="closeApplyModal()" class="btn-emerald mt-6 rounded-xl px-6 py-3 text-sm">Done</button>
-      </div>
-    </div>
-  </div>
+        <!-- SUCCESS SCREEN -->
+        <div id="appSuccess" class="hidden text-center py-8 space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-brand/20 text-emerald-brand flex items-center justify-center text-3xl">✓</div>
+          <h4 class="font-display text-2xl font-bold text-white">Application Received!</h4>
+          <p class="text-sm text-slate-300">Your reference number is <strong id="appRefId" class="text-emerald-brand">KC-0000</strong>.</p>
+          <p class="text-xs text-slate-400">Our team will review your NRC and contact you soon.</p>
+          <button type="button" onclick="closeApplyModal()" class="px-6 py-2.5 rounded-xl bg-emerald-brand text-obsidian font-bold text-sm">Done</button>
+        </div>
 
-  <!-- ADMIN LOGIN MODAL -->
-  <div id="admin-login-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-8">
-      <div class="flex items-center justify-between">
-        <h3 class="text-xl font-black">Admin Portal Login</h3>
-        <button onclick="closeAdminLogin()" class="rounded-lg bg-white/10 px-2.5 py-1 text-xs">✕</button>
-      </div>
-      <p class="mt-1 text-xs text-[#93A4B8]">Authorized administrator access only.</p>
-      <form id="admin-login-form" class="mt-5 space-y-4">
-        <div>
-          <label class="mb-1 block text-xs font-semibold">Email</label>
-          <input id="adm-email" type="email" required class="kw-input" placeholder="Enter admin email" />
+        <p id="appError" class="hidden text-sm text-rose-400 font-medium"></p>
+
+        <!-- NAV BUTTONS -->
+        <div id="appFooterBtns" class="flex items-center justify-between pt-4 border-t border-white/10">
+          <button type="button" id="appPrevBtn" onclick="appPrevStep()" class="hidden px-5 py-2.5 rounded-xl bg-white/10 text-white text-sm font-semibold hover:bg-white/20">← Back</button>
+          <button type="button" id="appNextBtn" onclick="appNextStep()" class="ml-auto px-6 py-2.5 rounded-xl bg-emerald-brand text-obsidian text-sm font-bold hover:bg-emerald-400">Next Step →</button>
+          <button type="submit" id="appSubmitBtn" class="hidden ml-auto px-6 py-2.5 rounded-xl bg-emerald-brand text-obsidian text-sm font-bold hover:bg-emerald-400">Submit Application ✓</button>
         </div>
-        <div>
-          <label class="mb-1 block text-xs font-semibold">Password</label>
-          <input id="adm-pass" type="password" required class="kw-input" placeholder="Enter password" />
-        </div>
-        <p id="adm-login-err" class="text-xs font-bold text-red-400"></p>
-        <button type="submit" class="btn-emerald w-full rounded-xl py-3 text-sm">Sign In</button>
       </form>
     </div>
   </div>
 
-  <!-- ADMIN PORTAL MODAL -->
-  <div id="admin-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/85 p-2 sm:p-5 backdrop-blur-sm">
-    <div class="glass-card flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4">
+  <!-- ADMIN LOGIN & PORTAL MODAL -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="glass w-full max-w-6xl rounded-3xl border border-white/15 overflow-hidden my-auto max-h-[94vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-surface">
         <div>
-          <div class="text-xs font-bold uppercase tracking-widest text-[#E08A3C]">Kwacha Card Control Center</div>
-          <h3 class="text-xl font-black">Admin Portal</h3>
+          <h3 class="font-display text-xl font-bold text-white">Kwacha Card Admin Portal</h3>
+          <p class="text-xs text-slate-400">Applicants, NRC Documents &amp; Reviews Management</p>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="exportCSV()" class="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-bold hover:bg-white/10">Export CSV</button>
-          <button onclick="closeAdminPortal()" class="rounded-xl bg-red-500/20 px-3.5 py-2 text-xs font-bold text-red-300 hover:bg-red-500/30">Log Out</button>
+          <button type="button" id="adminLogoutBtn" onclick="adminLogout()" class="hidden px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-semibold">Logout</button>
+          <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-white/20">✕</button>
         </div>
       </div>
 
-      <!-- Tabs -->
-      <div class="flex gap-2 border-b border-white/10 px-6 py-3">
-        <button id="tab-applicants" onclick="switchAdminTab('applicants')" class="btn-emerald rounded-xl px-4 py-2 text-xs">Applicants</button>
-        <button id="tab-reviews" onclick="switchAdminTab('reviews')" class="rounded-xl bg-white/10 px-4 py-2 text-xs font-bold text-white">Reviews Management</button>
+      <!-- LOGIN VIEW -->
+      <div id="adminLoginView" class="p-8 max-w-md mx-auto w-full space-y-5">
+        <div class="text-center">
+          <h4 class="font-display text-2xl font-bold text-white">Admin Login</h4>
+          <p class="text-xs text-slate-400 mt-1">Enter your authorized email and password.</p>
+        </div>
+        <form id="adminLoginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">Admin Email</label>
+            <input id="adminEmailInput" type="email" required placeholder="Enter admin email" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">Password</label>
+            <input id="adminPassInput" type="password" required placeholder="Enter password" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm" />
+          </div>
+          <p id="adminLoginErr" class="hidden text-xs text-rose-400"></p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-brand text-obsidian font-bold text-sm hover:bg-emerald-400">Sign In to Admin Portal</button>
+        </form>
       </div>
 
-      <div class="overflow-y-auto p-6">
-        <!-- Applicants View -->
-        <div id="admin-applicants-view">
-          <div class="mb-5 grid gap-3 sm:grid-cols-4">
-            <div class="rounded-2xl bg-white/5 p-4"><div class="text-xs text-[#93A4B8]">Total Applicants</div><div id="kpi-total" class="text-2xl font-black">0</div></div>
-            <div class="rounded-2xl bg-white/5 p-4"><div class="text-xs text-[#93A4B8]">Approved</div><div id="kpi-approved" class="text-2xl font-black text-[#00C875]">0</div></div>
-            <div class="rounded-2xl bg-white/5 p-4"><div class="text-xs text-[#93A4B8]">Pending</div><div id="kpi-pending" class="text-2xl font-black text-[#E08A3C]">0</div></div>
-            <div class="rounded-2xl bg-white/5 p-4"><div class="text-xs text-[#93A4B8]">Total Requested</div><div id="kpi-sum" class="text-2xl font-black">K0</div></div>
+      <!-- DASHBOARD VIEW -->
+      <div id="adminDashView" class="hidden p-6 overflow-y-auto space-y-6 flex-1">
+        <!-- TABS -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex gap-2">
+            <button type="button" id="tabApplicantsBtn" onclick="switchAdminTab('applicants')" class="px-4 py-2 rounded-xl bg-emerald-brand text-obsidian text-xs font-bold">Applicants</button>
+            <button type="button" id="tabReviewsBtn" onclick="switchAdminTab('reviews')" class="px-4 py-2 rounded-xl bg-white/10 text-white text-xs font-semibold">Reviews Management (<span id="adminRevCount">4</span>)</button>
           </div>
-          <div class="mb-4 flex flex-wrap gap-3">
-            <input id="adm-search" oninput="renderAdminApplicants()" type="text" placeholder="Search name, NRC, city, phone..." class="kw-input max-w-xs" />
-            <select id="adm-filter" onchange="renderAdminApplicants()" class="kw-input max-w-[180px]">
+          <button type="button" onclick="exportApplicantsCSV()" class="px-4 py-2 rounded-xl bg-copper-brand/20 border border-copper-brand/40 text-copper-light text-xs font-bold hover:bg-copper-brand/30">Export CSV</button>
+        </div>
+
+        <!-- APPLICANTS TAB -->
+        <div id="adminApplicantsTab" class="space-y-5">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-obsidian p-4 border border-white/10">
+              <p class="text-[11px] text-slate-400">Total Applicants</p>
+              <p id="kpiTotal" class="font-display text-2xl font-bold text-white">0</p>
+            </div>
+            <div class="rounded-2xl bg-obsidian p-4 border border-white/10">
+              <p class="text-[11px] text-slate-400">Pending Review</p>
+              <p id="kpiPending" class="font-display text-2xl font-bold text-copper-light">0</p>
+            </div>
+            <div class="rounded-2xl bg-obsidian p-4 border border-white/10">
+              <p class="text-[11px] text-slate-400">Approved</p>
+              <p id="kpiApproved" class="font-display text-2xl font-bold text-emerald-brand">0</p>
+            </div>
+            <div class="rounded-2xl bg-obsidian p-4 border border-white/10">
+              <p class="text-[11px] text-slate-400">Total Requested</p>
+              <p id="kpiVolume" class="font-display text-2xl font-bold text-white">K0</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <input id="adminSearch" oninput="renderAdminApplicants()" type="text" placeholder="Search name, NRC, phone, city..." class="flex-1 min-w-[200px] px-4 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+            <select id="adminStatusFilter" onchange="renderAdminApplicants()" class="px-4 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white">
               <option value="All">All Statuses</option>
               <option value="Pending">Pending</option>
               <option value="Approved">Approved</option>
               <option value="Rejected">Rejected</option>
             </select>
           </div>
-          <div id="adm-applicants-list" class="space-y-3"></div>
+
+          <div class="overflow-x-auto rounded-2xl border border-white/10">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-obsidian text-slate-400">
+                <tr>
+                  <th class="p-3">Applicant</th>
+                  <th class="p-3">NRC</th>
+                  <th class="p-3">Loan</th>
+                  <th class="p-3">Payout</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminApplicantsBody" class="divide-y divide-white/10"></tbody>
+            </table>
+          </div>
         </div>
 
-        <!-- Reviews Management View -->
-        <div id="admin-reviews-view" class="hidden space-y-4">
-          <div id="adm-reviews-list" class="grid gap-4 md:grid-cols-2"></div>
+        <!-- REVIEWS TAB -->
+        <div id="adminReviewsTab" class="hidden space-y-4">
+          <div id="adminReviewsList" class="grid md:grid-cols-2 gap-4"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- APPLICANT DETAIL MODAL -->
+  <div id="applicantDetailModal" class="hidden fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass w-full max-w-3xl rounded-3xl p-6 border border-white/15 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h4 id="detailName" class="font-display text-xl font-bold text-white">Applicant</h4>
+        <button type="button" onclick="document.getElementById('applicantDetailModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/10 text-white">✕</button>
+      </div>
+      <div id="detailContent" class="space-y-4 text-sm"></div>
     </div>
   </div>
 
   <!-- EDIT REVIEW MODAL -->
-  <div id="edit-review-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/80 p-4">
-    <div class="glass-card w-full max-w-md rounded-3xl p-6">
-      <h3 class="text-lg font-black mb-4">Edit Review</h3>
-      <input type="hidden" id="edit-rev-id" />
-      <div class="space-y-3">
-        <input id="edit-rev-name" type="text" class="kw-input" placeholder="Name" />
-        <input id="edit-rev-city" type="text" class="kw-input" placeholder="City" />
-        <select id="edit-rev-rating" class="kw-input">
-          <option value="5">5 Stars</option><option value="4">4 Stars</option>
-          <option value="3">3 Stars</option><option value="2">2 Stars</option><option value="1">1 Star</option>
-        </select>
-        <textarea id="edit-rev-comment" rows="3" class="kw-input" placeholder="Review comment"></textarea>
-        <div class="flex justify-end gap-2">
-          <button onclick="document.getElementById('edit-review-modal').classList.add('hidden')" class="rounded-xl bg-white/10 px-4 py-2 text-xs font-bold">Cancel</button>
-          <button onclick="saveEditedReview()" class="btn-emerald rounded-xl px-4 py-2 text-xs">Save Changes</button>
-        </div>
+  <div id="editReviewModal" class="hidden fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4">
+    <div class="glass w-full max-w-md rounded-3xl p-6 border border-white/15 space-y-4">
+      <h4 class="font-display text-lg font-bold text-white">Edit Review</h4>
+      <input type="hidden" id="editRevId" />
+      <input id="editRevName" type="text" placeholder="Name" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+      <input id="editRevCity" type="text" placeholder="City" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+      <select id="editRevRating" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white">
+        <option value="5">5 Stars</option>
+        <option value="4">4 Stars</option>
+        <option value="3">3 Stars</option>
+        <option value="2">2 Stars</option>
+        <option value="1">1 Star</option>
+      </select>
+      <textarea id="editRevComment" rows="3" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white"></textarea>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="document.getElementById('editReviewModal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-white/10 text-xs text-white">Cancel</button>
+        <button type="button" onclick="saveEditedReview()" class="px-4 py-2 rounded-xl bg-emerald-brand text-obsidian text-xs font-bold">Save Changes</button>
       </div>
     </div>
   </div>
 
-  <!-- LIGHTBOX -->
-  <div id="lightbox" onclick="this.classList.add('hidden'); this.classList.remove('flex');" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 p-4">
-    <img id="lightbox-img" class="max-h-[88vh] max-w-[92vw] rounded-2xl border border-white/20" alt="Document preview" />
+  <!-- IMAGE LIGHTBOX -->
+  <div id="lightbox" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-[70] bg-black/95 flex items-center justify-center p-4 cursor-zoom-out">
+    <img id="lightboxImg" src="" alt="Document Zoom" class="max-w-full max-h-[90vh] rounded-2xl border border-white/20" />
   </div>
 
-  <div id="toast-container"></div>
-
   <script>
-    const ADMIN_EMAIL = "googomoney1@gmail.com";
-    const ADMIN_PASS = "@12Litimo££";
-    const LS_APPS = "kwacha_card_applicants_v2";
-    const LS_REVS = "kwacha_card_reviews_v2";
+    // ============== CONSTANTS & STORAGE ==============
+    const ADMIN_EMAIL = 'googomoney1@gmail.com';
+    const ADMIN_PASS = '@12Litimo££';
+    const STORAGE_APPS = 'kc_applicants_v2';
+    const STORAGE_REVS = 'kc_reviews_v2';
 
-    const DEFAULT_REVIEWS = [
+    const SEED_REVIEWS = [
       {
-        id: "r1",
-        name: "Mutale Phiri",
-        city: "Lusaka",
+        id: 'r1',
+        name: 'Mutale Phiri',
+        city: 'Lusaka',
         rating: 5,
-        status: "Approved",
-        photo: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=300&q=80",
-        comment: "Kwacha Card helped me restock my shop in Lusaka the very same week. No collateral needed and the weekly plan was super clear!"
+        status: 'Approved',
+        comment: 'Kwacha Card saved my small shop in Kamwala! No collateral was needed and I got K10,000 straight on my MTN MoMo.',
+        photo: 'https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=400'
       },
       {
-        id: "r2",
-        name: "Kelvin Tembo",
-        city: "Kitwe",
+        id: 'r2',
+        name: 'Kelvin Tembo',
+        city: 'Kitwe',
         rating: 5,
-        status: "Approved",
-        photo: "https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=300&q=80",
-        comment: "The application was so easy on my phone. I got my money straight into my Zanaco bank account with zero stress."
+        status: 'Approved',
+        comment: 'Very simple English and fast approval. I received my loan through my Zanaco bank account the same day.',
+        photo: 'https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=400'
       },
       {
-        id: "r3",
-        name: "Charity Zulu",
-        city: "Ndola",
+        id: 'r3',
+        name: 'Charity Zulu',
+        city: 'Ndola',
         rating: 5,
-        status: "Approved",
-        photo: "https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=300&q=80",
-        comment: "Paid my children's school fees on time thanks to Kwacha Card. Clear English, honest interest, and fast MTN MoMo payout."
+        status: 'Approved',
+        comment: 'I paid my child’s school fees on time. Choosing 1 month weekly payments made it so easy to pay back.',
+        photo: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400'
       },
       {
-        id: "r4",
-        name: "Mwape Sichone",
-        city: "Livingstone",
+        id: 'r4',
+        name: 'Mwape Sichone',
+        city: 'Livingstone',
         rating: 5,
-        status: "Approved",
-        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
-        comment: "I love the dot calculator because I could see exactly what I would pay before applying. Truly trusted service in Zambia!"
+        status: 'Approved',
+        comment: 'Best lending website in Zambia! Just uploaded my NRC and selfie—no stress, no collateral needed.',
+        photo: 'https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=400'
       }
     ];
 
-    const FAQS = [
-      { q: "Do I need collateral to get a loan?", a: "No! Kwacha Card loans require NO collateral. You only need your valid Zambian NRC and proof of basic contact/income details." },
-      { q: "How much can I borrow?", a: "You can borrow anywhere from K1,000 up to K100,000 using the simple dot calculator." },
-      { q: "How does the 1-month repayment work?", a: "If you choose 1 month, you pay back every week in 4 equal weekly payments." },
-      { q: "How will I receive my money?", a: "You can receive your loan via MTN MoMo, Airtel Money, Zamtel Kwacha, or Bank Transfer (such as Zanaco, Stanbic, or FNB Zambia)." },
-      { q: "How long does approval take?", a: "Once you submit your details and NRC photos, our team reviews your application in the Admin Portal and reaches out promptly." }
+    const SEED_APPLICANTS = [
+      {
+        id: 'KC-1001',
+        date: '2026-12-20',
+        fullName: 'Bwalya Mumba',
+        phone: '0977 441 220',
+        email: 'bwalya@example.com',
+        city: 'Lusaka',
+        province: 'Lusaka',
+        employment: 'Employed (Salaried)',
+        income: '8500',
+        kin: 'Chipo Mumba - 0966 112 334',
+        purpose: 'Business Capital',
+        payoutType: 'Bank Transfer',
+        payoutNumber: '1122334455001',
+        bankName: 'Zanaco',
+        bankHolder: 'Bwalya Mumba',
+        bankBranch: 'Cairo Road',
+        nrcNumber: '245819/10/1',
+        amount: 15000,
+        months: 6,
+        status: 'Pending',
+        nrcFront: '',
+        nrcBack: '',
+        selfie: ''
+      }
     ];
 
-    const BAD_WORDS = ["scam","fraud","fake","thief","steal","stupid","idiot","useless","worst","terrible","hate","shit","fuck","bitch","bad","horrible","cheat","liar"];
-
-    function getApps() { return JSON.parse(localStorage.getItem(LS_APPS) || "[]"); }
-    function saveApps(list) { localStorage.setItem(LS_APPS, JSON.stringify(list)); }
-    function getRevs() {
-      const raw = localStorage.getItem(LS_REVS);
-      if (!raw) { localStorage.setItem(LS_REVS, JSON.stringify(DEFAULT_REVIEWS)); return [...DEFAULT_REVIEWS]; }
-      return JSON.parse(raw);
+    function getApplicants() {
+      try {
+        const raw = localStorage.getItem(STORAGE_APPS);
+        return raw ? JSON.parse(raw) : [...SEED_APPLICANTS];
+      } catch { return [...SEED_APPLICANTS]; }
     }
-    function saveRevs(list) { localStorage.setItem(LS_REVS, JSON.stringify(list)); }
-
-    function toast(msg, type = "ok") {
-      const el = document.createElement("div");
-      el.className = `rounded-xl px-4 py-3 text-xs font-bold shadow-xl border ${type === "err" ? "bg-red-950/90 border-red-500/40 text-red-200" : "bg-[#0b1f17]/95 border-[#00C875]/45 text-[#6df0b5]"}`;
-      el.textContent = msg;
-      document.getElementById("toast-container").appendChild(el);
-      setTimeout(() => el.remove(), 3400);
+    function saveApplicants(list) {
+      localStorage.setItem(STORAGE_APPS, JSON.stringify(list));
+    }
+    function getReviews() {
+      try {
+        const raw = localStorage.getItem(STORAGE_REVS);
+        return raw ? JSON.parse(raw) : [...SEED_REVIEWS];
+      } catch { return [...SEED_REVIEWS]; }
+    }
+    function saveReviews(list) {
+      localStorage.setItem(STORAGE_REVS, JSON.stringify(list));
     }
 
-    // 5-SECOND SPLASH LOADER
+    // ============== 5-SECOND SPLASH SCREEN ==============
     (function runSplash() {
-      const bar = document.getElementById("splash-bar");
-      const pct = document.getElementById("splash-pct");
-      const status = document.getElementById("splash-status");
-      const steps = [
-        { p: 0, t: "Starting Kwacha Card..." },
-        { p: 28, t: "Loading Loan Calculator..." },
-        { p: 60, t: "Preparing NRC Upload..." },
-        { p: 88, t: "Ready for Zambia!" }
-      ];
+      const splash = document.getElementById('splashScreen');
+      const bar = document.getElementById('splashBar');
+      const pct = document.getElementById('splashPercent');
+      const status = document.getElementById('splashStatus');
+      const start = Date.now();
       const duration = 5000;
-      const start = performance.now();
-      function frame(now) {
-        const progress = Math.min(1, (now - start) / duration);
-        const val = Math.round(progress * 100);
-        bar.style.width = val + "%";
-        pct.textContent = val + "%";
-        for (const s of steps) if (val >= s.p) status.textContent = s.t;
-        if (progress < 1) {
-          requestAnimationFrame(frame);
-        } else {
-          document.getElementById("splash").classList.add("hide");
-          setTimeout(() => startOrientation(false), 600);
+      const messages = [
+        'Starting Kwacha Card...',
+        'Preparing Loan Calculator (K1,000 – K100,000)...',
+        'Loading Zambian Payout Options...',
+        'Securing NRC Upload System...',
+        'Ready!'
+      ];
+      const timer = setInterval(() => {
+        const elapsed = Date.now() - start;
+        const p = Math.min(100, Math.round((elapsed / duration) * 100));
+        bar.style.width = p + '%';
+        pct.textContent = p + '%';
+        status.textContent = messages[Math.min(messages.length - 1, Math.floor((p / 100) * messages.length))];
+        if (elapsed >= duration) {
+          clearInterval(timer);
+          splash.style.opacity = '0';
+          setTimeout(() => { splash.style.display = 'none'; }, 700);
         }
-      }
-      requestAnimationFrame(frame);
+      }, 60);
     })();
 
-    // 3D CARD TILT & LIVE NAME
-    const vCard = document.getElementById("virtual-card");
-    vCard.addEventListener("mousemove", (e) => {
-      const r = vCard.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      vCard.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 18}deg)`;
-    });
-    vCard.addEventListener("mouseleave", () => { vCard.style.transform = "rotateY(0deg) rotateX(0deg)"; });
-    document.getElementById("card-name-input").addEventListener("input", (e) => {
-      document.getElementById("preview-card-name").textContent = (e.target.value.trim() || "YOUR FULL NAME").toUpperCase();
-    });
+    // ============== 3D CARD TILT ==============
+    const vCard = document.getElementById('virtualCard');
+    if (vCard) {
+      vCard.addEventListener('mousemove', (e) => {
+        const r = vCard.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        vCard.style.transform = `rotateY(${x * 20}deg) rotateX(${-y * 20}deg)`;
+      });
+      vCard.addEventListener('mouseleave', () => {
+        vCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
 
-    // LOAN CALCULATOR WITH DOT TRACKS
-    const amountRange = document.getElementById("amount-range");
-    const monthsRange = document.getElementById("months-range");
-    const amountPresets = [1000,2000,3000,5000,10000,15000,20000,25000,30000,40000,50000,60000,70000,80000,90000,100000];
-    const amountDotsWrap = document.getElementById("amount-dots");
-    const monthsDotsWrap = document.getElementById("months-dots");
+    // ============== DOT-MARKED LOAN CALCULATOR ==============
+    const amountSlider = document.getElementById('loanAmountSlider');
+    const monthsSlider = document.getElementById('loanMonthsSlider');
+    const amountDotValues = [1000, 5000, 10000, 20000, 30000, 40000, 50000, 60000, 75000, 90000, 100000];
 
     function buildDots() {
-      amountDotsWrap.innerHTML = amountPresets.map(v =>
-        `<button type="button" class="dot-btn" title="K${v.toLocaleString()}" data-amount="${v}" onclick="setAmount(${v})"></button>`
-      ).join("");
-      let mHtml = "";
+      const aWrap = document.getElementById('amountDots');
+      aWrap.innerHTML = '';
+      amountDotValues.forEach(v => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot-btn';
+        b.title = 'K' + v.toLocaleString();
+        b.onclick = () => { amountSlider.value = v; updateCalculator(); };
+        aWrap.appendChild(b);
+      });
+
+      const mWrap = document.getElementById('monthDots');
+      mWrap.innerHTML = '';
       for (let m = 1; m <= 24; m++) {
-        mHtml += `<button type="button" class="dot-btn" title="${m} month${m>1?'s':''}" data-month="${m}" onclick="setMonths(${m})"></button>`;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot-btn';
+        b.title = m === 1 ? '1 Month (4 Weekly Payments)' : m + ' Months';
+        b.onclick = () => { monthsSlider.value = m; updateCalculator(); };
+        mWrap.appendChild(b);
       }
-      monthsDotsWrap.innerHTML = mHtml;
     }
-    window.setAmount = (v) => { amountRange.value = v; updateCalc(); };
-    window.setMonths = (m) => { monthsRange.value = m; updateCalc(); };
 
-    function fmtZMW(n) { return "K" + Math.round(n).toLocaleString(); }
-    function getCalcState() {
-      const principal = Number(amountRange.value);
-      const months = Number(monthsRange.value);
-      const interest = principal * (0.12 * (months / 12));
-      const total = principal + interest;
+    function calcLoan(amt, months) {
+      const interest = Math.round(amt * 0.05 * months);
+      const total = amt + interest;
       const isWeekly = months === 1;
-      const installment = isWeekly ? total / 4 : total / months;
-      return { principal, months, interest, total, isWeekly, installment };
+      const installment = isWeekly ? Math.ceil(total / 4) : Math.ceil(total / months);
+      return { interest, total, isWeekly, installment };
     }
-    function updateCalc() {
-      const c = getCalcState();
-      document.getElementById("calc-amount-display").textContent = fmtZMW(c.principal);
-      document.getElementById("preview-card-limit").textContent = fmtZMW(c.principal);
-      document.getElementById("calc-months-display").textContent = `${c.months} Month${c.months > 1 ? "s" : ""}`;
-      document.getElementById("sum-principal").textContent = fmtZMW(c.principal);
-      document.getElementById("sum-interest").textContent = fmtZMW(c.interest);
-      document.getElementById("sum-total").textContent = fmtZMW(c.total);
-      document.getElementById("weekly-note").classList.toggle("hidden", !c.isWeekly);
-      document.getElementById("sum-period-label").textContent = c.isWeekly
-        ? "Weekly Payment (4 equal weeks)"
-        : `Monthly Payment (${c.months} months)`;
-      document.getElementById("sum-installment").textContent = fmtZMW(c.installment);
-      document.getElementById("app-sum-amount").textContent = fmtZMW(c.principal);
-      document.getElementById("app-sum-months").textContent = `${c.months} Mo`;
-      document.getElementById("app-sum-pay").textContent = `${fmtZMW(c.installment)}/${c.isWeekly ? "wk" : "mo"}`;
 
-      document.querySelectorAll("[data-amount]").forEach(b => b.classList.toggle("active", Number(b.dataset.amount) === c.principal));
-      document.querySelectorAll("[data-month]").forEach(b => b.classList.toggle("active", Number(b.dataset.month) === c.months));
+    function updateCalculator() {
+      const amt = parseInt(amountSlider.value, 10);
+      const months = parseInt(monthsSlider.value, 10);
+      const { interest, total, isWeekly, installment } = calcLoan(amt, months);
+
+      document.getElementById('loanAmountDisplay').textContent = 'K' + amt.toLocaleString();
+      document.getElementById('loanMonthsDisplay').textContent = months === 1 ? '1 Month (Weekly)' : months + ' Months';
+      document.getElementById('weeklyNotice').classList.toggle('hidden', !isWeekly);
+      document.getElementById('sumPrincipal').textContent = 'K' + amt.toLocaleString();
+      document.getElementById('sumInterest').textContent = 'K' + interest.toLocaleString();
+      document.getElementById('sumTotal').textContent = 'K' + total.toLocaleString();
+      document.getElementById('sumScheduleLabel').textContent = isWeekly ? 'Weekly Payment (4 Weeks)' : 'Monthly Payment';
+      document.getElementById('sumInstallment').textContent = 'K' + installment.toLocaleString();
+
+      // Sync to app modal
+      document.getElementById('appSummaryAmt').textContent = 'K' + amt.toLocaleString();
+      document.getElementById('appSummaryMonths').textContent = months === 1 ? '1 Month (Weekly)' : months + ' Months';
+      document.getElementById('appSummaryPay').textContent = 'K' + installment.toLocaleString() + (isWeekly ? ' / week' : ' / month');
+
+      // Highlight dots
+      document.querySelectorAll('#amountDots .dot-btn').forEach((d, idx) => {
+        d.classList.toggle('active', amountDotValues[idx] === amt);
+      });
+      document.querySelectorAll('#monthDots .dot-btn').forEach((d, idx) => {
+        d.classList.toggle('active', (idx + 1) === months);
+      });
     }
-    amountRange.addEventListener("input", updateCalc);
-    monthsRange.addEventListener("input", updateCalc);
+    amountSlider.addEventListener('input', updateCalculator);
+    monthsSlider.addEventListener('input', updateCalculator);
     buildDots();
-    updateCalc();
+    updateCalculator();
 
-    // REVIEWS RENDERING & MODERATION
-    function renderReviews() {
-      const revs = getRevs().filter(r => r.status === "Approved");
-      const grid = document.getElementById("reviews-grid");
-      grid.innerHTML = revs.map(r => {
-        const initials = r.name.split(" ").map(x => x[0]).join("").slice(0,2).toUpperCase();
-        const stars = "★".repeat(Number(r.rating)) + "☆".repeat(5 - Number(r.rating));
-        return `
-          <article class="glass-card flex flex-col justify-between rounded-2xl p-5">
-            <div>
-              <div class="flex items-center gap-3">
-                ${r.photo
-                  ? `<img src="${r.photo}" alt="${r.name}" class="h-12 w-12 rounded-full object-cover object-top border-2 border-[#00C875]" onerror="this.outerHTML='<div class=\\'flex h-12 w-12 items-center justify-center rounded-full bg-[#00C875]/20 font-black text-[#00C875]\\'>${initials}</div>'" />`
-                  : `<div class="flex h-12 w-12 items-center justify-center rounded-full bg-[#00C875]/20 font-black text-[#00C875]">${initials}</div>`
-                }
-                <div>
-                  <div class="font-bold text-white text-sm">${r.name}</div>
-                  <div class="text-xs text-[#93A4B8]">${r.city}, Zambia</div>
-                </div>
-              </div>
-              <div class="mt-3 text-sm text-[#E08A3C] tracking-wider">${stars}</div>
-              <p class="mt-2 text-xs leading-relaxed text-[#C8D5E3]">"${r.comment}"</p>
-            </div>
-            <div class="mt-4 text-[10px] font-bold uppercase tracking-wider text-[#00C875]">✓ Verified Borrower</div>
-          </article>
-        `;
-      }).join("");
+    // ============== REVIEWS & SILENT MODERATION ==============
+    const BLOCKED_WORDS = ['scam', 'fake', 'thief', 'fraud', 'bad', 'worst', 'terrible', 'hate', 'useless', 'stupid', 'cheat', 'stolen', 'liar', 'horrible', 'rubbish', 'shit', 'fuck', 'bitch', 'asshole', 'idiot'];
+    const PRAISE_WORDS = ['good', 'great', 'fast', 'easy', 'best', 'thank', 'happy', 'love', 'helpful', 'simple', 'nice', 'trust', 'saved', 'excellent', 'amazing', 'smooth', 'recommend'];
+
+    function initialsAvatar(name) {
+      const parts = (name || 'U').trim().split(/\s+/);
+      return (parts[0][0] + (parts[1]?.[0] || '')).toUpperCase();
     }
-    renderReviews();
+
+    function renderReviews() {
+      const grid = document.getElementById('reviewsGrid');
+      const revs = getReviews().filter(r => r.status === 'Approved');
+      grid.innerHTML = revs.map(r => `
+        <article class="glass rounded-3xl p-5 flex flex-col gap-3 border border-white/10">
+          <div class="flex items-center gap-3">
+            ${r.photo
+              ? `<img src="${r.photo}" alt="${r.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-12 h-12 rounded-full object-cover object-top border-2 border-emerald-brand/50" /><div style="display:none" class="w-12 h-12 rounded-full bg-emerald-brand/20 text-emerald-brand font-bold items-center justify-center">${initialsAvatar(r.name)}</div>`
+              : `<div class="w-12 h-12 rounded-full bg-emerald-brand/20 text-emerald-brand font-bold flex items-center justify-center">${initialsAvatar(r.name)}</div>`
+            }
+            <div>
+              <h4 class="font-display font-bold text-white text-sm">${r.name}</h4>
+              <p class="text-[11px] text-slate-400">${r.city}, Zambia • Verified</p>
+            </div>
+          </div>
+          <div class="text-copper-light text-xs tracking-widest">${'★'.repeat(Number(r.rating) || 5)}</div>
+          <p class="text-xs text-slate-300 leading-relaxed">"${r.comment}"</p>
+        </article>
+      `).join('');
+      document.getElementById('adminRevCount').textContent = getReviews().length;
+    }
 
     function compressImage(file, maxW = 600, quality = 0.72) {
       return new Promise((resolve) => {
-        if (!file) return resolve("");
+        if (!file) return resolve('');
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
             const scale = Math.min(1, maxW / img.width);
-            const canvas = document.createElement("canvas");
+            const canvas = document.createElement('canvas');
             canvas.width = img.width * scale;
             canvas.height = img.height * scale;
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
           };
+          img.onerror = () => resolve(e.target.result);
           img.src = e.target.result;
         };
         reader.readAsDataURL(file);
       });
     }
 
-    document.getElementById("review-form").addEventListener("submit", async (e) => {
+    document.getElementById('reviewForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById("rev-name").value.trim();
-      const city = document.getElementById("rev-city").value.trim();
-      const rating = Number(document.getElementById("rev-rating").value);
-      const comment = document.getElementById("rev-comment").value.trim();
-      const fb = document.getElementById("rev-feedback");
+      const name = document.getElementById('revName').value.trim();
+      const city = document.getElementById('revCity').value.trim();
+      const rating = Number(document.getElementById('revRating').value);
+      const comment = document.getElementById('revComment').value.trim();
       const lower = comment.toLowerCase();
-      if (BAD_WORDS.some(w => lower.includes(w)) || rating < 4) {
-        fb.textContent = "Thank you for your feedback. Please submit a constructive, positive review.";
-        fb.className = "text-xs font-semibold text-[#E08A3C]";
+      const fb = document.getElementById('revFeedback');
+
+      const hasBlocked = BLOCKED_WORDS.some(w => lower.includes(w));
+      const hasPraise = PRAISE_WORDS.some(w => lower.includes(w));
+
+      if (hasBlocked || rating < 4 || !hasPraise) {
+        fb.textContent = 'Thank you. Please share a positive experience about Kwacha Card.';
+        fb.className = 'text-sm text-rose-400';
+        fb.classList.remove('hidden');
         return;
       }
-      const photoFile = document.getElementById("rev-photo").files[0];
-      const photo = photoFile ? await compressImage(photoFile, 280, 0.75) : "";
-      const list = getRevs();
-      list.unshift({ id: "rev_" + Date.now(), name, city, rating, comment, photo, status: "Pending" });
-      saveRevs(list);
+
+      const photoFile = document.getElementById('revPhoto').files[0];
+      const photo = await compressImage(photoFile, 400, 0.7);
+      const list = getReviews();
+      list.unshift({ id: 'r' + Date.now(), name, city, rating, comment, photo, status: 'Pending' });
+      saveReviews(list);
       e.target.reset();
-      fb.textContent = "Thank you! Your review has been sent for Admin approval.";
-      fb.className = "text-xs font-semibold text-[#00C875]";
-      toast("Review submitted for approval!");
+      fb.textContent = 'Thank you! Your review has been sent for Admin approval.';
+      fb.className = 'text-sm text-emerald-brand';
+      fb.classList.remove('hidden');
+      renderReviews();
     });
 
-    // FAQ
-    document.getElementById("faq-list").innerHTML = FAQS.map((f, i) => `
-      <div class="glass-card rounded-2xl overflow-hidden">
-        <button type="button" onclick="toggleFaq(${i})" class="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-bold text-white">
-          <span>${f.q}</span>
-          <span id="faq-icon-${i}" class="text-[#00C875] text-lg">+</span>
-        </button>
-        <div id="faq-body-${i}" class="hidden px-5 pb-4 text-xs leading-relaxed text-[#93A4B8]">${f.a}</div>
-      </div>
-    `).join("");
-    window.toggleFaq = (i) => {
-      const b = document.getElementById("faq-body-" + i);
-      const ic = document.getElementById("faq-icon-" + i);
-      const open = b.classList.toggle("hidden");
-      ic.textContent = open ? "+" : "−";
-    };
+    // ============== FAQ ACCORDION ==============
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const isOpen = !panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', isOpen);
+        icon.textContent = isOpen ? '+' : '−';
+      });
+    });
 
-    // ORIENTATION TOUR
+    // ============== ORIENTATION TOUR ==============
     const TOUR_STEPS = [
-      { sel: "#sec-hero", title: "Welcome to Kwacha Card", desc: "Borrow K1,000 to K100,000 with No Collateral Needed. Receive money via MTN MoMo, Airtel Money, Zamtel Kwacha, or Bank Transfer (Zanaco, Stanbic, FNB Zambia)." },
-      { sel: "#calculator", title: "Dot Loan Calculator", desc: "Slide or click any dot to pick your amount and repayment months. 1-month loans are paid every week (4 payments)." },
-      { sel: "#steps", title: "3 Simple Steps", desc: "Fill in your full name and details, upload your NRC and selfie, and choose mobile money or bank transfer." },
-      { sel: "#reviews", title: "Real Zambian Reviews", desc: "Read inspiring stories from real borrowers across Zambia or share your own review." },
-      { sel: "#faq", title: "Need Help?", desc: "Check our simple FAQ anytime, or click Orientation in the menu to replay this guide." }
+      { sel: '#top', title: 'Welcome to Kwacha Card', desc: 'Borrow K1,000 to K100,000 across Zambia with no collateral needed.' },
+      { sel: '#calculator', title: 'Loan Calculator', desc: 'Use the dot sliders to pick your amount and months. 1 month is paid every week.' },
+      { sel: '#how-it-works', title: 'How It Works', desc: 'Fill in your details, upload your NRC & selfie, and receive money via MoMo, Airtel, Zamtel, or Bank Transfer.' },
+      { sel: '#reviews', title: 'Borrower Reviews', desc: 'Read real stories from Zambian users or share your own experience.' },
+      { sel: '#faq', title: 'Common Questions', desc: 'Tap any question for quick plain-English answers.' }
     ];
-    let tourIdx = 0, tourPaused = false, tourTimer = null;
-    function clearTourHighlight() {
-      document.querySelectorAll(".tour-highlight").forEach(el => el.classList.remove("tour-highlight"));
-    }
-    function renderTourStep() {
-      clearTourHighlight();
-      const s = TOUR_STEPS[tourIdx];
-      const target = document.querySelector(s.sel);
+    let tourIdx = 0, tourTimer = null, tourPaused = false;
+
+    function applyTourStep() {
+      document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
+      const step = TOUR_STEPS[tourIdx];
+      const target = document.querySelector(step.sel);
       if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "center" });
-        target.classList.add("tour-highlight");
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('tour-highlight');
       }
-      document.getElementById("tour-step-badge").textContent = `Step ${tourIdx + 1} of ${TOUR_STEPS.length}`;
-      document.getElementById("tour-title").textContent = s.title;
-      document.getElementById("tour-desc").textContent = s.desc;
-      document.getElementById("tour-dots").innerHTML = TOUR_STEPS.map((_, i) =>
-        `<span class="h-2 w-2 rounded-full ${i === tourIdx ? "bg-[#00C875]" : "bg-white/25"}"></span>`
-      ).join("");
+      document.getElementById('tourStepBadge').textContent = `Step ${tourIdx + 1} of ${TOUR_STEPS.length}`;
+      document.getElementById('tourTitle').textContent = step.title;
+      document.getElementById('tourDesc').textContent = step.desc;
     }
-    window.startOrientation = (force = false) => {
-      if (!force && sessionStorage.getItem("kw_tour_done")) return;
-      tourIdx = 0; tourPaused = false;
-      document.getElementById("tour-pause-btn").textContent = "Pause";
-      document.getElementById("tour-box").classList.remove("hidden");
-      renderTourStep();
+    function startOrientation(reset) {
+      if (reset) tourIdx = 0;
+      tourPaused = false;
+      document.getElementById('tourPauseBtn').textContent = 'Pause';
+      document.getElementById('orientationBox').classList.remove('hidden');
+      applyTourStep();
       clearInterval(tourTimer);
       tourTimer = setInterval(() => { if (!tourPaused) nextTourStep(); }, 5000);
-    };
-    window.nextTourStep = () => {
-      if (tourIdx < TOUR_STEPS.length - 1) { tourIdx++; renderTourStep(); } else { endOrientation(); }
-    };
-    window.prevTourStep = () => { if (tourIdx > 0) { tourIdx--; renderTourStep(); } };
-    window.togglePauseTour = () => {
-      tourPaused = !tourPaused;
-      document.getElementById("tour-pause-btn").textContent = tourPaused ? "Resume" : "Pause";
-    };
-    window.endOrientation = () => {
+    }
+    function stopOrientation() {
       clearInterval(tourTimer);
-      clearTourHighlight();
-      document.getElementById("tour-box").classList.add("hidden");
-      sessionStorage.setItem("kw_tour_done", "1");
-    };
+      document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
+      document.getElementById('orientationBox').classList.add('hidden');
+    }
+    function togglePauseOrientation() {
+      tourPaused = !tourPaused;
+      document.getElementById('tourPauseBtn').textContent = tourPaused ? 'Resume' : 'Pause';
+    }
+    function nextTourStep() { tourIdx = (tourIdx + 1) % TOUR_STEPS.length; applyTourStep(); }
+    function prevTourStep() { tourIdx = (tourIdx - 1 + TOUR_STEPS.length) % TOUR_STEPS.length; applyTourStep(); }
 
-    // APPLICATION MODAL & VALIDATION
-    let uploadedFront = "", uploadedBack = "", uploadedSelfie = "";
-    window.openApplyModal = () => {
-      updateCalc();
-      document.getElementById("apply-form").classList.remove("hidden");
-      document.getElementById("apply-success").classList.add("hidden");
-      goApplyStep(1);
-      const m = document.getElementById("apply-modal");
-      m.classList.remove("hidden"); m.classList.add("flex");
-    };
-    window.closeApplyModal = () => {
-      const m = document.getElementById("apply-modal");
-      m.classList.add("hidden"); m.classList.remove("flex");
-    };
-    window.toggleBankFields = () => {
-      const isBank = document.getElementById("app-method").value === "Bank Transfer";
-      document.getElementById("bank-fields").classList.toggle("hidden", !isBank);
-      document.getElementById("payout-number-label").textContent = isBank ? "Bank Account Number *" : "Mobile Money Number *";
-    };
-    document.getElementById("app-nrc").addEventListener("input", (e) => {
-      let d = e.target.value.replace(/\D/g, "").slice(0, 9);
-      if (d.length > 8) d = d.slice(0,6) + "/" + d.slice(6,8) + "/" + d.slice(8);
-      else if (d.length > 6) d = d.slice(0,6) + "/" + d.slice(6);
-      e.target.value = d;
+    // ============== LOAN APPLICATION MODAL ==============
+    let appStep = 1;
+    let uploadedDocs = { nrcFront: '', nrcBack: '', selfie: '' };
+
+    function openApplyModal() {
+      appStep = 1;
+      document.getElementById('appSuccess').classList.add('hidden');
+      document.getElementById('appFooterBtns').classList.remove('hidden');
+      document.getElementById('appError').classList.add('hidden');
+      updateCalculator();
+      renderAppStep();
+      document.getElementById('applyModal').classList.remove('hidden');
+    }
+    function closeApplyModal() { document.getElementById('applyModal').classList.add('hidden'); }
+
+    function toggleBankFields() {
+      const isBank = document.getElementById('appPayoutType').value === 'Bank Transfer';
+      document.getElementById('bankFields').classList.toggle('hidden', !isBank);
+      document.getElementById('payoutNumberLabel').textContent = isBank ? 'Bank Account Number *' : 'Mobile Money Number *';
+    }
+
+    document.getElementById('appFullName').addEventListener('input', (e) => {
+      document.getElementById('cardHolderPreview').textContent = (e.target.value.trim() || 'YOUR FULL NAME').toUpperCase();
     });
-    async function bindPreview(inputId, imgId, setter) {
-      document.getElementById(inputId).addEventListener("change", async (e) => {
+
+    // Auto-format NRC XXXXXX/XX/1
+    document.getElementById('appNrcNumber').addEventListener('input', (e) => {
+      let digits = e.target.value.replace(/\D/g, '').slice(0, 9);
+      let out = digits;
+      if (digits.length > 6) out = digits.slice(0, 6) + '/' + digits.slice(6);
+      if (digits.length > 8) out = digits.slice(0, 6) + '/' + digits.slice(6, 8) + '/' + digits.slice(8);
+      e.target.value = out;
+    });
+
+    // File previews & compression
+    [['appNrcFront', 'prevNrcFront', 'nrcFront'], ['appNrcBack', 'prevNrcBack', 'nrcBack'], ['appSelfie', 'prevSelfie', 'selfie']].forEach(([inpId, imgId, key]) => {
+      document.getElementById(inpId).addEventListener('change', async (e) => {
         const f = e.target.files[0];
         if (!f) return;
-        const data = await compressImage(f, 700, 0.72);
-        setter(data);
-        const im = document.getElementById(imgId);
-        im.src = data; im.classList.remove("hidden");
+        const dataUrl = await compressImage(f, 700, 0.72);
+        uploadedDocs[key] = dataUrl;
+        const img = document.getElementById(imgId);
+        img.src = dataUrl;
+        img.classList.remove('hidden');
       });
+    });
+
+    function renderAppStep() {
+      [1, 2, 3].forEach(n => {
+        document.getElementById('appStep' + n).classList.toggle('hidden', n !== appStep);
+        const pill = document.getElementById('stepPill' + n);
+        pill.className = n === appStep ? 'font-bold text-emerald-brand' : 'text-slate-400';
+      });
+      document.getElementById('appPrevBtn').classList.toggle('hidden', appStep === 1);
+      document.getElementById('appNextBtn').classList.toggle('hidden', appStep === 3);
+      document.getElementById('appSubmitBtn').classList.toggle('hidden', appStep !== 3);
     }
-    bindPreview("app-nrc-front", "prev-front", (v) => uploadedFront = v);
-    bindPreview("app-nrc-back", "prev-back", (v) => uploadedBack = v);
-    bindPreview("app-selfie", "prev-selfie", (v) => uploadedSelfie = v);
 
-    window.goApplyStep = (step) => {
-      if (step === 2) {
-        if (!document.getElementById("app-name").value.trim() || !document.getElementById("app-phone").value.trim()) {
-          toast("Please enter your full name and phone number.", "err"); return;
+    function showAppErr(msg) {
+      const el = document.getElementById('appError');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function appNextStep() {
+      document.getElementById('appError').classList.add('hidden');
+      if (appStep === 1) {
+        if (!document.getElementById('appFullName').value.trim() || !document.getElementById('appPhone').value.trim() || !document.getElementById('appCity').value.trim() || !document.getElementById('appIncome').value.trim() || !document.getElementById('appKin').value.trim()) {
+          return showAppErr('Please fill in all required personal details.');
         }
       }
-      if (step === 3) {
-        if (!document.getElementById("app-nrc").value.trim() || !document.getElementById("app-payout-num").value.trim()) {
-          toast("Please enter your NRC number and payout number.", "err"); return;
+      if (appStep === 2) {
+        if (!document.getElementById('appPayoutNumber').value.trim()) return showAppErr('Please enter your mobile money or bank account number.');
+        if (document.getElementById('appPayoutType').value === 'Bank Transfer' && !document.getElementById('appBankName').value.trim()) {
+          return showAppErr('Please enter your Bank Name (e.g. Zanaco, Stanbic, FNB Zambia).');
         }
       }
-      [1,2,3].forEach(n => {
-        document.getElementById("apply-step-" + n).classList.toggle("hidden", n !== step);
-        const ind = document.getElementById("step-ind-" + n);
-        ind.className = n === step ? "rounded-xl bg-[#00C875] py-2 text-[#04140d]" : "rounded-xl bg-white/10 py-2 text-[#93A4B8]";
-      });
-    };
+      appStep++;
+      renderAppStep();
+    }
+    function appPrevStep() { appStep--; renderAppStep(); }
 
-    document.getElementById("apply-form").addEventListener("submit", (e) => {
+    document.getElementById('loanAppForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!document.getElementById("app-consent").checked) {
-        document.getElementById("app-error").textContent = "Please tick the confirmation box to submit.";
-        return;
-      }
-      const c = getCalcState();
-      const ref = "KC-" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('appError').classList.add('hidden');
+      const nrc = document.getElementById('appNrcNumber').value.trim();
+      if (!/^\d{6}\/\d{2}\/\d$/.test(nrc)) return showAppErr('Please enter a valid NRC number like 123456/10/1.');
+      if (!uploadedDocs.nrcFront || !uploadedDocs.nrcBack || !uploadedDocs.selfie) return showAppErr('Please upload NRC Front, NRC Back, and your Selfie photo.');
+      if (!document.getElementById('appConsent').checked) return showAppErr('Please tick the confirmation checkbox.');
+
+      const refId = 'KC-' + Math.floor(1000 + Math.random() * 9000);
       const record = {
-        id: ref,
-        date: new Date().toLocaleDateString(),
-        status: "Pending",
-        name: document.getElementById("app-name").value.trim(),
-        phone: document.getElementById("app-phone").value.trim(),
-        email: document.getElementById("app-email").value.trim(),
-        city: document.getElementById("app-city").value.trim(),
-        province: document.getElementById("app-province").value,
-        employment: document.getElementById("app-employment").value,
-        income: document.getElementById("app-income").value,
-        kin: document.getElementById("app-kin").value.trim(),
-        purpose: document.getElementById("app-purpose").value.trim(),
-        nrc: document.getElementById("app-nrc").value.trim(),
-        method: document.getElementById("app-method").value,
-        payoutNumber: document.getElementById("app-payout-num").value.trim(),
-        bankName: document.getElementById("app-bank-name").value.trim(),
-        bankAccName: document.getElementById("app-bank-accname").value.trim(),
-        bankBranch: document.getElementById("app-bank-branch").value.trim(),
-        amount: c.principal,
-        months: c.months,
-        installment: Math.round(c.installment),
-        nrcFront: uploadedFront,
-        nrcBack: uploadedBack,
-        selfie: uploadedSelfie
+        id: refId,
+        date: new Date().toISOString().slice(0, 10),
+        fullName: document.getElementById('appFullName').value.trim(),
+        phone: document.getElementById('appPhone').value.trim(),
+        email: document.getElementById('appEmail').value.trim(),
+        city: document.getElementById('appCity').value.trim(),
+        province: document.getElementById('appProvince').value,
+        employment: document.getElementById('appEmployment').value,
+        income: document.getElementById('appIncome').value,
+        kin: document.getElementById('appKin').value.trim(),
+        purpose: document.getElementById('appPurpose').value,
+        payoutType: document.getElementById('appPayoutType').value,
+        payoutNumber: document.getElementById('appPayoutNumber').value.trim(),
+        bankName: document.getElementById('appBankName').value.trim(),
+        bankHolder: document.getElementById('appBankHolder').value.trim(),
+        bankBranch: document.getElementById('appBankBranch').value.trim(),
+        nrcNumber: nrc,
+        amount: parseInt(amountSlider.value, 10),
+        months: parseInt(monthsSlider.value, 10),
+        status: 'Pending',
+        ...uploadedDocs
       };
-      const apps = getApps();
-      apps.unshift(record);
-      saveApps(apps);
-      document.getElementById("apply-form").classList.add("hidden");
-      document.getElementById("success-ref").textContent = ref;
-      document.getElementById("apply-success").classList.remove("hidden");
-      toast("Loan application submitted!");
+
+      const list = getApplicants();
+      list.unshift(record);
+      saveApplicants(list);
+
+      document.getElementById('appStep3').classList.add('hidden');
+      document.getElementById('appFooterBtns').classList.add('hidden');
+      document.getElementById('appRefId').textContent = refId;
+      document.getElementById('appSuccess').classList.remove('hidden');
+      e.target.reset();
+      uploadedDocs = { nrcFront: '', nrcBack: '', selfie: '' };
+      ['prevNrcFront', 'prevNrcBack', 'prevSelfie'].forEach(id => document.getElementById(id).classList.add('hidden'));
     });
 
-    // ADMIN PORTAL
-    window.openAdminLogin = () => {
-      document.getElementById("adm-login-err").textContent = "";
-      const m = document.getElementById("admin-login-modal");
-      m.classList.remove("hidden"); m.classList.add("flex");
-    };
-    window.closeAdminLogin = () => {
-      const m = document.getElementById("admin-login-modal");
-      m.classList.add("hidden"); m.classList.remove("flex");
-    };
-    document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+    // ============== ADMIN PORTAL ==============
+    let adminLoggedIn = false;
+
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+      document.getElementById('adminLoginView').classList.toggle('hidden', adminLoggedIn);
+      document.getElementById('adminDashView').classList.toggle('hidden', !adminLoggedIn);
+      document.getElementById('adminLogoutBtn').classList.toggle('hidden', !adminLoggedIn);
+      if (adminLoggedIn) { renderAdminApplicants(); renderAdminReviews(); }
+    }
+    function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
+    function adminLogout() { adminLoggedIn = false; openAdminModal(); }
+
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const em = document.getElementById("adm-email").value.trim();
-      const pw = document.getElementById("adm-pass").value;
-      if (em === ADMIN_EMAIL && pw === ADMIN_PASS) {
-        closeAdminLogin();
-        const p = document.getElementById("admin-modal");
-        p.classList.remove("hidden"); p.classList.add("flex");
-        renderAdminApplicants();
-        renderAdminReviews();
-        toast("Welcome to the Admin Portal");
+      const email = document.getElementById('adminEmailInput').value.trim();
+      const pass = document.getElementById('adminPassInput').value;
+      const err = document.getElementById('adminLoginErr');
+      if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+        adminLoggedIn = true;
+        err.classList.add('hidden');
+        openAdminModal();
       } else {
-        document.getElementById("adm-login-err").textContent = "Invalid email or password.";
+        err.textContent = 'Wrong email or password.';
+        err.classList.remove('hidden');
       }
     });
-    window.closeAdminPortal = () => {
-      const p = document.getElementById("admin-modal");
-      p.classList.add("hidden"); p.classList.remove("flex");
-    };
-    window.switchAdminTab = (tab) => {
-      const isApp = tab === "applicants";
-      document.getElementById("admin-applicants-view").classList.toggle("hidden", !isApp);
-      document.getElementById("admin-reviews-view").classList.toggle("hidden", isApp);
-      document.getElementById("tab-applicants").className = isApp ? "btn-emerald rounded-xl px-4 py-2 text-xs" : "rounded-xl bg-white/10 px-4 py-2 text-xs font-bold text-white";
-      document.getElementById("tab-reviews").className = !isApp ? "btn-emerald rounded-xl px-4 py-2 text-xs" : "rounded-xl bg-white/10 px-4 py-2 text-xs font-bold text-white";
-      if (!isApp) renderAdminReviews();
-    };
 
-    window.renderAdminApplicants = () => {
-      const all = getApps();
-      const q = (document.getElementById("adm-search").value || "").toLowerCase();
-      const f = document.getElementById("adm-filter").value;
+    function switchAdminTab(tab) {
+      const isApp = tab === 'applicants';
+      document.getElementById('adminApplicantsTab').classList.toggle('hidden', !isApp);
+      document.getElementById('adminReviewsTab').classList.toggle('hidden', isApp);
+      document.getElementById('tabApplicantsBtn').className = isApp ? 'px-4 py-2 rounded-xl bg-emerald-brand text-obsidian text-xs font-bold' : 'px-4 py-2 rounded-xl bg-white/10 text-white text-xs font-semibold';
+      document.getElementById('tabReviewsBtn').className = !isApp ? 'px-4 py-2 rounded-xl bg-emerald-brand text-obsidian text-xs font-bold' : 'px-4 py-2 rounded-xl bg-white/10 text-white text-xs font-semibold';
+      if (isApp) renderAdminApplicants(); else renderAdminReviews();
+    }
+
+    function renderAdminApplicants() {
+      const all = getApplicants();
+      const q = (document.getElementById('adminSearch').value || '').toLowerCase();
+      const sf = document.getElementById('adminStatusFilter').value;
+
+      document.getElementById('kpiTotal').textContent = all.length;
+      document.getElementById('kpiPending').textContent = all.filter(a => a.status === 'Pending').length;
+      document.getElementById('kpiApproved').textContent = all.filter(a => a.status === 'Approved').length;
+      document.getElementById('kpiVolume').textContent = 'K' + all.reduce((s, a) => s + (Number(a.amount) || 0), 0).toLocaleString();
+
       const filtered = all.filter(a => {
-        const matchF = f === "All" || a.status === f;
-        const matchQ = `${a.name} ${a.nrc} ${a.city} ${a.phone} ${a.id}`.toLowerCase().includes(q);
-        return matchF && matchQ;
+        const matchQ = (a.fullName + ' ' + a.nrcNumber + ' ' + a.phone + ' ' + a.city).toLowerCase().includes(q);
+        const matchS = sf === 'All' || a.status === sf;
+        return matchQ && matchS;
       });
-      document.getElementById("kpi-total").textContent = all.length;
-      document.getElementById("kpi-approved").textContent = all.filter(x => x.status === "Approved").length;
-      document.getElementById("kpi-pending").textContent = all.filter(x => x.status === "Pending").length;
-      document.getElementById("kpi-sum").textContent = fmtZMW(all.reduce((s, x) => s + Number(x.amount || 0), 0));
-      const wrap = document.getElementById("adm-applicants-list");
-      if (!filtered.length) {
-        wrap.innerHTML = `<div class="rounded-2xl border border-white/10 p-6 text-center text-sm text-[#93A4B8]">No applicants found yet.</div>`;
-        return;
-      }
-      wrap.innerHTML = filtered.map(a => `
-        <div class="rounded-2xl border border-white/10 bg-[#091119] p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="font-bold text-white">${a.name} <span class="text-xs font-normal text-[#93A4B8]">(${a.id})</span></div>
-              <div class="text-xs text-[#93A4B8]">${a.phone} • ${a.city}, ${a.province} • NRC: ${a.nrc}</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="rounded-full px-2.5 py-1 text-[11px] font-bold ${a.status==='Approved'?'bg-[#00C875]/20 text-[#00C875]':a.status==='Rejected'?'bg-red-500/20 text-red-300':'bg-[#E08A3C]/20 text-[#E08A3C]'}">${a.status}</span>
-              <span class="font-black text-[#00C875]">${fmtZMW(a.amount)}</span>
-            </div>
-          </div>
-          <div class="grid gap-2 text-xs text-[#B6C5D5] sm:grid-cols-3">
-            <div><strong>Payout:</strong> ${a.method} (${a.payoutNumber})</div>
-            <div><strong>Employment:</strong> ${a.employment} • K${a.income}/mo</div>
-            <div><strong>Next of Kin:</strong> ${a.kin}</div>
-            ${a.bankName ? `<div class="sm:col-span-3"><strong>Bank:</strong> ${a.bankName} • ${a.bankAccName} • ${a.bankBranch}</div>` : ""}
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            ${a.nrcFront ? `<img onclick="zoomImg('${a.nrcFront}')" src="${a.nrcFront}" class="h-12 w-20 cursor-pointer rounded-lg object-cover border border-white/15" title="NRC Front" />` : ""}
-            ${a.nrcBack ? `<img onclick="zoomImg('${a.nrcBack}')" src="${a.nrcBack}" class="h-12 w-20 cursor-pointer rounded-lg object-cover border border-white/15" title="NRC Back" />` : ""}
-            ${a.selfie ? `<img onclick="zoomImg('${a.selfie}')" src="${a.selfie}" class="h-12 w-12 cursor-pointer rounded-full object-cover border border-[#00C875]" title="Selfie" />` : ""}
-            <div class="ml-auto flex gap-2">
-              <button onclick="setAppStatus('${a.id}','Approved')" class="rounded-lg bg-[#00C875]/20 px-3 py-1.5 text-xs font-bold text-[#00C875]">Approve</button>
-              <button onclick="setAppStatus('${a.id}','Pending')" class="rounded-lg bg-[#E08A3C]/20 px-3 py-1.5 text-xs font-bold text-[#E08A3C]">Pending</button>
-              <button onclick="setAppStatus('${a.id}','Rejected')" class="rounded-lg bg-red-500/20 px-3 py-1.5 text-xs font-bold text-red-300">Reject</button>
-              <button onclick="deleteApp('${a.id}')" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white">Delete</button>
-            </div>
-          </div>
+
+      const body = document.getElementById('adminApplicantsBody');
+      body.innerHTML = filtered.map(a => `
+        <tr class="hover:bg-white/5">
+          <td class="p-3"><div class="font-bold text-white">${a.fullName}</div><div class="text-slate-400">${a.phone} • ${a.city}</div></td>
+          <td class="p-3 font-mono text-slate-300">${a.nrcNumber}</td>
+          <td class="p-3"><span class="text-emerald-brand font-bold">K${Number(a.amount).toLocaleString()}</span><div class="text-slate-400">${a.months === 1 ? '1 Mo (Weekly)' : a.months + ' Mo'}</div></td>
+          <td class="p-3 text-slate-300">${a.payoutType}${a.bankName ? ' (' + a.bankName + ')' : ''}</td>
+          <td class="p-3"><span class="px-2 py-1 rounded-full text-[10px] font-bold ${a.status === 'Approved' ? 'bg-emerald-brand/20 text-emerald-brand' : a.status === 'Rejected' ? 'bg-rose-500/20 text-rose-300' : 'bg-copper-brand/20 text-copper-light'}">${a.status}</span></td>
+          <td class="p-3 text-right space-x-1 whitespace-nowrap">
+            <button type="button" onclick="viewApplicant('${a.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 text-white hover:bg-white/20">View</button>
+            <button type="button" onclick="setAppStatus('${a.id}','Approved')" class="px-2.5 py-1 rounded-lg bg-emerald-brand/20 text-emerald-brand">Approve</button>
+            <button type="button" onclick="setAppStatus('${a.id}','Rejected')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300">Reject</button>
+            <button type="button" onclick="deleteApplicant('${a.id}')" class="px-2.5 py-1 rounded-lg bg-white/5 text-slate-400 hover:text-rose-400">Delete</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">No applicants found.</td></tr>';
+    }
+
+    function viewApplicant(id) {
+      const a = getApplicants().find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('detailName').textContent = `${a.fullName} (${a.id})`;
+      const imgCard = (label, src) => src
+        ? `<div><p class="text-xs text-slate-400 mb-1">${label}</p><img src="${src}" onclick="openLightbox('${src}')" class="w-full h-36 object-cover rounded-xl border border-white/15 cursor-zoom-in" /></div>`
+        : `<div class="p-4 rounded-xl bg-obsidian text-xs text-slate-500 text-center">${label}: Not uploaded</div>`;
+      document.getElementById('detailContent').innerHTML = `
+        <div class="grid sm:grid-cols-2 gap-3 bg-obsidian p-4 rounded-2xl text-xs">
+          <div><span class="text-slate-400">Phone:</span> <strong class="text-white">${a.phone}</strong></div>
+          <div><span class="text-slate-400">NRC:</span> <strong class="text-white font-mono">${a.nrcNumber}</strong></div>
+          <div><span class="text-slate-400">Location:</span> <strong class="text-white">${a.city}, ${a.province}</strong></div>
+          <div><span class="text-slate-400">Job / Income:</span> <strong class="text-white">${a.employment} (K${a.income})</strong></div>
+          <div><span class="text-slate-400">Next of Kin:</span> <strong class="text-white">${a.kin}</strong></div>
+          <div><span class="text-slate-400">Purpose:</span> <strong class="text-white">${a.purpose}</strong></div>
+          <div><span class="text-slate-400">Loan:</span> <strong class="text-emerald-brand">K${Number(a.amount).toLocaleString()} / ${a.months === 1 ? '1 Month (Weekly)' : a.months + ' Months'}</strong></div>
+          <div><span class="text-slate-400">Payout:</span> <strong class="text-copper-light">${a.payoutType} — ${a.payoutNumber}</strong></div>
+          ${a.bankName ? `<div class="sm:col-span-2"><span class="text-slate-400">Bank Details:</span> <strong class="text-white">${a.bankName} | ${a.bankHolder} | ${a.bankBranch || '-'}</strong></div>` : ''}
         </div>
-      `).join("");
-    };
-    window.setAppStatus = (id, status) => {
-      const list = getApps().map(a => a.id === id ? { ...a, status } : a);
-      saveApps(list); renderAdminApplicants(); toast(`Marked as ${status}`);
-    };
-    window.deleteApp = (id) => {
-      saveApps(getApps().filter(a => a.id !== id));
-      renderAdminApplicants(); toast("Applicant deleted");
-    };
-    window.zoomImg = (src) => {
-      document.getElementById("lightbox-img").src = src;
-      const lb = document.getElementById("lightbox");
-      lb.classList.remove("hidden"); lb.classList.add("flex");
-    };
-    window.exportCSV = () => {
-      const apps = getApps();
-      if (!apps.length) return toast("No applicants to export", "err");
-      const headers = ["RefID","Date","Status","Name","Phone","City","Province","NRC","Amount","Months","Method","PayoutNumber","BankName","BankAccName","BankBranch"];
-      const rows = apps.map(a => headers.map(h => `"${String(a[h.toLowerCase()] || a[h] || "").replace(/"/g,'""')}"`).join(","));
-      const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv" });
+        <div class="grid sm:grid-cols-3 gap-3">
+          ${imgCard('NRC Front', a.nrcFront)}
+          ${imgCard('NRC Back', a.nrcBack)}
+          ${imgCard('Selfie Photo', a.selfie)}
+        </div>
+      `;
+      document.getElementById('applicantDetailModal').classList.remove('hidden');
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function setAppStatus(id, status) {
+      const list = getApplicants().map(a => a.id === id ? { ...a, status } : a);
+      saveApplicants(list);
+      renderAdminApplicants();
+    }
+    function deleteApplicant(id) {
+      saveApplicants(getApplicants().filter(a => a.id !== id));
+      renderAdminApplicants();
+    }
+
+    function exportApplicantsCSV() {
+      const rows = getApplicants();
+      const headers = ['ID', 'Date', 'Full Name', 'Phone', 'NRC', 'City', 'Province', 'Amount', 'Months', 'Payout Type', 'Payout Number', 'Bank Name', 'Bank Holder', 'Bank Branch', 'Status'];
+      const csv = [headers.join(',')].concat(rows.map(r => [
+        r.id, r.date, r.fullName, r.phone, r.nrcNumber, r.city, r.province, r.amount, r.months, r.payoutType, r.payoutNumber, r.bankName || '', r.bankHolder || '', r.bankBranch || '', r.status
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement("a"); link.href = url; link.download = "kwacha-card-applicants.csv"; link.click();
-    };
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'kwacha-card-applicants.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
 
-    // ADMIN REVIEWS MANAGEMENT
-    window.renderAdminReviews = () => {
-      const revs = getRevs();
-      document.getElementById("adm-reviews-list").innerHTML = revs.map(r => `
-        <div class="rounded-2xl border border-white/10 bg-[#091119] p-4 flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between">
-              <div class="font-bold text-white">${r.name} <span class="text-xs font-normal text-[#93A4B8]">(${r.city})</span></div>
-              <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${r.status==='Approved'?'bg-[#00C875]/20 text-[#00C875]':'bg-[#E08A3C]/20 text-[#E08A3C]'}">${r.status}</span>
+    // ============== ADMIN REVIEWS MANAGEMENT ==============
+    function renderAdminReviews() {
+      const list = getReviews();
+      document.getElementById('adminRevCount').textContent = list.length;
+      document.getElementById('adminReviewsList').innerHTML = list.map(r => `
+        <div class="rounded-2xl bg-obsidian border border-white/10 p-4 space-y-2.5">
+          <div class="flex items-start justify-between">
+            <div>
+              <h5 class="font-bold text-white text-sm">${r.name} <span class="text-slate-400 font-normal">(${r.city})</span></h5>
+              <p class="text-xs text-copper-light">${'★'.repeat(Number(r.rating) || 5)}</p>
             </div>
-            <div class="mt-1 text-xs text-[#E08A3C]">${"★".repeat(r.rating)}</div>
-            <p class="mt-2 text-xs text-[#C8D5E3]">"${r.comment}"</p>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'Approved' ? 'bg-emerald-brand/20 text-emerald-brand' : 'bg-copper-brand/20 text-copper-light'}">${r.status}</span>
           </div>
-          <div class="flex gap-2">
-            <button onclick="approveReview('${r.id}')" class="rounded-lg bg-[#00C875]/20 px-3 py-1.5 text-xs font-bold text-[#00C875]">Approve</button>
-            <button onclick="openEditReview('${r.id}')" class="rounded-lg bg-[#E08A3C]/20 px-3 py-1.5 text-xs font-bold text-[#E08A3C]">Edit</button>
-            <button onclick="deleteReview('${r.id}')" class="rounded-lg bg-red-500/20 px-3 py-1.5 text-xs font-bold text-red-300">Delete</button>
+          <p class="text-xs text-slate-300">"${r.comment}"</p>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="approveReview('${r.id}')" class="px-3 py-1 rounded-lg bg-emerald-brand/20 text-emerald-brand text-xs font-semibold">Approve</button>
+            <button type="button" onclick="openEditReview('${r.id}')" class="px-3 py-1 rounded-lg bg-white/10 text-white text-xs font-semibold">Edit</button>
+            <button type="button" onclick="deleteReview('${r.id}')" class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-semibold">Delete</button>
           </div>
         </div>
-      `).join("");
-    };
-    window.approveReview = (id) => {
-      saveRevs(getRevs().map(r => r.id === id ? { ...r, status: "Approved" } : r));
-      renderAdminReviews(); renderReviews(); toast("Review approved!");
-    };
-    window.deleteReview = (id) => {
-      saveRevs(getRevs().filter(r => r.id !== id));
-      renderAdminReviews(); renderReviews(); toast("Review deleted");
-    };
-    window.openEditReview = (id) => {
-      const r = getRevs().find(x => x.id === id);
+      `).join('');
+    }
+    function approveReview(id) {
+      saveReviews(getReviews().map(r => r.id === id ? { ...r, status: 'Approved' } : r));
+      renderAdminReviews(); renderReviews();
+    }
+    function deleteReview(id) {
+      saveReviews(getReviews().filter(r => r.id !== id));
+      renderAdminReviews(); renderReviews();
+    }
+    function openEditReview(id) {
+      const r = getReviews().find(x => x.id === id);
       if (!r) return;
-      document.getElementById("edit-rev-id").value = r.id;
-      document.getElementById("edit-rev-name").value = r.name;
-      document.getElementById("edit-rev-city").value = r.city;
-      document.getElementById("edit-rev-rating").value = r.rating;
-      document.getElementById("edit-rev-comment").value = r.comment;
-      const m = document.getElementById("edit-review-modal");
-      m.classList.remove("hidden"); m.classList.add("flex");
-    };
-    window.saveEditedReview = () => {
-      const id = document.getElementById("edit-rev-id").value;
-      saveRevs(getRevs().map(r => r.id === id ? {
+      document.getElementById('editRevId').value = r.id;
+      document.getElementById('editRevName').value = r.name;
+      document.getElementById('editRevCity').value = r.city;
+      document.getElementById('editRevRating').value = r.rating;
+      document.getElementById('editRevComment').value = r.comment;
+      document.getElementById('editReviewModal').classList.remove('hidden');
+    }
+    function saveEditedReview() {
+      const id = document.getElementById('editRevId').value;
+      saveReviews(getReviews().map(r => r.id === id ? {
         ...r,
-        name: document.getElementById("edit-rev-name").value.trim(),
-        city: document.getElementById("edit-rev-city").value.trim(),
-        rating: Number(document.getElementById("edit-rev-rating").value),
-        comment: document.getElementById("edit-rev-comment").value.trim()
+        name: document.getElementById('editRevName').value.trim(),
+        city: document.getElementById('editRevCity').value.trim(),
+        rating: Number(document.getElementById('editRevRating').value),
+        comment: document.getElementById('editRevComment').value.trim()
       } : r));
-      document.getElementById("edit-review-modal").classList.add("hidden");
-      renderAdminReviews(); renderReviews(); toast("Review updated!");
-    };
+      document.getElementById('editReviewModal').classList.add('hidden');
+      renderAdminReviews(); renderReviews();
+    }
 
-    // ESCAPE KEY DISMISS
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeApplyModal();
-        closeAdminLogin();
-        closeAdminPortal();
-        document.getElementById("lightbox").classList.add("hidden");
-        document.getElementById("edit-review-modal").classList.add("hidden");
+    // Keyboard Escape close
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['applyModal', 'adminModal', 'applicantDetailModal', 'editReviewModal', 'lightbox'].forEach(id => {
+          document.getElementById(id).classList.add('hidden');
+        });
       }
     });
+
+    renderReviews();
   </script>
 </body>
 </html>
