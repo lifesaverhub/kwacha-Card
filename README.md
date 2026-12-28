@@ -1,12 +1,20 @@
-# KWACHA CARD
+# KWACHA CARD — Zambia Simple Loan Website
 
-Simple Zambian loans website (K1,000–K100,000, 1–24 months, 1-month weekly repayment, No Collateral Needed).
+A complete, responsive, single-page loan website ready for **GitHub Pages** hosting.
 
-## Deploy on GitHub Pages
-1. Create a new repository on GitHub (or use an existing one).
-2. Upload **`index.html`** and **`.nojekyll`** to the **root** of the repository (do NOT nest them inside a subfolder).
+## Features Included
+- **5-Second Splash Loader** with custom SVG shield/card emblem
+- **Pausable 5-Step Website Orientation** (with single Orientation link)
+- **3D Link Animations** & directional section arrows
+- **Dot-Marked Loan Calculator** (`K1,000`–`K100,000` & `1`–`24` months, with 1-month weekly repayment)
+- **No Collateral Needed** messaging throughout
+- **Full 3-Step Loan Application** with NRC Front/Back/Selfie uploads (image-compressed for `localStorage`) and **Bank Transfer** (Zanaco, Stanbic, FNB Zambia) alongside MTN MoMo, Airtel Money, and Zamtel Kwacha
+- **4 Zambian Borrower Reviews** + Write a Review form with selfie upload
+- **Protected Admin Portal** with Applicants management (KPIs, search, status filter, zoomable NRC lightbox, CSV export) and Reviews Management (**Approve / Edit / Delete**)
+
+## How to Host on GitHub Pages
+1. Create a new repository on GitHub (e.g. `kwacha-card`).
+2. Extract this zip and upload `index.html`, `README.md`, and `.nojekyll` to the root of your repository.
 3. Go to **Settings → Pages**.
-4. Under **Source**, choose **Deploy from a branch**, select **`main`** and **`/ (root)`**, then click **Save**.
-5. Wait ~1 minute and open your GitHub Pages URL.
-
-All CSS and JavaScript are embedded directly inside `index.html`, so there are no broken `./assets/...` paths on GitHub Pages or mobile browsers.
+4. Under **Source**, choose **Deploy from a branch**, select `main` and `/ (root)`, and click **Save**.
+5. Your site will be live at `https://<your-username>.github.io/kwacha-card/`.
