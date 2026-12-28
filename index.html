@@ -3,89 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KWACHA CARD — Simple Loans for Zambia (K1,000 to K100,000)</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>KWACHA CARD — Simple Zambian Loans (No Collateral Needed)</title>
+  <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
-  <!-- Splash Loader -->
-  <div id="splashLoader" class="splash-loader">
-    <div class="splash-inner">
-      <div class="logo-emblem splash-logo">
-        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
-          <defs>
-            <linearGradient id="kcGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#10b981" />
-              <stop offset="100%" stop-color="#c87d4b" />
-            </linearGradient>
-          </defs>
-          <path d="M32 4 L54 12 V30 C54 45 44 55 32 60 C20 55 10 45 10 30 V12 Z" fill="url(#kcGrad)" opacity="0.2" stroke="url(#kcGrad)" stroke-width="2.5"/>
-          <rect x="19" y="24" width="26" height="17" rx="3" fill="none" stroke="#10b981" stroke-width="2.5"/>
-          <line x1="19" y1="30" x2="45" y2="30" stroke="#c87d4b" stroke-width="2.5"/>
-          <circle cx="25" cy="36" r="2" fill="#f5f5f4"/>
+  <!-- 5-Second Splash Loader -->
+  <div id="splash" class="splash" aria-label="Loading Kwacha Card">
+    <div class="splash-card">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+          <path d="M32 4L54 13V30C54 44.8 44.6 56.2 32 60C19.4 56.2 10 44.8 10 30V13L32 4Z" stroke="#00C875" stroke-width="2.5" fill="rgba(0,200,117,0.12)"/>
+          <rect x="17" y="22" width="30" height="20" rx="4" stroke="#E08A3C" stroke-width="2.2" fill="#0B121A"/>
+          <circle cx="25" cy="32" r="3" fill="#00C875"/>
+          <line x1="32" y1="36" x2="42" y2="36" stroke="#E08A3C" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       </div>
-      <h2>KWACHA <span>CARD</span></h2>
-      <p>Getting your simple loan portal ready...</p>
-      <div class="splash-bar"><div class="splash-progress"></div></div>
+      <div class="brand-title">KWACHA <span>CARD</span></div>
+      <p class="splash-sub">No Collateral Needed · Simple Zambian Loans</p>
+      <div class="progress-track"><div id="splashBar" class="progress-fill"></div></div>
+      <div class="splash-meta"><span id="splashStep">Starting secure session...</span><span id="splashPct">0%</span></div>
     </div>
   </div>
 
-  <!-- Navbar -->
+  <!-- Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
-          <path d="M20 3 L34 8 V19 C34 28 28 34 20 37 C12 34 6 28 6 19 V8 Z" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2"/>
-          <rect x="12" y="15" width="16" height="11" rx="2" fill="none" stroke="#c87d4b" stroke-width="2"/>
-        </svg>
+      <a href="#top" class="nav-brand">
+        <span class="dot-badge"></span>
         <span>KWACHA <strong>CARD</strong></span>
       </a>
-      <nav class="nav-links">
-        <a href="#calculator">Loan Calculator</a>
-        <a href="#apply">Apply Now</a>
-        <a href="#how">How It Works</a>
-        <a href="#faq">Questions</a>
-        <button type="button" id="openAdminBtn" class="btn btn-outline btn-sm">Admin Portal</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#calculator">Calculator</a>
+        <a href="#how-it-works">Application Procedure</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#orientation" id="orientationLink">Orientation</a>
       </nav>
+      <div class="nav-actions">
+        <button id="openApplyBtn" class="btn btn-primary" type="button">Apply Now</button>
+        <button id="openAdminBtn" class="btn btn-ghost" type="button">Admin Portal</button>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero section" data-tour="hero">
       <div class="container hero-grid">
         <div>
-          <span class="badge">Simple Loans Across Zambia</span>
-          <h1>Borrow from <span>K1,000</span> to <span>K100,000</span> with no stress.</h1>
+          <div class="pill">No Collateral Needed · K1,000 to K100,000</div>
+          <h1>Simple Loans for Zambia. <span class="accent">No Collateral Needed.</span></h1>
           <p class="lead">
-            Pick how much money you need and how long you want to pay back.
-            If you choose <strong>1 month</strong>, you pay in <strong>4 easy weekly payments</strong>.
+            Borrow from <strong>K1,000</strong> up to <strong>K100,000</strong> with repayment from <strong>1 to 24 months</strong>.
+            1-month loans are paid <strong>weekly</strong>. Receive funds via <strong>Bank Transfer</strong> (e.g., Zanaco, Stanbic, FNB Zambia),
+            MTN MoMo, Airtel Money, or Zamtel Kwacha.
           </p>
-          <div class="hero-actions">
-            <a href="#apply" class="btn btn-primary">Apply for a Loan</a>
-            <a href="#calculator" class="btn btn-ghost">Check Repayment</a>
+          <div class="hero-cta">
+            <button id="heroApplyBtn" class="btn btn-primary btn-lg" type="button">Start Full Application</button>
+            <a href="#calculator" class="btn btn-secondary btn-lg">Check Repayment →</a>
           </div>
           <div class="trust-row">
-            <div><strong>Fast Review</strong><span>Same-day check</span></div>
-            <div><strong>Clear Terms</strong><span>No hidden fees</span></div>
-            <div><strong>Mobile Money</strong><span>Airtel, MTN & Zamtel</span></div>
+            <span>✓ No Collateral Needed</span>
+            <span>✓ Bank Transfer Ready</span>
+            <span>✓ NRC Verification</span>
           </div>
         </div>
-        <div class="card-stage">
-          <div id="tiltCard" class="kwacha-card">
-            <div class="card-top">
-              <span class="card-chip"></span>
-              <span class="card-brand">KWACHA CARD</span>
+
+        <div class="card-3d-wrap">
+          <div id="virtualCard" class="virtual-card">
+            <div class="vc-top">
+              <span class="vc-chip"></span>
+              <span class="vc-label">KWACHA CARD · ZMW</span>
             </div>
-            <div class="card-number">4532 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 2026</div>
-            <div class="card-bottom">
+            <div class="vc-number">•••• •••• •••• 2026</div>
+            <div class="vc-bottom">
               <div>
-                <small>CARD HOLDER</small>
-                <div id="cardHolderPreview">YOUR NAME HERE</div>
+                <small>APPLICANT NAME</small>
+                <div id="cardHolderPreview">YOUR FULL NAME</div>
               </div>
               <div>
-                <small>LIMIT</small>
-                <div>UP TO K100,000</div>
+                <small>PAYOUT</small>
+                <div id="cardPayoutPreview">BANK TRANSFER</div>
               </div>
             </div>
           </div>
@@ -93,244 +91,412 @@
       </div>
     </section>
 
-    <!-- Loan Calculator -->
-    <section id="calculator" class="section">
+    <!-- Calculator -->
+    <section id="calculator" class="section" data-tour="calculator">
       <div class="container">
         <div class="section-head">
-          <h2>Simple Loan Calculator</h2>
-          <p>Tap any dot or slide to choose your amount and repayment time.</p>
+          <span class="section-arrow">→</span>
+          <div>
+            <h2>Loan &amp; Repayment Calculator</h2>
+            <p>Tap any dot from <strong>K1,000</strong> to <strong>K100,000</strong> and <strong>1 to 24 months</strong>. No collateral needed.</p>
+          </div>
         </div>
-        <div class="calc-card">
+
+        <div class="calc-panel">
           <div class="calc-controls">
-            <div class="control-group">
-              <div class="control-label">
-                <span>How much do you want to borrow?</span>
-                <strong id="displayAmount">K5,000</strong>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="amountRange">Loan Amount (ZMW)</label>
+                <strong id="amountDisplay" class="accent">K15,000</strong>
               </div>
-              <input type="range" id="loanAmountSlider" min="0" max="16" value="3" />
-              <div id="amountDots" class="dots-row"></div>
-              <div class="range-ends"><span>K1,000</span><span>K100,000</span></div>
+              <input id="amountRange" type="range" min="1000" max="100000" step="1000" value="15000" />
+              <div id="amountDots" class="dots-bar" aria-label="Amount quick dots"></div>
             </div>
 
-            <div class="control-group">
-              <div class="control-label">
-                <span>How long do you need to pay back?</span>
-                <strong id="displayMonths">3 Months</strong>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="monthsRange">Repayment Period</label>
+                <strong id="monthsDisplay" class="copper">6 Months</strong>
               </div>
-              <input type="range" id="loanMonthsSlider" min="1" max="24" value="3" />
-              <div id="monthDots" class="dots-row"></div>
-              <div class="range-ends"><span>1 Month (Weekly)</span><span>24 Months</span></div>
+              <input id="monthsRange" type="range" min="1" max="24" step="1" value="6" />
+              <div id="monthsDots" class="dots-bar" aria-label="Months quick dots"></div>
             </div>
-          </div>
 
-          <div class="calc-summary">
-            <div class="summary-box highlight">
-              <small id="paymentLabel">You Pay Every Month</small>
-              <div id="displayPayment" class="big-val">K1,917 / month</div>
-              <div id="weeklyNote" class="weekly-note" style="display:none;">
-                1-month loans are paid <strong>every week</strong> (4 payments total).
-              </div>
-            </div>
-            <div class="summary-row">
-              <span>Total to pay back</span>
-              <strong id="displayTotal">K5,750</strong>
-            </div>
-            <a href="#apply" class="btn btn-primary btn-block">Use This Loan &amp; Apply</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section id="how" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>How It Works in 3 Easy Steps</h2>
-        </div>
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">1</div>
-            <h3>Pick Your Amount</h3>
-            <p>Choose between K1,000 and K100,000 using the dots above.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">2</div>
-            <h3>Send Your Details &amp; NRC</h3>
-            <p>Fill in your name, phone number, NRC front, NRC back, and a clear selfie.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">3</div>
-            <h3>Get Your Answer</h3>
-            <p>Our team checks your application and contacts you quickly.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Application Form -->
-    <section id="apply" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Apply for Your Loan</h2>
-          <p>Fill in this simple form. Your NRC photos are only seen by our Admin team.</p>
-        </div>
-        <form id="loanApplicationForm" class="apply-form">
-          <div class="form-grid">
-            <label>
-              Full Name (as on NRC)
-              <input type="text" id="fullName" placeholder="e.g. Chanda Mwale" required />
-            </label>
-            <label>
-              Phone Number
-              <input type="tel" id="phone" placeholder="e.g. 0977123456" required />
-            </label>
-            <label>
-              NRC Number
-              <input type="text" id="nrc" placeholder="e.g. 123456/10/1" required />
-            </label>
-            <label>
-              Mobile Money Network
-              <select id="network">
+            <div class="field-group">
+              <label for="payoutExample">Example Receiving Method</label>
+              <select id="payoutExample">
+                <option value="Bank Transfer (Zanaco / Stanbic / FNB Zambia)">Bank Transfer (Zanaco / Stanbic / FNB Zambia)</option>
                 <option value="MTN MoMo">MTN MoMo</option>
                 <option value="Airtel Money">Airtel Money</option>
                 <option value="Zamtel Kwacha">Zamtel Kwacha</option>
               </select>
-            </label>
+            </div>
           </div>
 
-          <div class="upload-grid">
-            <label class="upload-box">
-              <span>NRC Front Photo</span>
-              <input type="file" id="nrcFrontInput" accept="image/*" />
-              <img id="nrcFrontPreview" alt="NRC Front Preview" />
-            </label>
-            <label class="upload-box">
-              <span>NRC Back Photo</span>
-              <input type="file" id="nrcBackInput" accept="image/*" />
-              <img id="nrcBackPreview" alt="NRC Back Preview" />
-            </label>
-            <label class="upload-box">
-              <span>Your Selfie Photo</span>
-              <input type="file" id="selfieInput" accept="image/*" />
-              <img id="selfiePreview" alt="Selfie Preview" />
-            </label>
+          <div class="calc-summary">
+            <div class="metric">
+              <small id="installmentLabel">Monthly Payment</small>
+              <strong id="installmentDisplay">K2,875</strong>
+            </div>
+            <div class="metric">
+              <small>Estimated Interest (15%)</small>
+              <strong id="interestDisplay">K2,250</strong>
+            </div>
+            <div class="metric">
+              <small>Total to Repay</small>
+              <strong id="totalDisplay" class="accent">K17,250</strong>
+            </div>
+            <p id="repaymentNote" class="note">
+              No collateral needed. Funds can be sent via Bank Transfer (e.g., Zanaco, Stanbic, FNB Zambia).
+            </p>
+            <button id="calcApplyBtn" class="btn btn-primary full-width" type="button">Apply With This Plan</button>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <button type="submit" class="btn btn-primary btn-block">Submit Loan Application</button>
-        </form>
+    <!-- Full Application Procedure -->
+    <section id="how-it-works" class="section" data-tour="procedure">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-arrow">→</span>
+          <div>
+            <h2>Full Application Procedure</h2>
+            <p>Easy to follow on any phone, tablet, or computer. <strong>No collateral is needed.</strong></p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">Step 1</span>
+            <h3>Applicant Full Name &amp; Contact</h3>
+            <p>Start with your full name as on your NRC, phone number, email, city, province, monthly income, and next of kin.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">Step 2</span>
+            <h3>NRC &amp; Selfie Upload</h3>
+            <p>Enter your NRC number (<code>XXXXXX/XX/1</code>) and upload clear photos of NRC Front, NRC Back, and your Selfie.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">Step 3</span>
+            <h3>Bank Transfer or Mobile Money</h3>
+            <p>Choose <strong>Bank Transfer</strong> (e.g., Zanaco, Stanbic, FNB Zambia with account &amp; branch details) or MoMo to receive your loan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section" data-tour="reviews">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-arrow">→</span>
+          <div>
+            <h2>Encouraging Reviews from Zambian Borrowers</h2>
+            <p>Real stories from across Zambia. No collateral needed, fast Bank Transfer &amp; mobile payouts.</p>
+          </div>
+        </div>
+
+        <div id="reviewsGrid" class="reviews-grid"></div>
+
+        <div class="review-form-card">
+          <h3>Write a Review &amp; Upload Your Selfie</h3>
+          <p class="muted">Share your experience with Kwacha Card.</p>
+          <form id="reviewForm" class="form-grid">
+            <div class="field">
+              <label for="revName">Your Full Name</label>
+              <input id="revName" type="text" required placeholder="e.g. Chanda Mulenga" />
+            </div>
+            <div class="field">
+              <label for="revCity">City / Town</label>
+              <input id="revCity" type="text" required placeholder="e.g. Lusaka" />
+            </div>
+            <div class="field">
+              <label for="revRating">Rating</label>
+              <select id="revRating">
+                <option value="5">5 Stars — Excellent</option>
+                <option value="4">4 Stars — Very Good</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="revSelfie">Upload Selfie Photo</label>
+              <input id="revSelfie" type="file" accept="image/*" required />
+            </div>
+            <div class="field full-span">
+              <label for="revComment">Your Review</label>
+              <textarea id="revComment" rows="3" required placeholder="Tell others how Kwacha Card helped you..."></textarea>
+            </div>
+            <div class="full-span">
+              <button type="submit" class="btn btn-primary">Submit Review</button>
+              <span id="reviewMsg" class="status-msg" role="status"></span>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="section section-alt">
-      <div class="container faq-list">
+    <section id="faq" class="section" data-tour="faq">
+      <div class="container">
         <div class="section-head">
-          <h2>Common Questions</h2>
+          <span class="section-arrow">→</span>
+          <div>
+            <h2>Frequently Asked Questions</h2>
+            <p>Plain answers in simple English.</p>
+          </div>
         </div>
-        <details open>
-          <summary>How much can I borrow?</summary>
-          <p>You can borrow any amount from K1,000 up to K100,000.</p>
-        </details>
-        <details>
-          <summary>How does the 1-month loan work?</summary>
-          <p>If you choose 1 month, you pay back every week for 4 weeks.</p>
-        </details>
-        <details>
-          <summary>What do I need to apply?</summary>
-          <p>Just your phone number, NRC number, photos of your NRC (front and back), and a selfie.</p>
-        </details>
+        <div id="faqList" class="faq-list"></div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 KWACHA CARD. Simple loans across Zambia.</p>
+      <div>
+        <strong>KWACHA CARD</strong> · No Collateral Needed · Payout via Bank Transfer (Zanaco, Stanbic, FNB Zambia) &amp; Mobile Money.
+      </div>
+      <div class="footer-links">
+        <a href="#orientation" id="footerOrientationLink">Orientation</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#reviews">Reviews</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Admin Portal Modal -->
-  <div id="adminModal" class="modal" style="display:none;">
-    <div class="modal-backdrop" id="closeAdminBackdrop"></div>
-    <div class="modal-content">
-      <button type="button" id="closeAdminBtn" class="modal-close">&times;</button>
+  <!-- Orientation Overlay -->
+  <div id="orientationModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Website Orientation">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Website Orientation (<span id="tourCounter">1 / 5</span>)</h3>
+        <button id="tourCloseBtn" class="icon-btn" type="button" aria-label="Close Orientation">✕</button>
+      </div>
+      <h4 id="tourTitle" class="accent"></h4>
+      <p id="tourBody"></p>
+      <div class="modal-actions">
+        <button id="tourPrevBtn" class="btn btn-ghost" type="button">Previous</button>
+        <button id="tourPauseBtn" class="btn btn-secondary" type="button">Pause</button>
+        <button id="tourNextBtn" class="btn btn-primary" type="button">Next</button>
+      </div>
+    </div>
+  </div>
 
-      <!-- Login Section -->
-      <div id="adminLoginSection">
-        <h2>Admin Portal Login</h2>
-        <p class="muted">Authorized staff only.</p>
-        <form id="adminLoginForm" class="admin-login-form">
-          <label>
-            Email
-            <input type="email" id="adminEmail" placeholder="Enter admin email" required />
+  <!-- Application Modal -->
+  <div id="applyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Loan Application">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h3>KWACHA CARD Loan Application (No Collateral)</h3>
+        <button id="applyCloseBtn" class="icon-btn" type="button" aria-label="Close Application">✕</button>
+      </div>
+
+      <div class="stepper">
+        <span class="step-pill active" data-step="1">1. Applicant Details</span>
+        <span class="step-pill" data-step="2">2. NRC &amp; Selfie</span>
+        <span class="step-pill" data-step="3">3. Bank / MoMo Payout</span>
+      </div>
+
+      <form id="applyForm">
+        <!-- Step 1 -->
+        <div class="form-step" data-step="1">
+          <div class="form-grid">
+            <div class="field">
+              <label for="appName">Applicant Full Name *</label>
+              <input id="appName" type="text" required placeholder="e.g. Banda Mwamba" />
+            </div>
+            <div class="field">
+              <label for="appPhone">Phone Number *</label>
+              <input id="appPhone" type="tel" required placeholder="+260 97X XXX XXX" />
+            </div>
+            <div class="field">
+              <label for="appEmail">Email Address *</label>
+              <input id="appEmail" type="email" required placeholder="name@example.com" />
+            </div>
+            <div class="field">
+              <label for="appCity">City / Town *</label>
+              <input id="appCity" type="text" required placeholder="e.g. Lusaka" />
+            </div>
+            <div class="field">
+              <label for="appProvince">Province *</label>
+              <select id="appProvince">
+                <option>Lusaka</option><option>Copperbelt</option><option>Southern</option>
+                <option>Central</option><option>Eastern</option><option>Western</option>
+                <option>Northern</option><option>Luapula</option><option>North-Western</option><option>Muchinga</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="appIncome">Monthly Income (ZMW) *</label>
+              <input id="appIncome" type="number" min="1000" required placeholder="e.g. 8500" />
+            </div>
+            <div class="field">
+              <label for="appKin">Next of Kin &amp; Phone *</label>
+              <input id="appKin" type="text" required placeholder="e.g. Mary Banda - 096..." />
+            </div>
+            <div class="field">
+              <label for="appPurpose">Loan Purpose *</label>
+              <input id="appPurpose" type="text" required placeholder="e.g. Shop stock, school fees" />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="toStep2Btn" class="btn btn-primary">Continue to NRC Upload</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="form-step hidden" data-step="2">
+          <div class="form-grid">
+            <div class="field full-span">
+              <label for="appNrc">NRC Number (XXXXXX/XX/1) *</label>
+              <input id="appNrc" type="text" required placeholder="123456/10/1" />
+            </div>
+            <div class="field">
+              <label for="nrcFront">NRC Front Photo *</label>
+              <input id="nrcFront" type="file" accept="image/*" required />
+            </div>
+            <div class="field">
+              <label for="nrcBack">NRC Back Photo *</label>
+              <input id="nrcBack" type="file" accept="image/*" required />
+            </div>
+            <div class="field full-span">
+              <label for="appSelfie">Applicant Selfie Photo *</label>
+              <input id="appSelfie" type="file" accept="image/*" required />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="backToStep1Btn" class="btn btn-ghost">Back</button>
+            <button type="button" id="toStep3Btn" class="btn btn-primary">Continue to Payout</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="form-step hidden" data-step="3">
+          <div class="form-grid">
+            <div class="field">
+              <label for="payoutMethod">How Should We Send Your Money? *</label>
+              <select id="payoutMethod">
+                <option value="Bank Transfer">Bank Transfer (e.g., Zanaco, Stanbic, FNB Zambia)</option>
+                <option value="MTN MoMo">MTN MoMo</option>
+                <option value="Airtel Money">Airtel Money</option>
+                <option value="Zamtel Kwacha">Zamtel Kwacha</option>
+              </select>
+            </div>
+            <div class="field" id="bankNameWrap">
+              <label for="bankName">Bank Name *</label>
+              <input id="bankName" type="text" placeholder="e.g. Zanaco / Stanbic / FNB Zambia" />
+            </div>
+            <div class="field" id="bankAccountWrap">
+              <label for="bankAccount">Bank Account Number &amp; Branch *</label>
+              <input id="bankAccount" type="text" placeholder="e.g. 5401234567890 - Cairo Rd Branch" />
+            </div>
+            <div class="field">
+              <label for="payoutNumber">Mobile Money / Contact Number *</label>
+              <input id="payoutNumber" type="text" required placeholder="e.g. 0977000000" />
+            </div>
+          </div>
+          <div id="appSummaryBox" class="summary-box"></div>
+          <label class="checkbox-row">
+            <input id="appConsent" type="checkbox" required />
+            <span>I confirm my details are true and understand no collateral is needed.</span>
           </label>
-          <label>
-            Password
-            <input type="password" id="adminPassword" placeholder="Enter password" required />
-          </label>
-          <div id="adminLoginError" class="error-text"></div>
-          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          <div class="modal-actions">
+            <button type="button" id="backToStep2Btn" class="btn btn-ghost">Back</button>
+            <button type="submit" class="btn btn-primary">Submit Application</button>
+          </div>
+        </div>
+      </form>
+      <div id="applySuccess" class="success-box hidden"></div>
+    </div>
+  </div>
+
+  <!-- Admin Portal Modal -->
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Admin Portal">
+    <div class="modal-card modal-xl">
+      <div class="modal-head">
+        <h3>KWACHA CARD Admin Portal</h3>
+        <button id="adminCloseBtn" class="icon-btn" type="button" aria-label="Close Admin Portal">✕</button>
+      </div>
+
+      <div id="adminLoginView">
+        <p class="muted">Restricted access for authorized administrator only.</p>
+        <form id="adminLoginForm" class="form-grid">
+          <div class="field">
+            <label for="adminEmail">Email</label>
+            <input id="adminEmail" type="email" required placeholder="Enter admin email" />
+          </div>
+          <div class="field">
+            <label for="adminPass">Password</label>
+            <input id="adminPass" type="password" required placeholder="Enter admin password" />
+          </div>
+          <div class="full-span">
+            <button type="submit" class="btn btn-primary">Sign In</button>
+            <span id="adminLoginError" class="error-msg"></span>
+          </div>
         </form>
       </div>
 
-      <!-- Dashboard Section -->
-      <div id="adminDashboardSection" style="display:none;">
-        <div class="admin-header">
-          <div>
-            <h2>Admin Portal</h2>
-            <p class="muted">View all applicants, NRC photos, and manage loan status.</p>
+      <div id="adminDashboardView" class="hidden">
+        <div class="admin-tabs">
+          <button type="button" class="tab-btn active" data-tab="applicants">Applicants (<span id="appCount">0</span>)</button>
+          <button type="button" class="tab-btn" data-tab="reviews">Reviews Management (<span id="revCount">0</span>)</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-ghost">Export CSV</button>
+          <button type="button" id="adminLogoutBtn" class="btn btn-secondary">Logout</button>
+        </div>
+
+        <div id="adminApplicantsTab">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ref</th><th>Applicant</th><th>NRC</th><th>Amount</th><th>Term</th><th>Payout</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="applicantsTbody"></tbody>
+            </table>
           </div>
-          <div class="admin-actions">
-            <button type="button" class="btn btn-outline btn-sm" onclick="exportCSV()">Export CSV</button>
-            <button type="button" id="adminLogoutBtn" class="btn btn-ghost btn-sm">Log Out</button>
-          </div>
+          <div id="applicantDetailBox" class="detail-box hidden"></div>
         </div>
 
-        <div class="kpi-row">
-          <div class="kpi-card"><small>Total Applicants</small><strong id="kpiTotal">0</strong></div>
-          <div class="kpi-card"><small>Pending</small><strong id="kpiPending">0</strong></div>
-          <div class="kpi-card"><small>Approved</small><strong id="kpiApproved">0</strong></div>
-          <div class="kpi-card"><small>Total Requested</small><strong id="kpiVolume">K0</strong></div>
-        </div>
-
-        <div class="filter-row">
-          <input type="text" id="adminSearch" placeholder="Search by name, phone, or NRC..." />
-          <select id="adminStatusFilter">
-            <option value="All">All Status</option>
-            <option value="Pending">Pending</option>
-            <option value="Approved">Approved</option>
-            <option value="Rejected">Rejected</option>
-          </select>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Phone</th>
-                <th>NRC</th>
-                <th>Amount</th>
-                <th>Plan</th>
-                <th>Network</th>
-                <th>Docs</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="adminTableBody"></tbody>
-          </table>
+        <div id="adminReviewsTab" class="hidden">
+          <div id="adminReviewsList" class="admin-reviews-list"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Image Lightbox -->
-  <div id="lightboxModal" class="lightbox" style="display:none;" onclick="this.style.display='none'">
-    <img id="lightboxImg" alt="Document preview" />
+  <!-- Edit Review Modal -->
+  <div id="editReviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Edit Review">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Edit Review</h3>
+        <button id="editRevCloseBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <form id="editReviewForm" class="form-grid">
+        <input type="hidden" id="editRevId" />
+        <div class="field">
+          <label for="editRevName">Name</label>
+          <input id="editRevName" type="text" required />
+        </div>
+        <div class="field">
+          <label for="editRevCity">City</label>
+          <input id="editRevCity" type="text" required />
+        </div>
+        <div class="field full-span">
+          <label for="editRevRating">Rating</label>
+          <select id="editRevRating">
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+          </select>
+        </div>
+        <div class="field full-span">
+          <label for="editRevComment">Comment</label>
+          <textarea id="editRevComment" rows="3" required></textarea>
+        </div>
+        <div class="full-span modal-actions">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
